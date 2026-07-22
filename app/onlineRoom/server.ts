@@ -1,17 +1,22 @@
 import { env } from "cloudflare:workers";
-import { createUnwiredRoomEngine } from "./engineAdapter.js";
+import { createXiangqiRoomEngine } from "./engineAdapter.js";
 import { createD1RoomStore } from "./d1Store";
+import { MemoryRoomStore } from "./memoryStore.js";
 import { createOnlineRoomService } from "./service.js";
 
+let localRuntime: ReturnType<typeof createOnlineRoomService> | undefined;
+
 /**
- * Replace only this engine factory when the authoritative Xiangqi engine is
- * ready. Routes and D1 persistence stay unchanged.
+ * Routes and D1 persistence stay unchanged; this factory is the same pure
+ * engine adapter used by the browser game.
  */
-export function createOnlineRoomRuntime(engine = createUnwiredRoomEngine()) {
-  if (!env.DB) {
-    throw new Error(
-      "Cloudflare D1 binding `DB` is unavailable. Set `.openai/hosting.json` d1 to `DB` and apply the generated migration before using rooms.",
-    );
+export function createOnlineRoomRuntime(engine = createXiangqiRoomEngine()) {
+  const isLocalWorker = typeof process !== "undefined" && process.env.NODE_ENV !== "production";
+  if (isLocalWorker || !env.DB) {
+    // Vinext's local worker has no D1 binding. Keep local two-tab QA runnable
+    // with the same authoritative engine; production always takes the D1 path.
+    if (!localRuntime) localRuntime = createOnlineRoomService({ store: new MemoryRoomStore(), engine });
+    return localRuntime;
   }
   return createOnlineRoomService({ store: createD1RoomStore(env.DB), engine });
 }

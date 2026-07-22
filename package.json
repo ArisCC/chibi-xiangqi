@@ -17,7 +17,7 @@
     "test:xiangqi-legacy": "node --test tests/xiangqi-legacy-adapters.test.mjs",
     "test:xiangqi": "node --test tests/xiangqi-engine.test.mjs tests/xiangqi-ai.test.mjs tests/xiangqi-legacy-adapters.test.mjs",
     "test:commander-assets": "node --test tests/commander-assets.test.mjs",
-    "test:online-room": "node --test tests/online-room.integration.test.mjs",
+    "test:online-room": "node --test tests/online-room.integration.test.mjs tests/online-room.xiangqi-adapter.test.mjs",
     "test:red-cannon-assets": "node --test tests/red-cannon-formal-assets.test.mjs",
     "test:rocket-cannon": "node --test tests/rocket-cannon-rules.test.mjs",
     "test:character-optical": "node --test tests/character-optical-normalizer.test.mjs",

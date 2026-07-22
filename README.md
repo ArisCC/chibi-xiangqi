@@ -1,6 +1,6 @@
-# Q 版擬人化象棋實戰原型
+# 小小棋營｜Q 版擬人化中國象棋
 
-以 vinext / Sites 執行的中國象棋角色驗證場：首頁預設進入紅帥、紅炮、黑卒共用的 9×10 交叉線棋盤，並保留方向、吃子、火箭炮與可玩炮局 review。
+以 vinext / Sites 執行的完整 playable Xiangqi：首頁直接進入 9×10、32 子正式棋盤，可選「單機對戰」或 owner-only「連線對戰」。七種棋種共用純 domain engine；14 類正式 chibi atlas 由 generated optical registry、semantic foot anchors 與 manifest facing contract 渲染。角色／方向 review 保留為次要工具。
 
 ## Prerequisites
 
@@ -16,14 +16,17 @@ npm run build
 
 This starter does not use `wrangler.jsonc`.
 
-## Included Shape
+## Product Shape
 
-- edit site code under `app/`
-- `.openai/hosting.json` declares optional Sites D1 and R2 bindings
-- `vite.config.ts` simulates declared bindings for local development
-- `db/schema.ts` starts intentionally empty
-- `examples/d1/` contains an optional D1 example surface
-- `drizzle.config.ts` supports local migration generation when needed
+- `app/domain/xiangqiEngine.js`: authoritative standard rules, serializable actions, check/checkmate/stalemate/draw.
+- `app/domain/xiangqiAi.js`: deterministic bounded alpha-beta/minimax.
+- `app/components/XiangqiGame.tsx`: single-player, online room UI, legal-target controls and animation lifecycle.
+- `app/onlineRoom/`: versioned polling room service, reconnect auth, D1 store and full-engine adapter.
+- `.openai/hosting.json`: existing project plus D1 logical binding `DB`; apply `drizzle/0000_online_room.sql` before production room use.
+- `character-assets/manifests/`, `character-assets/anchors/`, `character-assets/size-profiles/`: 14-role formal roster contract.
+- `app/domain/directionRenderContract.js`: one `AnimationCommand.from/to` direction resolver; horizontal mirror is anchor-centered and rear effects oppose the target.
+
+Local Vinext without D1 uses a module-local MemoryRoomStore solely for two-tab QA. Hosted production uses D1 and remains owner-only; external opponents require a later access-policy decision.
 
 ## Workspace Auth Headers
 
@@ -93,6 +96,8 @@ actions tied to the current ChatGPT user. Leave public content anonymous.
 - `npm run check:direction-render`: fail-closed predeploy gate for every formal character manifest
 - `XiangqiGameShell` / `XiangqiBoardRenderer`: integration seam for the complete 32-piece game, single-player AI, and owner-only room modes
 - `npm run test:online-room`: verify two-client create/join/sync/stale/side/reconnect/rematch behavior
+- `npm run test:xiangqi`: verify all seven piece rules, check/flying-generals/self-check, forged/stale actions and bounded AI
+- `npm run test:full-roster-assets`: verify 14/14 identity manifests, anchors, optical registry and accepted PNG hashes
 - `app/onlineRoom/README.md`: authoritative polling room protocol, D1 schema, reconnect token, and engine adapter seam
 - `npm run check:character-optical-sizes`: verify the generated roster scale registry and public projection
 - `npm test`: build the starter and verify its rendered loading skeleton

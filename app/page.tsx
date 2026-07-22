@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { PrototypeLab } from "./components/PrototypeLab";
+import { XiangqiGame } from "./components/XiangqiGame";
 
 export const metadata: Metadata = {
-  title: "紅帥三角色實戰｜Q版擬人化象棋",
-  description: "在 9×10 真實交叉線棋盤上操作紅帥與黑卒，驗證九宮規則、逐幀腳底 anchor、攻擊與被吃 commit。",
+  title: "小小棋營｜Q版擬人化中國象棋",
+  description: "完整 9×10 中國象棋：單機 AI、授權連線房間與 14 類正式 Q 版角色。",
 };
 
 export default function Home() {
-  return <PrototypeLab />;
+  return <XiangqiGame />;
 }

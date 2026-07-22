@@ -1,5 +1,5 @@
-import { createOnlineRoomRuntime } from "../../../../../onlineRoom/server";
-import { handleRouteError, reconnectToken, routeCode } from "../../../../../onlineRoom/http";
+import { createOnlineRoomRuntime } from "../../../../onlineRoom/server";
+import { handleRouteError, reconnectToken, routeCode } from "../../../../onlineRoom/http";
 
 export async function GET(
   request: Request,

@@ -58,7 +58,9 @@ export class OnlineRoomClient<State = unknown, Action = unknown> {
 
   constructor(options: OnlineRoomClientOptions = {}) {
     this.basePath = (options.basePath ?? "/api/rooms").replace(/\/$/, "");
-    this.fetcher = options.fetcher ?? fetch;
+    // Window.fetch is an illegal detached call in browsers; keep the client
+    // adapter callable from React handlers and from test fetch doubles alike.
+    this.fetcher = options.fetcher ?? ((input, init) => fetch(input, init));
     this.reconnectToken = options.reconnectToken ?? null;
   }
 

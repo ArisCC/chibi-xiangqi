@@ -1,6 +1,6 @@
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
-import { resolveDirectionRender } from "../app/domain/directionRenderContract.js";
+import { getManifestOrientationContract, resolveDirectionRender } from "../app/domain/directionRenderContract.js";
 
 const ROOT = path.resolve(new URL("..", import.meta.url).pathname);
 const directions = {
@@ -18,20 +18,28 @@ const names = (await readdir(path.join(ROOT, "character-assets/manifests"))).fil
 assert(names.length > 0, "direction gate found no character manifests");
 for (const name of names) {
   const manifest = JSON.parse(await readFile(path.join(ROOT, "character-assets/manifests", name), "utf8"));
-  const contract = manifest.orientationContract;
-  assert(contract?.action?.nativeFacing, `${name}: orientationContract.action.nativeFacing is required`);
-  assert(contract.action.horizontalMirror === "anchor-centered", `${name}: action mirror must be anchor-centered`);
-  assert(["rotate-native-facing", "front-facing", "unsupported"].includes(contract.action.verticalRepresentation), `${name}: action verticalRepresentation is invalid`);
-  assert(contract.action.rearEffectVector === "opposite-target", `${name}: action rearEffectVector must be opposite-target`);
-  assert(contract.walk?.nativeFacing, `${name}: orientationContract.walk.nativeFacing is required`);
-  assert(contract.walk.horizontalMirror === "anchor-centered", `${name}: walk mirror must be anchor-centered`);
-  assert(contract.walk.verticalRepresentation, `${name}: walk verticalRepresentation is required`);
+  const actionContract = getManifestOrientationContract(manifest, "action");
+  const walkContract = getManifestOrientationContract(manifest, "walk");
+  assert(actionContract?.nativeFacing, `${name}: action nativeFacing is required`);
+  assert(actionContract.horizontalMirror === "anchor-centered", `${name}: action mirror must be anchor-centered`);
+  assert(["rotate-native-facing", "front-facing", "directional-row", "unsupported"].includes(actionContract.verticalRepresentation), `${name}: action verticalRepresentation is invalid`);
+  assert(actionContract.rearEffectVector === "opposite-target", `${name}: action rearEffectVector must be opposite-target`);
+  assert(walkContract?.nativeFacing, `${name}: walk nativeFacing is required`);
+  assert(walkContract.horizontalMirror === "anchor-centered", `${name}: walk mirror must be anchor-centered`);
+  assert(walkContract.verticalRepresentation, `${name}: walk verticalRepresentation is required`);
 
   for (const [direction, command] of Object.entries(directions)) {
-    const action = resolveDirectionRender(command, contract.action);
+    const action = resolveDirectionRender(command, actionContract);
     assert(action.anchorMode === "foot-contact", `${name} ${direction}: action anchor mode must be foot-contact`);
     assert(action.rearVector.x === -((command.to.x - command.from.x)) && action.rearVector.y === -((command.to.y - command.from.y)), `${name} ${direction}: rear vector must oppose target`);
-    if (direction === "left" || direction === "right") assert(action.supported && action.mirrorX === (direction === "right"), `${name} ${direction}: horizontal facing contract failed`);
+    if (direction === "left" || direction === "right") {
+      assert(action.supported, `${name} ${direction}: horizontal direction must be represented`);
+      if (actionContract.nativeFacing === "left" || actionContract.nativeFacing === "right") {
+        assert(action.mirrorX === (direction !== actionContract.nativeFacing), `${name} ${direction}: horizontal facing contract failed`);
+      } else {
+        assert(action.mirrorX === false && action.renderMode === "horizontal-mirror", `${name} ${direction}: front-facing fallback must not mirror`);
+      }
+    }
   }
 }
 

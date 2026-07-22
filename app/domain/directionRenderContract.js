@@ -6,6 +6,7 @@ const VECTORS = Object.freeze({
 });
 
 const FACING_ANGLES = Object.freeze({ left: Math.PI, right: 0, up: -Math.PI / 2, down: Math.PI / 2 });
+const DIRECTIONAL_ROWS = Object.freeze({ down: 0, up: 1, left: 2, right: 3 });
 
 function shortestAngle(value) {
   let angle = value;
@@ -36,11 +37,14 @@ export function resolveDirectionRender(command, assetContract) {
   }
   const direction = directionFromCommand(command);
   const targetVector = VECTORS[direction.facing];
-  const rearVector = { x: -targetVector.x, y: -targetVector.y };
+  const rearVector = { x: targetVector.x === 0 ? 0 : -targetVector.x, y: targetVector.y === 0 ? 0 : -targetVector.y };
   const isHorizontal = direction.axis === "row";
   const nativeFacing = assetContract.nativeFacing;
   const horizontalMirror = assetContract.horizontalMirror === "anchor-centered";
-  const mirrorX = isHorizontal && horizontalMirror && nativeFacing !== direction.facing;
+  // `front` is an honest non-directional presentation. It must never be
+  // treated as a horizontal source-facing side, otherwise a left/right move
+  // would arbitrarily mirror one of the two targets.
+  const mirrorX = isHorizontal && horizontalMirror && (nativeFacing === "left" || nativeFacing === "right") && nativeFacing !== direction.facing;
   const directionalRow = assetContract.directionalRows?.[direction.facing];
 
   if (directionalRow !== undefined) {
@@ -125,3 +129,26 @@ export function resolveDirectionRender(command, assetContract) {
 }
 
 export const DIRECTION_VECTORS = VECTORS;
+
+/**
+ * Normalize both the original three-character manifests and the batch roster
+ * manifests into the one direction contract consumed by renderers and gates.
+ * A roster without true directional art is explicitly front-facing; it never
+ * receives an invented mirror or rotation.
+ */
+export function getManifestOrientationContract(manifest, kind = "action") {
+  const declared = manifest?.orientationContract?.[kind];
+  if (declared) return declared;
+  const atlas = manifest?.atlases?.find((entry) => entry.kind === kind);
+  const roster = manifest?.roster;
+  const capabilities = roster?.directionalCapabilities ?? atlas?.directionalCapabilities;
+  const nativeFacing = roster?.nativeFacing ?? atlas?.nativeFacing ?? "front";
+  const fullyDirectional = capabilities?.fullyDirectional === true;
+  return {
+    nativeFacing: nativeFacing === "left" || nativeFacing === "right" ? nativeFacing : "front",
+    horizontalMirror: "anchor-centered",
+    directionalRows: fullyDirectional ? DIRECTIONAL_ROWS : undefined,
+    verticalRepresentation: fullyDirectional ? "directional-row" : "front-facing",
+    rearEffectVector: "opposite-target",
+  };
+}

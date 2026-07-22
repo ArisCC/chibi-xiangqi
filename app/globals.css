@@ -771,6 +771,24 @@ button {
 .xiangqi-action-row { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; margin-top: 12px; }
 .xiangqi-action-row button { min-height: 42px; border: 1px solid #e4d6cc; border-radius: 11px; background: #fff; color: #66534d; cursor: pointer; }
 .xiangqi-action-row button:disabled { cursor: default; opacity: .55; }
+.xiangqi-controls { display: grid; gap: 12px; margin-top: 14px; }
+.xiangqi-control-label { display: grid; gap: 6px; color: #806e68; font-size: 12px; }
+.xiangqi-control-label select, .xiangqi-join-row input { min-height: 40px; border: 1px solid #e4d6cc; border-radius: 10px; padding: 0 10px; background: #fff; color: #51413d; }
+.xiangqi-online-controls { display: grid; gap: 9px; }
+.xiangqi-online-controls > button, .xiangqi-join-row button { min-height: 40px; border: 0; border-radius: 10px; background: #c84f5e; color: #fff; font-weight: 800; cursor: pointer; padding: 0 12px; }
+.xiangqi-join-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 7px; }
+.xiangqi-join-row button:disabled { opacity: .45; cursor: default; }
+.xiangqi-online-controls small { color: #806e68; font-size: 11px; line-height: 1.45; }
+.xiangqi-selection { display: grid; gap: 4px; padding: 12px; border: 1px solid #e9ddd4; border-radius: 14px; background: #fffaf6; }
+.xiangqi-selection span, .xiangqi-legal-list > span { color: #b96d5c; font-size: 10px; letter-spacing: .12em; font-weight: 800; }
+.xiangqi-selection strong { font-size: 16px; }
+.xiangqi-selection small { color: #806e68; line-height: 1.45; }
+.xiangqi-legal-list { display: grid; gap: 6px; }
+.xiangqi-legal-list button { min-height: 38px; border: 1px solid #e3d2c8; border-radius: 10px; background: #fff; color: #66534d; text-align: left; padding: 7px 10px; cursor: pointer; }
+.xiangqi-legal-list button:hover, .xiangqi-legal-list button:focus-visible { border-color: #c84f5e; color: #a83d4b; }
+.xiangqi-secondary-link, .xiangqi-memory-link { color: #a83d4b; font-size: 11px; text-decoration: none; }
+.xiangqi-secondary-link:hover, .xiangqi-memory-link:hover { text-decoration: underline; }
+.xiangqi-rules-note { margin: 14px 0 8px; color: #806e68; font-size: 11px; line-height: 1.55; }
 @media (max-width: 760px) {
   .xiangqi-game-shell { padding: 13px; }
   .xiangqi-game-header { display: block; }
@@ -778,6 +796,7 @@ button {
   .xiangqi-game-layout { grid-template-columns: minmax(0,1fr); }
   .xiangqi-board-renderer { min-height: 0; }
   .xiangqi-board-footer { justify-content: flex-start; }
+  .xiangqi-game-panel { padding: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

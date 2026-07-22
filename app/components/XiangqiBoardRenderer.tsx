@@ -5,7 +5,9 @@ import { useEffect, useRef } from "react";
 export type BoardPoint = { x: number; y: number };
 export type BoardPiece = { id: string; side: "red" | "black"; type: string; position: BoardPoint };
 export type BoardAction = { to: BoardPoint; type?: "move" | "capture" | string };
-export type BoardAnimation = { actorId: string; from: BoardPoint; to: BoardPoint; progress?: number };
+export type BoardAnimation = { actorId: string; from: BoardPoint; to: BoardPoint; type?: string; capture?: { targetId: string } | null; progress?: number };
+export type BoardPieceDrawInfo = { phase: "idle" | "walk" | "attack" | "defeat"; progress: number; animation: BoardAnimation | null };
+export type BoardPieceDrawer = (ctx: CanvasRenderingContext2D, piece: BoardPiece, center: { x: number; y: number }, cell: number, selected: boolean, info: BoardPieceDrawInfo) => void;
 
 type Props = {
   pieces: readonly BoardPiece[];
@@ -13,6 +15,8 @@ type Props = {
   legalActions?: readonly BoardAction[];
   animation?: BoardAnimation | null;
   onPointSelect?: (point: BoardPoint) => void;
+  drawPiece?: BoardPieceDrawer;
+  assetRevision?: number;
   ariaLabel?: string;
 };
 
@@ -83,15 +87,18 @@ function drawPiece(ctx: CanvasRenderingContext2D, piece: BoardPiece, center: { x
   ctx.restore();
 }
 
-export function XiangqiBoardRenderer({ pieces, selectedPieceId, legalActions = [], animation, onPointSelect, ariaLabel = "9×10 中國象棋棋盤" }: Props) {
+export function XiangqiBoardRenderer({ pieces, selectedPieceId, legalActions = [], animation, onPointSelect, drawPiece: customDrawPiece, assetRevision = 0, ariaLabel = "9×10 中國象棋棋盤" }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<number | null>(null);
+  const drawPieceRef = useRef<BoardPieceDrawer | undefined>(customDrawPiece);
+  useEffect(() => { drawPieceRef.current = customDrawPiece; }, [customDrawPiece]);
 
   useEffect(() => {
     const canvas = canvasRef.current; const stage = stageRef.current; if (!canvas || !stage) return undefined;
     const ctx = canvas.getContext("2d"); if (!ctx) return undefined;
     let width = 1; let height = 1; let dpr = 1;
+    const startedAt = animation ? performance.now() : 0;
     const render = () => {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, width, height);
       const board = drawBoard(ctx, width, height);
@@ -100,15 +107,18 @@ export function XiangqiBoardRenderer({ pieces, selectedPieceId, legalActions = [
         if (action.type === "capture") ctx.arc(target.x, target.y, board.cell * .27, 0, Math.PI * 2); else ctx.rect(target.x - board.cell * .2, target.y - board.cell * .2, board.cell * .4, board.cell * .4);
         ctx.fill(); ctx.stroke(); ctx.restore();
       }
-      const progress = Math.max(0, Math.min(1, animation?.progress ?? 1));
+      const progress = Math.max(0, Math.min(1, animation?.progress ?? (animation ? (performance.now() - startedAt) / 720 : 1)));
+      const drawer = drawPieceRef.current ?? ((drawContext, piece, center, cell, selected) => drawPiece(drawContext, piece, center, cell, selected));
       for (const piece of pieces) {
         if (animation?.actorId === piece.id) continue;
-        drawPiece(ctx, piece, board.pointToCanvas(piece.position), board.cell, piece.id === selectedPieceId);
+        const phase = animation?.capture?.targetId === piece.id && progress < 1 ? "defeat" : "idle";
+        drawer(ctx, piece, board.pointToCanvas(piece.position), board.cell, piece.id === selectedPieceId, { phase, progress, animation: animation ?? null });
       }
       for (const piece of pieces) {
         if (animation?.actorId !== piece.id) continue;
         const point = { x: animation.from.x + (animation.to.x - animation.from.x) * progress, y: animation.from.y + (animation.to.y - animation.from.y) * progress };
-        drawPiece(ctx, piece, board.pointToCanvas(point), board.cell, piece.id === selectedPieceId);
+        const phase = animation.type === "capture" ? "attack" : "walk";
+        drawer(ctx, piece, board.pointToCanvas(point), board.cell, piece.id === selectedPieceId, { phase, progress, animation });
       }
       if (animation && progress < 1) frameRef.current = window.requestAnimationFrame(render);
       else frameRef.current = null;
@@ -116,7 +126,7 @@ export function XiangqiBoardRenderer({ pieces, selectedPieceId, legalActions = [
     const resize = () => { const rect = stage.getBoundingClientRect(); width = Math.max(1, rect.width); height = Math.max(1, rect.height); dpr = Math.min(window.devicePixelRatio || 1, 2); canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr); canvas.style.width = `${width}px`; canvas.style.height = `${height}px`; render(); };
     const observer = new ResizeObserver(resize); observer.observe(stage); resize();
     return () => { observer.disconnect(); if (frameRef.current !== null) window.cancelAnimationFrame(frameRef.current); };
-  }, [animation, legalActions, pieces, selectedPieceId]);
+  }, [animation, assetRevision, legalActions, pieces, selectedPieceId]);
 
   const click = (event: React.MouseEvent<HTMLCanvasElement>) => {
     if (!onPointSelect) return; const rect = event.currentTarget.getBoundingClientRect(); const board = geometry(rect.width, rect.height); const point = { x: Math.round((event.clientX - rect.left - board.originX) / board.cell), y: Math.round((event.clientY - rect.top - board.originY) / board.cell) }; if (point.x >= 0 && point.x < 9 && point.y >= 0 && point.y < 10) onPointSelect(point);

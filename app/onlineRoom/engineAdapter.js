@@ -45,6 +45,53 @@ export function createUnwiredRoomEngine() {
   };
 }
 
+/**
+ * Production room adapter. The room service owns authentication, versions and
+ * persistence; this adapter owns every Xiangqi legality decision by delegating
+ * to the same pure engine used by the browser.
+ */
+export function createXiangqiRoomEngine() {
+  return {
+    createInitialState() {
+      return import("../domain/xiangqiEngine.js").then(({ newGame, serializePosition }) => ({
+        state: serializePosition(newGame()),
+        turn: "red",
+      }));
+    },
+    async validateAction({ state, action, side, version }) {
+      const { deserializePosition, isLegalAction } = await import("../domain/xiangqiEngine.js");
+      let position;
+      try {
+        position = typeof state === "string" ? deserializePosition(state) : state;
+      } catch {
+        return { ok: false, code: "INVALID_STATE", message: "The room position is invalid." };
+      }
+      if (position.ply !== version || position.sideToMove !== side) {
+        return { ok: false, code: "STALE_POSITION", message: "The move belongs to an older position." };
+      }
+      const actor = position.pieces.find((piece) => piece.id === action?.actorId);
+      if (!actor || actor.side !== side) {
+        return { ok: false, code: "WRONG_SIDE", message: "That piece belongs to the other side." };
+      }
+      return isLegalAction(position, action)
+        ? { ok: true }
+        : { ok: false, code: "INVALID_MOVE", message: "That move is not legal in the current position." };
+    },
+    async applyAction({ state, action, side, version }) {
+      const { deserializePosition, applyAction, getGameStatus, serializePosition } = await import("../domain/xiangqiEngine.js");
+      const position = typeof state === "string" ? deserializePosition(state) : state;
+      if (position.ply !== version || position.sideToMove !== side) throw new Error("The move is stale or out of turn.");
+      const applied = applyAction(position, action);
+      const status = getGameStatus(applied.position);
+      return {
+        state: serializePosition(applied.position),
+        nextTurn: applied.position.sideToMove,
+        status: status.isTerminal ? "finished" : "active",
+      };
+    },
+  };
+}
+
 export function isRoomSide(value) {
   return value === "red" || value === "black";
 }

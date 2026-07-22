@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
 
-import { resolveDirectionRender } from "../app/domain/directionRenderContract.js";
+import { getManifestOrientationContract, resolveDirectionRender } from "../app/domain/directionRenderContract.js";
 
 function readJson(path) {
   return JSON.parse(fs.readFileSync(path, "utf8"));
@@ -13,6 +13,8 @@ const manifests = [
   readJson("character-assets/manifests/black-pawn.json"),
   readJson("character-assets/manifests/red-cannon.json"),
 ];
+
+const allManifests = fs.readdirSync("character-assets/manifests").filter((name) => name.endsWith(".json")).sort().map((name) => readJson(`character-assets/manifests/${name}`));
 
 const cases = [
   { direction: "left", from: { x: 4, y: 5 }, to: { x: 3, y: 5 }, mirrorX: false, rotationRad: 0 },
@@ -43,7 +45,8 @@ test("shared resolver maps every orthogonal action direction from AnimationComma
       assert.equal(result.facing, expected.direction, `${manifest.characterId} facing`);
       if (expected.direction === "left" || expected.direction === "right") assert.equal(result.mirrorX, expected.mirrorX, `${manifest.characterId} ${expected.direction} mirror`);
       assert.equal(result.anchorMode, "foot-contact");
-      assert.deepEqual(result.rearVector, { x: -(expected.to.x - expected.from.x), y: -(expected.to.y - expected.from.y) });
+      assert.equal(result.rearVector.x || 0, -(expected.to.x - expected.from.x) || 0);
+      assert.equal(result.rearVector.y || 0, -(expected.to.y - expected.from.y) || 0);
       if (actionContract.verticalRepresentation === "rotate-native-facing" && (expected.direction === "up" || expected.direction === "down")) {
         assert.equal(result.supported, true);
         assert.equal(result.renderMode, "rotated-native-facing");
@@ -71,4 +74,28 @@ test("directional walk rows and honest cannon vertical limitation use the same r
   const cannonAttackUp = resolveDirectionRender({ from: { x: 4, y: 5 }, to: { x: 4, y: 4 } }, cannon.orientationContract.action);
   assert.equal(cannonAttackUp.supported, false);
   assert.equal(cannonAttackUp.reason, "vertical attack art is not declared");
+});
+
+test("the full roster matrix declares a direction contract and never invents a horizontal mirror", () => {
+  const commands = {
+    left: { from: { x: 4, y: 5 }, to: { x: 3, y: 5 } },
+    right: { from: { x: 4, y: 5 }, to: { x: 5, y: 5 } },
+    up: { from: { x: 4, y: 5 }, to: { x: 4, y: 4 } },
+    down: { from: { x: 4, y: 5 }, to: { x: 4, y: 6 } },
+  };
+  assert.equal(allManifests.length, 14);
+  for (const manifest of allManifests) {
+    for (const kind of ["walk", "action"]) {
+      const contract = getManifestOrientationContract(manifest, kind);
+      assert.equal(contract.horizontalMirror, "anchor-centered");
+      assert.equal(contract.rearEffectVector, "opposite-target");
+      for (const [direction, command] of Object.entries(commands)) {
+        const result = resolveDirectionRender(command, contract);
+        assert.equal(result.anchorMode, "foot-contact", `${manifest.characterId}/${kind}/${direction}`);
+        assert.deepEqual(result.rearVector, { x: -command.to.x + command.from.x, y: -command.to.y + command.from.y });
+        assert.equal(result.facing, direction);
+        if (contract.nativeFacing === "front") assert.equal(result.mirrorX, false, `${manifest.characterId}/${kind}/${direction}`);
+      }
+    }
+  }
 });

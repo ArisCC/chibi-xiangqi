@@ -1,6 +1,6 @@
-# 可玩炮局
+# 小小棋營：完整 Q 版擬人化中國象棋
 
-這個 context 定義 Q 版擬人化中國象棋原型中，紅炮可操作的一回合規則與動作語言。它描述局面、棋子、行動與動畫命令的產品概念，不承載實作細節。
+這個 context 定義目前已整合的完整產品：標準 9×10、32 子、七種棋種的純規則引擎，單機 bounded AI、owner-only polling room，以及 14 類正式 Q 版角色。所有 UI、AI、線上房間與舊 prototype adapter 都只呼叫 `app/domain/xiangqiEngine.js` 的 serializable `Position → legal Actions → apply Action → AnimationCommand` public seam。
 
 ## 局面與回合
 
@@ -45,3 +45,15 @@
 **OrientationManifestGate**：每個正式角色 manifest 必須宣告 action／walk 的 `nativeFacing`、`horizontalMirror`、`verticalRepresentation` 與 `rearEffectVector`；`npm run check:direction-render` 會以四正交方向矩陣 fail closed。
 
 **GameShellIntegration**：`XiangqiGameShell`／`XiangqiBoardRenderer` 是完整規則、AI、連線 lane 共用的 UI seam；domain 只傳 serializable pieces/actions/AnimationCommand，shell 管 mode selector、status、room panel 與 9×10 board surface。
+
+**FullGameRules**：engine 覆蓋將／帥、士／仕、象／相、馬、車、砲／炮、卒／兵的阻擋、馬腿、象眼、河界、九宮、炮架、將軍、飛將、自我將軍拒絕、將死、困斃與 deterministic draw policy。Action 帶 `positionKey`、`ply`，因此 forged/stale action 在 apply seam fail closed。
+
+**DirectionInvariant**：角色 atlas 必須在 manifest 宣告 native facing、true directional rows 或誠實 fallback、`anchor-centered` mirror、foot-contact anchor 與 opposite rear vector。所有 exposed move／attack／defeat renderer 只由 `AnimationCommand.from/to` 呼叫 `resolveDirectionRender`；不得在 scenario、CSS 或 endpoint 另存 mirror boolean。未有真實垂直 attack art 的炮以明確 front-facing fallback 呈現，不能顯示背向攻擊。
+
+**RosterRuntime**：`app/components/rosterRuntime.ts` 從 14 份 formal manifest、generated optical registry 與 action atlas 建立 runtime identity；每角色每 action frame 使用同一角色 scale 與 semantic anchor。target 在 hit/commit 前保留，commit 只移除 target，actor 回 clean idle，無 persistent VFX。
+
+**SinglePlayer**：`app/components/XiangqiGame.tsx` 預設紅方人類、黑方 deterministic bounded alpha-beta AI（簡單／普通），AI 只取 engine legal Action 並以非阻塞 timer 回應。
+
+**OnlineRoom**：`app/onlineRoom/engineAdapter.js` 是線上唯一 full-engine adapter；D1 使用 `.openai/hosting.json` 的 `DB` binding、`drizzle/0000_online_room.sql` schema，room version 與 reconnect token fail closed。Vinext local 沒有 D1 時只用 module-local MemoryRoomStore 供兩分頁 QA；production 仍只走 D1。Sites access 維持 owner-only。
+
+**PredeployGate**：`npm run validate:character-assets` 會跑完整 14/14 roster validator、optical registry check、direction matrix gate；`npm run test:direction-render` 另外 table-drive walk/action 四正交方向，防止新增角色把 backward-facing attack 帶回 production。
