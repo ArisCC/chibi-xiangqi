@@ -11,6 +11,7 @@ export const ROCKET_CANNON_SETTLED_METRICS = Object.freeze({
   sourceWidthPx: 1254,
   sourceHeightPx: 1254,
   alphaThreshold: 64,
+  contactThreshold: 64,
   visibleBounds: Object.freeze({ left: 341, top: 112, right: 903, bottom: 1069 }),
   visibleHeightPx: 957,
   contactBand: Object.freeze({
@@ -20,8 +21,11 @@ export const ROCKET_CANNON_SETTLED_METRICS = Object.freeze({
     top: 1059,
     bottom: 1068,
   }),
-  groundingOffsetPx: 10,
-  anchor: Object.freeze({ x: 771.5, y: 1078 }),
+  // Same alpha-contact-band semantic as the accepted black-pawn anchors:
+  // x is the measured contact-pixel centroid and y is the last contact row.
+  // The board intersection is the support point itself; no transparent pad is
+  // added between the feet and the intersection.
+  anchor: Object.freeze({ x: 771.1, y: 1068 }),
   targetVisibleHeightCells: 1.23,
 });
 

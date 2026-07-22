@@ -68,6 +68,21 @@ test("keeps rocket cannon idle and landing alpha-visible height near peer pieces
   assert.ok(landingHeight >= 1.2 && landingHeight <= 1.27, `landing height ${landingHeight.toFixed(4)} cells`);
 });
 
+test("anchors settled cannon feet on the measured contact row without a transparent gap", () => {
+  const approvedContactBottom = 1068;
+
+  assert.equal(
+    ROCKET_CANNON_SETTLED_METRICS.anchor.y,
+    approvedContactBottom,
+    "the board intersection must equal the last measured support pixel, not a padded row",
+  );
+  assert.equal(
+    ROCKET_CANNON_SETTLED_METRICS.anchor.y,
+    ROCKET_CANNON_SETTLED_METRICS.contactBand.bottom,
+    "settled anchor y must use the contact-band bottom semantic shared by accepted anchors",
+  );
+});
+
 test("counts an ordinary pawn between attacker and target as the temporary cannon screen", () => {
   const result = getCannonCaptureLegality(
     { x: 4, y: 7 },
@@ -168,15 +183,15 @@ test("validates the settled cutout alpha and measured contact anchor contract", 
     assert.equal(data[(y * info.width + x) * info.channels + 3], 0, `corner ${x},${y} must be transparent`);
   }
 
-  const { visibleBounds, contactBand, anchor, groundingOffsetPx, alphaThreshold } = ROCKET_CANNON_SETTLED_METRICS;
+  const { visibleBounds, contactBand, anchor, alphaThreshold, contactThreshold } = ROCKET_CANNON_SETTLED_METRICS;
   assert.equal(visibleBounds.right - visibleBounds.left, 562);
   assert.equal(visibleBounds.bottom - visibleBounds.top, ROCKET_CANNON_SETTLED_METRICS.visibleHeightPx);
   assert.equal(contactBand.bottom, visibleBounds.bottom - 1);
   assert.equal(contactBand.bottom - contactBand.top + 1, contactBand.rows);
-  assert.equal(anchor.x, (contactBand.left + contactBand.right) / 2);
-  assert.equal(anchor.y, contactBand.bottom + groundingOffsetPx);
+  assert.equal(anchor.x, 771.1, "anchor x is the measured contact-pixel centroid");
+  assert.equal(anchor.y, contactBand.bottom, "anchor y is the measured contact row");
   assert.ok(anchor.x >= visibleBounds.left && anchor.x <= visibleBounds.right);
-  assert.ok(anchor.y > visibleBounds.bottom);
+  assert.ok(anchor.y >= visibleBounds.top && anchor.y < visibleBounds.bottom);
   assert.ok(Math.abs(
     getRenderedVisibleHeightCells(
       ROCKET_CANNON_SETTLED_WIDTH_CELLS,
@@ -195,4 +210,5 @@ test("validates the settled cutout alpha and measured contact anchor contract", 
   }
   assert.equal(opaqueGreenPixels, 0, `settled cutout has ${opaqueGreenPixels} opaque chroma-key fringe pixels`);
   assert.equal(alphaThreshold, 64);
+  assert.equal(contactThreshold, 64);
 });
