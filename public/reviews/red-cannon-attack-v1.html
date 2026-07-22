@@ -46,7 +46,7 @@
   <body>
     <main>
       <h1>紅炮・火箭攻擊 v1</h1>
-      <p>向左越過正中間一枚卒，吃掉後方目標；落地後不殘留特效</p>
+      <p>三枚棋子站在連續相鄰交叉點：向左越過正中間一枚卒，吃掉後方目標</p>
       <div class="stage" aria-label="紅炮隔一枚卒向左吃掉另一枚卒">
         <canvas width="820" height="560" role="img" aria-label="紅炮向左飛過中間卒，吃掉左側黑卒並落在交叉點"></canvas>
       </div>
@@ -68,10 +68,11 @@
         { x: 242.242, y: 547 },
         { x: 201.429, y: 629 },
       ];
-      const attacker = { x: 680, y: 400 };
+      const gridCell = 135;
+      const attacker = { x: 545, y: 400 };
       const screen = { x: 410, y: 400 };
-      const target = { x: 140, y: 400 };
-      const targetVisibleHeight = 307.5;
+      const target = { x: 275, y: 400 };
+      const targetVisibleHeight = gridCell * 1.23;
       const cannonScale = targetVisibleHeight / 431;
       const pawnScale = targetVisibleHeight / 343;
       const cycleMs = 4700;
@@ -79,7 +80,6 @@
       const igniteMs = 450;
       const flightMs = 1250;
       const landingMs = 1500;
-      const resetMs = 800;
       let animationStart = 0;
 
       function smoothstep(value) {
@@ -169,7 +169,7 @@
           const progress = smoothstep(rawProgress);
           point = {
             x: attacker.x + (target.x - attacker.x) * progress,
-            y: attacker.y - Math.sin(Math.PI * progress) * 205,
+            y: attacker.y - Math.sin(Math.PI * progress) * 150,
           };
           targetAlpha = rawProgress < 0.72 ? 1 : Math.max(0, 1 - (rawProgress - 0.72) / 0.2);
         } else if (elapsed < aimMs + igniteMs + flightMs + landingMs) {
