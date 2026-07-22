@@ -1,0 +1,241 @@
+{
+  "schemaVersion": "1.0.0",
+  "characterId": "red-cannon",
+  "displayName": "紅炮",
+  "faction": "red",
+  "pieceType": "cannon",
+  "version": "1.0.0",
+  "identity": {
+    "status": "accepted_visual_identity",
+    "known": [
+      "紅方炮的 Q 版全身角色",
+      "四列正式 action atlas 來源為已驗收 review strips"
+    ],
+    "notEstablished": [
+      "背景故事、姓名、個性與年齡未在本階段定義"
+    ]
+  },
+  "visualConstraints": {
+    "preserve": [
+      "同一套紅炮資產家族的頭身比例",
+      "逐幀腳底接觸位置與攻擊朝向"
+    ],
+    "doNotInfer": [
+      "不得用裝備或 VFX alpha bbox 決定 body scale",
+      "不得以固定格中心取代逐幀接觸 anchor"
+    ]
+  },
+  "weaponHand": {
+    "value": "character_right",
+    "status": "observed",
+    "note": "面向觀者的既有素材中，手持炮口位於畫面左側；此欄只記錄視覺觀察，不延伸為角色設定。"
+  },
+  "sizeContract": {
+    "contract": "character-body-height-v1",
+    "canonicalBodyHeightPx": 343,
+    "targetBodyHeightCells": 1.23,
+    "renderScaleFormula": "targetBodyHeightCells * cell.height / canonicalBodyHeightPx",
+    "excludesFromScale": [
+      "back-cannon",
+      "handheld-cannon",
+      "rocket-flame",
+      "impact-vfx",
+      "dizzy-vfx"
+    ]
+  },
+  "atlases": [
+    {
+      "atlasId": "red-cannon-actions-v1",
+      "kind": "action",
+      "path": "public/characters/red-cannon-fullbody-actions-v1.png",
+      "grid": {
+        "columns": 4,
+        "rows": 4
+      },
+      "cell": {
+        "width": 384,
+        "height": 384
+      },
+      "rowContract": [
+        {
+          "row": 0,
+          "name": "idle",
+          "semantic": "待機"
+        },
+        {
+          "row": 1,
+          "name": "walk",
+          "semantic": "走路"
+        },
+        {
+          "row": 2,
+          "name": "attack",
+          "semantic": "攻擊"
+        },
+        {
+          "row": 3,
+          "name": "defeat",
+          "semantic": "被吃"
+        }
+      ],
+      "fps": {
+        "idle": 4.17,
+        "walk": 9.52,
+        "attack": 5,
+        "defeat": 3.5
+      },
+      "renderScale": 1.3770262390670553,
+      "anchors": {
+        "path": "character-assets/anchors/red-cannon-actions-v1.json",
+        "format": "frame-grid-v1",
+        "sourceKind": "generated"
+      },
+      "source": {
+        "kind": "generated",
+        "script": "scripts/generate_red_cannon_atlas.mjs",
+        "rows": [
+          {
+            "name": "idle",
+            "source": "public/reviews/red-cannon-idle-row-v1.png"
+          },
+          {
+            "name": "walk",
+            "source": "public/reviews/red-cannon-walk-row-v1.png"
+          },
+          {
+            "name": "attack",
+            "source": "public/reviews/red-cannon-attack-row-v1.png"
+          },
+          {
+            "name": "defeat",
+            "source": "public/reviews/red-cannon-defeat-row-v1.png"
+          }
+        ]
+      },
+      "edgeContactAllowances": [],
+      "validation": {
+        "png": {
+          "colorType": 6,
+          "bitDepth": 8,
+          "interlace": 0
+        },
+        "alphaThreshold": 32,
+        "contactThreshold": 64,
+        "contactBandHeight": 10,
+        "cornerTransparentSize": 4,
+        "cornerAlphaMax": 0,
+        "minOpaquePixels": 1000,
+        "anchorTolerance": 0.75,
+        "safeBounds": {
+          "left": 4,
+          "top": 4,
+          "right": 380,
+          "bottom": 370
+        }
+      }
+    },
+    {
+      "atlasId": "red-cannon-directional-walk-provisional-v1",
+      "kind": "directional_walk",
+      "path": "public/characters/red-cannon-fullbody-actions-v1.png",
+      "grid": {
+        "columns": 4,
+        "rows": 4
+      },
+      "cell": {
+        "width": 384,
+        "height": 384
+      },
+      "rowContract": [
+        {
+          "row": 0,
+          "name": "idle",
+          "semantic": "待機"
+        },
+        {
+          "row": 1,
+          "name": "walk",
+          "semantic": "走路"
+        },
+        {
+          "row": 2,
+          "name": "attack",
+          "semantic": "攻擊"
+        },
+        {
+          "row": 3,
+          "name": "defeat",
+          "semantic": "被吃"
+        }
+      ],
+      "fps": {
+        "idle": 4.17,
+        "walk": 9.52,
+        "attack": 5,
+        "defeat": 3.5
+      },
+      "renderScale": 1.3770262390670553,
+      "anchors": {
+        "path": "character-assets/anchors/red-cannon-directional-walk-provisional-v1.json",
+        "format": "frame-grid-v1",
+        "sourceKind": "generated"
+      },
+      "source": {
+        "kind": "generated",
+        "script": "scripts/generate_red_cannon_atlas.mjs",
+        "rows": [
+          {
+            "name": "idle",
+            "source": "public/reviews/red-cannon-idle-row-v1.png"
+          },
+          {
+            "name": "walk",
+            "source": "public/reviews/red-cannon-walk-row-v1.png"
+          },
+          {
+            "name": "attack",
+            "source": "public/reviews/red-cannon-attack-row-v1.png"
+          },
+          {
+            "name": "defeat",
+            "source": "public/reviews/red-cannon-defeat-row-v1.png"
+          }
+        ]
+      },
+      "edgeContactAllowances": [],
+      "validation": {
+        "png": {
+          "colorType": 6,
+          "bitDepth": 8,
+          "interlace": 0
+        },
+        "alphaThreshold": 32,
+        "contactThreshold": 64,
+        "contactBandHeight": 10,
+        "cornerTransparentSize": 4,
+        "cornerAlphaMax": 0,
+        "minOpaquePixels": 1000,
+        "anchorTolerance": 0.75,
+        "safeBounds": {
+          "left": 4,
+          "top": 4,
+          "right": 380,
+          "bottom": 370
+        }
+      },
+      "orientationContract": {
+        "status": "provisional_front_facing_only",
+        "sourceFacing": "left",
+        "horizontalMirror": true,
+        "verticalBehavior": "front-facing-walk-row",
+        "notFourDirectionAtlas": true
+      }
+    }
+  ],
+  "validation": {
+    "contract": "rgba-atlas-v1",
+    "validator": "scripts/validate_character_assets.py",
+    "generator": "scripts/generate_red_cannon_atlas.mjs",
+    "runtimeBehavior": "formal atlas and generated per-frame anchors are authoritative for CannonPlayground"
+  }
+}

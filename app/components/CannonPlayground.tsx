@@ -1,16 +1,16 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import redCannonAnchorDocument from "../../character-assets/anchors/red-cannon-actions-v1.json";
+import redCannonManifest from "../../character-assets/manifests/red-cannon.json";
 import { applyAction, getLegalActions } from "../domain/cannonGameEngine.js";
 import {
-  ROCKET_CANNON_SETTLED_METRICS,
-  ROCKET_CANNON_SETTLED_WIDTH_CELLS,
-  ROCKET_CANNON_WIDTH_CELLS,
-} from "./rocketCannonMetrics.js";
-import { getRocketRenderContract } from "./rocketCannonRenderContract.js";
+  getRedCannonActionFrame,
+  getRedCannonFacing,
+} from "./redCannonRenderContract.js";
 import {
   getRocketArcPoint,
-  getRocketPoseRotation,
+  getLinearTravelPoint,
 } from "./rocketCannonTrajectory.js";
 
 type Point = { x: number; y: number };
@@ -55,18 +55,23 @@ type AnimationState = {
 type AssetState = "loading" | "ready" | "error";
 type CapturePhase = "aim/fire" | "rotate/ignite" | "rocket-flight" | "landing";
 
+type RedCannonAnchor = { x: number; y: number; semantic: "foot-contact" };
+type RedCannonAtlasManifest = {
+  atlases: Array<{
+    atlasId: string;
+    renderScale: number;
+    cell: { width: number; height: number };
+  }>;
+};
+
 const BOARD_COLUMNS = 9;
 const BOARD_ROWS = 10;
-const ROCKET_SRC = "/prototypes/rocket-cannon-v1/rocket-cannon-poses-v1.png";
-const ROCKET_SETTLED_SRC = "/prototypes/rocket-cannon-v1/rocket-cannon-settled-v1.png";
+const RED_CANNON_SRC = "/characters/red-cannon-fullbody-actions-v1.png";
 const BLACK_PAWN_SRC = "/characters/black-pawn-fullbody-actions-v1.png";
 const BLACK_ANCHOR = { x: 223.5, y: 369 };
-const POSE_ANCHORS = [
-  { x: 230, y: 700 },
-  { x: 232, y: 696 },
-  { x: 238, y: 455 },
-  { x: 234, y: 700 },
-] as const;
+const RED_CANNON_ATLAS = (redCannonManifest as RedCannonAtlasManifest).atlases.find((atlas) => atlas.atlasId === "red-cannon-actions-v1");
+if (!RED_CANNON_ATLAS) throw new Error("red-cannon-actions-v1 manifest entry is required");
+const RED_CANNON_ANCHORS = redCannonAnchorDocument.frames as Record<string, RedCannonAnchor[]>;
 
 const INITIAL_POSITION: Position = {
   board: { width: 9, height: 10 },
@@ -234,7 +239,7 @@ function drawBlackPawn(ctx: CanvasRenderingContext2D, image: HTMLImageElement | 
   ctx.restore();
 }
 
-function drawCleanRocketFallback(ctx: CanvasRenderingContext2D, board: ReturnType<typeof getBoardGeometry>) {
+function drawCleanCannonFallback(ctx: CanvasRenderingContext2D, board: ReturnType<typeof getBoardGeometry>) {
   ctx.fillStyle = "#df4f62";
   ctx.strokeStyle = "#fff4dc";
   ctx.lineWidth = Math.max(2, board.cell * 0.08);
@@ -249,70 +254,37 @@ function drawCleanRocketFallback(ctx: CanvasRenderingContext2D, board: ReturnTyp
   ctx.fillText("炮", 0, -board.cell * 0.6);
 }
 
-function drawRocketSettled(ctx: CanvasRenderingContext2D, image: HTMLImageElement | null, point: Point, board: ReturnType<typeof getBoardGeometry>) {
+function drawRedCannonFrame(
+  ctx: CanvasRenderingContext2D,
+  image: HTMLImageElement | null,
+  point: Point,
+  board: ReturnType<typeof getBoardGeometry>,
+  frame: { row: number; column: number },
+  mirrorX = false,
+  alpha = 1,
+) {
   const center = board.pointToCanvas(point);
-  const sourceWidth = image?.naturalWidth || ROCKET_CANNON_SETTLED_METRICS.sourceWidthPx;
-  const sourceHeight = image?.naturalHeight || ROCKET_CANNON_SETTLED_METRICS.sourceHeightPx;
-  const width = board.cell * ROCKET_CANNON_SETTLED_WIDTH_CELLS;
-  const height = width * sourceHeight / sourceWidth;
-  const anchor = ROCKET_CANNON_SETTLED_METRICS.anchor;
+  const anchor = RED_CANNON_ANCHORS[String(frame.row)][frame.column];
+  const size = board.cell * RED_CANNON_ATLAS.renderScale;
   ctx.save();
+  ctx.globalAlpha = alpha;
   ctx.translate(center.x, center.y);
-  if (image?.complete && image.naturalWidth > 0) {
-    ctx.drawImage(image, 0, 0, sourceWidth, sourceHeight, -(anchor.x / sourceWidth) * width, -(anchor.y / sourceHeight) * height, width, height);
-  } else {
-    drawCleanRocketFallback(ctx, board);
-  }
-  ctx.restore();
-}
-
-function drawRocketPose(ctx: CanvasRenderingContext2D, image: HTMLImageElement | null, point: Point, pose: number, board: ReturnType<typeof getBoardGeometry>, rotation: number, mirrorX: boolean) {
-  const center = board.pointToCanvas(point);
-  const sourceWidth = image?.naturalWidth ? image.naturalWidth / 4 : 470.25;
-  const sourceHeight = image?.naturalHeight || 836;
-  const width = board.cell * ROCKET_CANNON_WIDTH_CELLS;
-  const height = width * sourceHeight / sourceWidth;
-  const anchor = POSE_ANCHORS[pose] ?? POSE_ANCHORS[0];
-  ctx.save();
-  ctx.translate(center.x, center.y);
-  ctx.rotate(rotation);
   ctx.scale(mirrorX ? -1 : 1, 1);
   if (image?.complete && image.naturalWidth > 0) {
-    ctx.drawImage(image, pose * sourceWidth, 0, sourceWidth, sourceHeight, -(anchor.x / sourceWidth) * width, -(anchor.y / sourceHeight) * height, width, height);
+    ctx.drawImage(
+      image,
+      frame.column * RED_CANNON_ATLAS.cell.width,
+      frame.row * RED_CANNON_ATLAS.cell.height,
+      RED_CANNON_ATLAS.cell.width,
+      RED_CANNON_ATLAS.cell.height,
+      -(anchor.x / RED_CANNON_ATLAS.cell.width) * size,
+      -(anchor.y / RED_CANNON_ATLAS.cell.height) * size,
+      size,
+      size,
+    );
   } else {
-    drawCleanRocketFallback(ctx, board);
+    drawCleanCannonFallback(ctx, board);
   }
-  ctx.restore();
-}
-
-function drawSparks(ctx: CanvasRenderingContext2D, point: Point, board: ReturnType<typeof getBoardGeometry>, progress: number) {
-  const center = board.pointToCanvas(point);
-  ctx.save();
-  ctx.globalAlpha = 0.48 + progress * 0.45;
-  ctx.strokeStyle = "#e45862";
-  ctx.lineWidth = Math.max(1, board.cell * 0.035);
-  ctx.lineCap = "round";
-  for (let index = 0; index < 7; index += 1) {
-    const angle = index * 0.92 + progress * 4;
-    const length = board.cell * (0.16 + (index % 5) * 0.04);
-    ctx.beginPath();
-    ctx.moveTo(center.x + Math.cos(angle) * board.cell * 0.06, center.y + Math.sin(angle) * board.cell * 0.06);
-    ctx.lineTo(center.x + Math.cos(angle) * length, center.y + Math.sin(angle) * length);
-    ctx.stroke();
-  }
-  ctx.restore();
-}
-
-function drawGroundStep(ctx: CanvasRenderingContext2D, point: Point, board: ReturnType<typeof getBoardGeometry>, progress: number) {
-  const center = board.pointToCanvas(point);
-  ctx.save();
-  ctx.globalAlpha = 0.28 + progress * 0.5;
-  ctx.strokeStyle = "#318985";
-  ctx.lineWidth = Math.max(2, board.cell * 0.06);
-  ctx.setLineDash([board.cell * 0.1, board.cell * 0.08]);
-  ctx.beginPath();
-  ctx.arc(center.x, center.y, board.cell * (0.25 + progress * 0.12), 0, Math.PI * 2);
-  ctx.stroke();
   ctx.restore();
 }
 
@@ -326,8 +298,7 @@ function getCapturePhase(progress: number): { phase: CapturePhase; pose: number;
 export function CannonPlayground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
-  const rocketImageRef = useRef<HTMLImageElement | null>(null);
-  const settledImageRef = useRef<HTMLImageElement | null>(null);
+  const redCannonImageRef = useRef<HTMLImageElement | null>(null);
   const pawnImageRef = useRef<HTMLImageElement | null>(null);
   const positionRef = useRef<Position>(clonePosition(INITIAL_POSITION));
   const selectedPieceIdRef = useRef<string | null>(null);
@@ -343,7 +314,7 @@ export function CannonPlayground() {
   const [lastAction, setLastAction] = useState<Action | null>(null);
   const [lastCommand, setLastCommand] = useState<AnimationCommand | null>(null);
   const [result, setResult] = useState("先點選紅炮，棋盤會顯示所有合法落點。");
-  const [assets, setAssets] = useState<{ rocket: AssetState; settled: AssetState; pawn: AssetState }>({ rocket: "loading", settled: "loading", pawn: "loading" });
+  const [assets, setAssets] = useState<{ cannon: AssetState; pawn: AssetState }>({ cannon: "loading", pawn: "loading" });
 
   const legalActions = useMemo(
     () => selectedPieceId ? getLegalActions(position, selectedPieceId) as Action[] : [],
@@ -407,30 +378,25 @@ export function CannonPlayground() {
     if (!canvas || !stage) return undefined;
     const ctx = canvas.getContext("2d");
     if (!ctx) {
-      queueMicrotask(() => setAssets({ rocket: "error", settled: "error", pawn: "error" }));
+      queueMicrotask(() => setAssets({ cannon: "error", pawn: "error" }));
       return undefined;
     }
-    const rocketImage = new Image();
-    const settledImage = new Image();
+    const redCannonImage = new Image();
     const pawnImage = new Image();
-    rocketImageRef.current = rocketImage;
-    settledImageRef.current = settledImage;
+    redCannonImageRef.current = redCannonImage;
     pawnImageRef.current = pawnImage;
     let disposed = false;
-    const markAsset = (name: "rocket" | "settled" | "pawn", state: AssetState) => {
+    const markAsset = (name: "cannon" | "pawn", state: AssetState) => {
       if (!disposed) {
         setAssets((current) => ({ ...current, [name]: state }));
         renderRef.current?.(performance.now());
       }
     };
-    rocketImage.onload = () => markAsset("rocket", "ready");
-    settledImage.onload = () => markAsset("settled", "ready");
+    redCannonImage.onload = () => markAsset("cannon", "ready");
     pawnImage.onload = () => markAsset("pawn", "ready");
-    rocketImage.onerror = () => markAsset("rocket", "error");
-    settledImage.onerror = () => markAsset("settled", "error");
+    redCannonImage.onerror = () => markAsset("cannon", "error");
     pawnImage.onerror = () => markAsset("pawn", "error");
-    rocketImage.src = ROCKET_SRC;
-    settledImage.src = ROCKET_SETTLED_SRC;
+    redCannonImage.src = RED_CANNON_SRC;
     pawnImage.src = BLACK_PAWN_SRC;
 
     let width = 1;
@@ -477,27 +443,38 @@ export function CannonPlayground() {
       if (currentAnimation?.command.type === "rocket-capture") {
         const capturePhase = getCapturePhase(progress);
         const command = currentAnimation.command;
-        const contract = getRocketRenderContract(capturePhase.phase);
+        const facing = getRedCannonFacing(command.direction);
+        const attackFrame = getRedCannonActionFrame("attack", (capturePhase.pose + 0.1) / 4);
         if (capturePhase.phase === "rocket-flight") {
           const flightPoint = getRocketArcPoint(command.from, command.to, capturePhase.localProgress);
-          const rotation = command.direction.axis === "row"
-            ? getRocketPoseRotation(command.from, command.to, capturePhase.localProgress)
-            : command.direction.angle;
-          drawRocketPose(ctx, rocketImageRef.current, flightPoint, contract.pose ?? 2, board, rotation, command.direction.mirrorX);
-          drawSparks(ctx, command.to, board, capturePhase.localProgress);
+          // The accepted attack strip already encodes a left-facing body and
+          // flame. Keep the feet horizontal during the arc; AnimationCommand
+          // still owns the path and the sole source-space mirror decision.
+          drawRedCannonFrame(ctx, redCannonImageRef.current, flightPoint, board, attackFrame, facing.mirrorX);
         } else if (capturePhase.phase === "landing") {
-          drawRocketPose(ctx, rocketImageRef.current, command.to, contract.pose ?? 3, board, command.direction.axis === "row" ? getRocketPoseRotation(command.from, command.to, 1) : command.direction.angle, command.direction.mirrorX);
-          drawSparks(ctx, command.to, board, capturePhase.localProgress);
+          drawRedCannonFrame(ctx, redCannonImageRef.current, command.to, board, attackFrame, facing.mirrorX);
         } else {
-          drawRocketSettled(ctx, settledImageRef.current, command.from, board);
+          drawRedCannonFrame(ctx, redCannonImageRef.current, command.from, board, attackFrame, facing.mirrorX);
           if (capturePhase.phase === "aim/fire") drawActionMarker(ctx, currentAnimation.action, board, true, now, reducedMotionRef.current);
         }
       } else if (currentAnimation?.command.type === "move") {
-        drawRocketSettled(ctx, settledImageRef.current, currentAnimation.command.from, board);
-        drawGroundStep(ctx, currentAnimation.command.to, board, progress);
+        const command = currentAnimation.command;
+        const facing = getRedCannonFacing(command.direction);
+        const walkFrame = getRedCannonActionFrame("walk", progress);
+        drawRedCannonFrame(
+          ctx,
+          redCannonImageRef.current,
+          getLinearTravelPoint(command.from, command.to, progress),
+          board,
+          walkFrame,
+          facing.mirrorX,
+        );
       } else {
         const cannon = currentPosition.pieces.find((piece) => piece.type === "cannon");
-        if (cannon) drawRocketSettled(ctx, settledImageRef.current, cannon.position, board);
+        if (cannon) {
+          const idleFrame = getRedCannonActionFrame("idle", (now / 1000 * 4.17) % 1);
+          drawRedCannonFrame(ctx, redCannonImageRef.current, cannon.position, board, idleFrame);
+        }
       }
       if (currentAnimation) {
         if (animationRef.current) frameId = window.requestAnimationFrame(render);
@@ -532,14 +509,11 @@ export function CannonPlayground() {
       resizeObserver.disconnect();
       renderRef.current = null;
       startFrameLoopRef.current = null;
-      rocketImage.onload = null;
-      rocketImage.onerror = null;
-      settledImage.onload = null;
-      settledImage.onerror = null;
+      redCannonImage.onload = null;
+      redCannonImage.onerror = null;
       pawnImage.onload = null;
       pawnImage.onerror = null;
-      rocketImageRef.current = null;
-      settledImageRef.current = null;
+      redCannonImageRef.current = null;
       pawnImageRef.current = null;
     };
   }, []);
@@ -606,7 +580,7 @@ export function CannonPlayground() {
 
   const selectedLabel = selectedPieceId === "red-cannon" ? "紅炮（red-cannon）" : "尚未選取";
   const actionList = [...moveActions, ...captureActions];
-  const assetError = assets.rocket === "error" || assets.settled === "error" || assets.pawn === "error";
+  const assetError = assets.cannon === "error" || assets.pawn === "error";
 
   return (
     <main className="commander-app cannon-playground-app" aria-label="可玩炮局規則與 action contract 驗證">
@@ -619,9 +593,9 @@ export function CannonPlayground() {
           <div className="stage-heading"><div><span className="panel-kicker">PUBLIC SEAM · {phase === "committed" ? "COMMITTED" : "INTERACTIVE"}</span><h2>先選紅炮，再選一個合法落點</h2></div><span className="stage-chip">9×10 交叉線</span></div>
           <div ref={stageRef} className="commander-canvas-wrap cannon-playground-canvas-wrap">
             <canvas ref={canvasRef} className="commander-canvas cannon-playground-canvas" aria-label="可點擊紅炮、合法移動與火箭炮吃子落點的 9×10 中國象棋棋盤" onClick={handleCanvasClick} tabIndex={0} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); selectCannon(); } }} />
-            {assets.rocket === "loading" || assets.settled === "loading" || assets.pawn === "loading" ? <div className="asset-message">載入炮局角色資產…</div> : null}
-            {assetError ? <div className="asset-message is-error">正式資產載入失敗，仍保留純規則互動；未改寫既有 PNG。</div> : null}
-            <div className="layer-note cannon-layer-note"><span>✦</span>{animation ? (animation.command.type === "rocket-capture" ? "AnimationCommand · transient VFX" : "grounded step indicator") : "紅炮 settled anchor · screen 保留"}</div>
+            {assets.cannon === "loading" || assets.pawn === "loading" ? <div className="asset-message">載入正式紅炮 atlas 與黑卒資產…</div> : null}
+            {assetError ? <div className="asset-message is-error">正式角色資產載入失敗，仍保留純規則互動；未改寫既有 accepted PNG。</div> : null}
+            <div className="layer-note cannon-layer-note"><span>✦</span>{animation ? (animation.command.type === "rocket-capture" ? "AnimationCommand · transient attack row" : "formal walk row · grounded") : "formal idle row · foot anchor · screen 保留"}</div>
           </div>
           <div className="stage-footer"><span><i className="legend-dot legend-teal" />方框：一般 move</span><span><i className="legend-dot legend-red" />圓環：rocket-capture</span><span>棋子落在交叉點，不是格子中心</span></div>
         </section>
@@ -645,8 +619,8 @@ export function CannonPlayground() {
           </div>
           <div className="feature-list cannon-feature-list">
             <div><span className="feature-icon">🧭</span><div><strong>規則是唯一入口</strong><small>UI 不自行猜 target 或 Screen，全部由 engine Action 驗證。</small></div></div>
-            <div><span className="feature-icon">🚀</span><div><strong>左右共用 trajectory</strong><small>左飛鏡像，右飛不鏡像；火焰留在後方。</small></div></div>
-            <div><span className="feature-icon">🌱</span><div><strong>一般移動誠實落地</strong><small>暫用 grounded step indicator，尚無正式紅炮 directional walk atlas。</small></div></div>
+            <div><span className="feature-icon">🚀</span><div><strong>正式攻擊四幀</strong><small>攻擊 row 面向左；AnimationCommand 向右時繞腳底 anchor 鏡像。</small></div></div>
+            <div><span className="feature-icon">🌱</span><div><strong>一般移動正式走路</strong><small>水平移動鏡像；垂直移動誠實使用同一套 front-facing walk row。</small></div></div>
           </div>
           <p className="panel-note">本切片完成後會交給黑方；尚無黑方 AI。按「重設」重新驗證下一個炮局。</p>
         </aside>

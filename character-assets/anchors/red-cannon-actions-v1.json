@@ -1,0 +1,771 @@
+{
+  "schemaVersion": "1.0.0",
+  "atlasId": "red-cannon-actions-v1",
+  "source": {
+    "kind": "generated",
+    "path": "scripts/generate_red_cannon_atlas.mjs",
+    "script": "scripts/generate_red_cannon_atlas.mjs",
+    "method": "sharp-row-level-reference-body-scale-and-alpha-contact-band",
+    "evidence": "generator output measured from four accepted review strips",
+    "alphaThreshold": 32,
+    "contactThreshold": 64,
+    "contactBandHeight": 10,
+    "groundingTarget": {
+      "x": 192,
+      "y": 369
+    },
+    "provenance": [
+      {
+        "name": "idle",
+        "source": "public/reviews/red-cannon-idle-row-v1.png",
+        "frameBounds": [
+          0,
+          496,
+          992,
+          1488,
+          1983
+        ],
+        "referenceBodyHeightPx": 590
+      },
+      {
+        "name": "walk",
+        "source": "public/reviews/red-cannon-walk-row-v1.png",
+        "frameBounds": [
+          0,
+          496,
+          992,
+          1487,
+          1983
+        ],
+        "referenceBodyHeightPx": 571
+      },
+      {
+        "name": "attack",
+        "source": "public/reviews/red-cannon-attack-row-v1.png",
+        "frameBounds": [
+          0,
+          496,
+          992,
+          1487,
+          1983
+        ],
+        "referenceBodyHeightPx": 431
+      },
+      {
+        "name": "defeat",
+        "source": "public/reviews/red-cannon-defeat-row-v1.png",
+        "frameBounds": [
+          0,
+          496,
+          992,
+          1487,
+          1983
+        ],
+        "referenceBodyHeightPx": 496
+      }
+    ]
+  },
+  "canonicalBody": {
+    "heightPx": 343,
+    "targetHeightCells": 1.23,
+    "excludesFromScale": [
+      "back-cannon",
+      "handheld-cannon",
+      "rocket-flame",
+      "impact-vfx",
+      "dizzy-vfx"
+    ]
+  },
+  "frames": {
+    "0": [
+      {
+        "x": 190.477,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 190.794,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 190.164,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 190.967,
+        "y": 369,
+        "semantic": "foot-contact"
+      }
+    ],
+    "1": [
+      {
+        "x": 190.279,
+        "y": 368,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 194.695,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 199.792,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 191.93,
+        "y": 368,
+        "semantic": "foot-contact"
+      }
+    ],
+    "2": [
+      {
+        "x": 181.058,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 181.518,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 189.144,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 190.898,
+        "y": 369,
+        "semantic": "foot-contact"
+      }
+    ],
+    "3": [
+      {
+        "x": 192.347,
+        "y": 368,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 192.689,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 190.607,
+        "y": 368,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 187.293,
+        "y": 368,
+        "semantic": "foot-contact"
+      }
+    ]
+  },
+  "measurements": {
+    "0": [
+      {
+        "source": {
+          "left": 0,
+          "top": 0,
+          "width": 496,
+          "height": 793
+        },
+        "sourceVisibleBounds": {
+          "left": 107,
+          "top": 118,
+          "right": 465,
+          "bottom": 708
+        },
+        "sourceContactBand": {
+          "rows": 10,
+          "left": 168,
+          "right": 386,
+          "top": 698,
+          "bottom": 708
+        },
+        "rowReferenceBodyHeightPx": 590,
+        "rowScale": 0.5813559322033899,
+        "visibleBounds": {
+          "left": 92,
+          "top": 26,
+          "right": 300,
+          "bottom": 370
+        },
+        "visibleHeightPx": 344,
+        "contactBand": {
+          "rows": 10,
+          "left": 127,
+          "right": 255,
+          "top": 360,
+          "bottom": 370
+        }
+      },
+      {
+        "source": {
+          "left": 496,
+          "top": 0,
+          "width": 496,
+          "height": 793
+        },
+        "sourceVisibleBounds": {
+          "left": 81,
+          "top": 118,
+          "right": 440,
+          "bottom": 708
+        },
+        "sourceContactBand": {
+          "rows": 10,
+          "left": 142,
+          "right": 360,
+          "top": 698,
+          "bottom": 708
+        },
+        "rowReferenceBodyHeightPx": 590,
+        "rowScale": 0.5813559322033899,
+        "visibleBounds": {
+          "left": 476,
+          "top": 26,
+          "right": 684,
+          "bottom": 370
+        },
+        "visibleHeightPx": 344,
+        "contactBand": {
+          "rows": 10,
+          "left": 511,
+          "right": 639,
+          "top": 360,
+          "bottom": 370
+        }
+      },
+      {
+        "source": {
+          "left": 992,
+          "top": 0,
+          "width": 496,
+          "height": 793
+        },
+        "sourceVisibleBounds": {
+          "left": 58,
+          "top": 117,
+          "right": 414,
+          "bottom": 708
+        },
+        "sourceContactBand": {
+          "rows": 10,
+          "left": 118,
+          "right": 335,
+          "top": 698,
+          "bottom": 708
+        },
+        "rowReferenceBodyHeightPx": 590,
+        "rowScale": 0.5813559322033899,
+        "visibleBounds": {
+          "left": 860,
+          "top": 26,
+          "right": 1068,
+          "bottom": 370
+        },
+        "visibleHeightPx": 344,
+        "contactBand": {
+          "rows": 10,
+          "left": 895,
+          "right": 1022,
+          "top": 360,
+          "bottom": 370
+        }
+      },
+      {
+        "source": {
+          "left": 1488,
+          "top": 0,
+          "width": 495,
+          "height": 793
+        },
+        "sourceVisibleBounds": {
+          "left": 36,
+          "top": 118,
+          "right": 394,
+          "bottom": 708
+        },
+        "sourceContactBand": {
+          "rows": 10,
+          "left": 97,
+          "right": 315,
+          "top": 698,
+          "bottom": 708
+        },
+        "rowReferenceBodyHeightPx": 590,
+        "rowScale": 0.5813559322033899,
+        "visibleBounds": {
+          "left": 1244,
+          "top": 26,
+          "right": 1453,
+          "bottom": 370
+        },
+        "visibleHeightPx": 344,
+        "contactBand": {
+          "rows": 10,
+          "left": 1279,
+          "right": 1407,
+          "top": 360,
+          "bottom": 370
+        }
+      }
+    ],
+    "1": [
+      {
+        "source": {
+          "left": 0,
+          "top": 0,
+          "width": 496,
+          "height": 793
+        },
+        "sourceVisibleBounds": {
+          "left": 89,
+          "top": 122,
+          "right": 446,
+          "bottom": 693
+        },
+        "sourceContactBand": {
+          "rows": 10,
+          "left": 183,
+          "right": 260,
+          "top": 683,
+          "bottom": 693
+        },
+        "rowReferenceBodyHeightPx": 571,
+        "rowScale": 0.6007005253940455,
+        "visibleBounds": {
+          "left": 110,
+          "top": 410,
+          "right": 325,
+          "bottom": 753
+        },
+        "visibleHeightPx": 343,
+        "contactBand": {
+          "rows": 10,
+          "left": 163,
+          "right": 213,
+          "top": 743,
+          "bottom": 753
+        }
+      },
+      {
+        "source": {
+          "left": 496,
+          "top": 0,
+          "width": 496,
+          "height": 793
+        },
+        "sourceVisibleBounds": {
+          "left": 68,
+          "top": 122,
+          "right": 417,
+          "bottom": 689
+        },
+        "sourceContactBand": {
+          "rows": 10,
+          "left": 159,
+          "right": 328,
+          "top": 679,
+          "bottom": 689
+        },
+        "rowReferenceBodyHeightPx": 571,
+        "rowScale": 0.6007005253940455,
+        "visibleBounds": {
+          "left": 476,
+          "top": 413,
+          "right": 687,
+          "bottom": 754
+        },
+        "visibleHeightPx": 341,
+        "contactBand": {
+          "rows": 10,
+          "left": 531,
+          "right": 637,
+          "top": 744,
+          "bottom": 754
+        }
+      },
+      {
+        "source": {
+          "left": 992,
+          "top": 0,
+          "width": 495,
+          "height": 793
+        },
+        "sourceVisibleBounds": {
+          "left": 57,
+          "top": 122,
+          "right": 405,
+          "bottom": 693
+        },
+        "sourceContactBand": {
+          "rows": 10,
+          "left": 144,
+          "right": 304,
+          "top": 683,
+          "bottom": 692
+        },
+        "rowReferenceBodyHeightPx": 571,
+        "rowScale": 0.6007005253940455,
+        "visibleBounds": {
+          "left": 877,
+          "top": 411,
+          "right": 1086,
+          "bottom": 754
+        },
+        "visibleHeightPx": 343,
+        "contactBand": {
+          "rows": 10,
+          "left": 925,
+          "right": 1032,
+          "top": 744,
+          "bottom": 754
+        }
+      },
+      {
+        "source": {
+          "left": 1487,
+          "top": 0,
+          "width": 496,
+          "height": 793
+        },
+        "sourceVisibleBounds": {
+          "left": 49,
+          "top": 122,
+          "right": 404,
+          "bottom": 693
+        },
+        "sourceContactBand": {
+          "rows": 10,
+          "left": 217,
+          "right": 297,
+          "top": 683,
+          "bottom": 693
+        },
+        "rowReferenceBodyHeightPx": 571,
+        "rowScale": 0.6007005253940455,
+        "visibleBounds": {
+          "left": 1219,
+          "top": 410,
+          "right": 1433,
+          "bottom": 753
+        },
+        "visibleHeightPx": 343,
+        "contactBand": {
+          "rows": 10,
+          "left": 1320,
+          "right": 1369,
+          "top": 743,
+          "bottom": 753
+        }
+      }
+    ],
+    "2": [
+      {
+        "source": {
+          "left": 0,
+          "top": 0,
+          "width": 496,
+          "height": 793
+        },
+        "sourceVisibleBounds": {
+          "left": 104,
+          "top": 184,
+          "right": 428,
+          "bottom": 615
+        },
+        "sourceContactBand": {
+          "rows": 10,
+          "left": 154,
+          "right": 403,
+          "top": 605,
+          "bottom": 615
+        },
+        "rowReferenceBodyHeightPx": 431,
+        "rowScale": 0.7958236658932715,
+        "visibleBounds": {
+          "left": 17,
+          "top": 794,
+          "right": 276,
+          "bottom": 1138
+        },
+        "visibleHeightPx": 344,
+        "contactBand": {
+          "rows": 10,
+          "left": 55,
+          "right": 258,
+          "top": 1128,
+          "bottom": 1138
+        }
+      },
+      {
+        "source": {
+          "left": 496,
+          "top": 0,
+          "width": 496,
+          "height": 793
+        },
+        "sourceVisibleBounds": {
+          "left": 30,
+          "top": 224,
+          "right": 427,
+          "bottom": 617
+        },
+        "sourceContactBand": {
+          "rows": 10,
+          "left": 132,
+          "right": 306,
+          "top": 607,
+          "bottom": 617
+        },
+        "rowReferenceBodyHeightPx": 431,
+        "rowScale": 0.7958236658932715,
+        "visibleBounds": {
+          "left": 399,
+          "top": 825,
+          "right": 715,
+          "bottom": 1138
+        },
+        "visibleHeightPx": 313,
+        "contactBand": {
+          "rows": 10,
+          "left": 468,
+          "right": 621,
+          "top": 1128,
+          "bottom": 1138
+        }
+      },
+      {
+        "source": {
+          "left": 992,
+          "top": 0,
+          "width": 495,
+          "height": 793
+        },
+        "sourceVisibleBounds": {
+          "left": 15,
+          "top": 180,
+          "right": 426,
+          "bottom": 547
+        },
+        "sourceContactBand": {
+          "rows": 10,
+          "left": 230,
+          "right": 258,
+          "top": 537,
+          "bottom": 547
+        },
+        "rowReferenceBodyHeightPx": 431,
+        "rowScale": 0.7958236658932715,
+        "visibleBounds": {
+          "left": 778,
+          "top": 846,
+          "right": 1105,
+          "bottom": 1138
+        },
+        "visibleHeightPx": 292,
+        "contactBand": {
+          "rows": 10,
+          "left": 928,
+          "right": 972,
+          "top": 1128,
+          "bottom": 1138
+        }
+      },
+      {
+        "source": {
+          "left": 1487,
+          "top": 0,
+          "width": 496,
+          "height": 793
+        },
+        "sourceVisibleBounds": {
+          "left": 59,
+          "top": 181,
+          "right": 349,
+          "bottom": 629
+        },
+        "sourceContactBand": {
+          "rows": 10,
+          "left": 97,
+          "right": 295,
+          "top": 619,
+          "bottom": 629
+        },
+        "rowReferenceBodyHeightPx": 431,
+        "rowScale": 0.7958236658932715,
+        "visibleBounds": {
+          "left": 1230,
+          "top": 781,
+          "right": 1461,
+          "bottom": 1138
+        },
+        "visibleHeightPx": 357,
+        "contactBand": {
+          "rows": 10,
+          "left": 1260,
+          "right": 1418,
+          "top": 1128,
+          "bottom": 1138
+        }
+      }
+    ],
+    "3": [
+      {
+        "source": {
+          "left": 0,
+          "top": 0,
+          "width": 496,
+          "height": 793
+        },
+        "sourceVisibleBounds": {
+          "left": 118,
+          "top": 151,
+          "right": 442,
+          "bottom": 647
+        },
+        "sourceContactBand": {
+          "rows": 10,
+          "left": 267,
+          "right": 329,
+          "top": 637,
+          "bottom": 647
+        },
+        "rowReferenceBodyHeightPx": 496,
+        "rowScale": 0.6915322580645161,
+        "visibleBounds": {
+          "left": 68,
+          "top": 1178,
+          "right": 293,
+          "bottom": 1521
+        },
+        "visibleHeightPx": 343,
+        "contactBand": {
+          "rows": 10,
+          "left": 171,
+          "right": 218,
+          "top": 1511,
+          "bottom": 1521
+        }
+      },
+      {
+        "source": {
+          "left": 496,
+          "top": 0,
+          "width": 496,
+          "height": 793
+        },
+        "sourceVisibleBounds": {
+          "left": 22,
+          "top": 169,
+          "right": 410,
+          "bottom": 656
+        },
+        "sourceContactBand": {
+          "rows": 10,
+          "left": 179,
+          "right": 253,
+          "top": 646,
+          "bottom": 656
+        },
+        "rowReferenceBodyHeightPx": 496,
+        "rowScale": 0.6915322580645161,
+        "visibleBounds": {
+          "left": 443,
+          "top": 1185,
+          "right": 712,
+          "bottom": 1522
+        },
+        "visibleHeightPx": 337,
+        "contactBand": {
+          "rows": 10,
+          "left": 551,
+          "right": 608,
+          "top": 1512,
+          "bottom": 1522
+        }
+      },
+      {
+        "source": {
+          "left": 992,
+          "top": 0,
+          "width": 495,
+          "height": 793
+        },
+        "sourceVisibleBounds": {
+          "left": 77,
+          "top": 217,
+          "right": 396,
+          "bottom": 667
+        },
+        "sourceContactBand": {
+          "rows": 10,
+          "left": 211,
+          "right": 264,
+          "top": 657,
+          "bottom": 667
+        },
+        "rowReferenceBodyHeightPx": 496,
+        "rowScale": 0.6915322580645161,
+        "visibleBounds": {
+          "left": 852,
+          "top": 1210,
+          "right": 1073,
+          "bottom": 1521
+        },
+        "visibleHeightPx": 311,
+        "contactBand": {
+          "rows": 10,
+          "left": 866,
+          "right": 996,
+          "top": 1511,
+          "bottom": 1521
+        }
+      },
+      {
+        "source": {
+          "left": 1487,
+          "top": 0,
+          "width": 496,
+          "height": 793
+        },
+        "sourceVisibleBounds": {
+          "left": 69,
+          "top": 238,
+          "right": 375,
+          "bottom": 670
+        },
+        "sourceContactBand": {
+          "rows": 10,
+          "left": 186,
+          "right": 254,
+          "top": 660,
+          "bottom": 670
+        },
+        "rowReferenceBodyHeightPx": 496,
+        "rowScale": 0.6915322580645161,
+        "visibleBounds": {
+          "left": 1246,
+          "top": 1222,
+          "right": 1459,
+          "bottom": 1521
+        },
+        "visibleHeightPx": 299,
+        "contactBand": {
+          "rows": 10,
+          "left": 1258,
+          "right": 1381,
+          "top": 1511,
+          "bottom": 1521
+        }
+      }
+    ]
+  }
+}
