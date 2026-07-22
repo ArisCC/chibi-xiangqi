@@ -92,6 +92,8 @@ actions tied to the current ChatGPT user. Leave public content anonymous.
 - `npm run test:direction-render`: verify manifest-driven facing, anchor-centered mirror, vertical representation, and opposite rear vector
 - `npm run check:direction-render`: fail-closed predeploy gate for every formal character manifest
 - `XiangqiGameShell` / `XiangqiBoardRenderer`: integration seam for the complete 32-piece game, single-player AI, and owner-only room modes
+- `npm run test:online-room`: verify two-client create/join/sync/stale/side/reconnect/rematch behavior
+- `app/onlineRoom/README.md`: authoritative polling room protocol, D1 schema, reconnect token, and engine adapter seam
 - `npm run check:character-optical-sizes`: verify the generated roster scale registry and public projection
 - `npm test`: build the starter and verify its rendered loading skeleton
 - `npm run db:generate`: generate Drizzle migrations after schema changes
