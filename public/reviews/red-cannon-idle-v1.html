@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>紅炮待機動畫 v1</title>
+    <style>
+      :root { color-scheme: light; font-family: ui-rounded, "Noto Sans TC", system-ui, sans-serif; }
+      * { box-sizing: border-box; }
+      body {
+        min-height: 100svh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        color: #4c271d;
+        background: radial-gradient(circle at top, #fff7df, #efd29a);
+      }
+      main { width: min(720px, 100%); text-align: center; }
+      h1 { margin: 0 0 8px; font-size: clamp(24px, 6vw, 38px); }
+      p { margin: 0 0 18px; color: #795142; }
+      .stage {
+        position: relative;
+        overflow: hidden;
+        border: 5px solid #9a5b3b;
+        border-radius: 28px;
+        background: #f8d79f;
+        box-shadow: 0 18px 48px rgb(101 55 28 / 18%);
+      }
+      canvas { display: block; width: 100%; height: auto; }
+      .hint { margin-top: 16px; font-size: 14px; }
+      @media (max-width: 520px) {
+        body { padding: 12px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>紅炮・待機動畫 v1</h1>
+      <p>四幀循環：待機 → 眨眼 → 換氣 → 回到待機</p>
+      <div class="stage" aria-label="紅炮待機動畫循環播放">
+        <canvas width="720" height="620" role="img" aria-label="紅炮站在棋盤交叉點上呼吸與眨眼"></canvas>
+      </div>
+      <p class="hint">此頁只用於角色動畫驗收，尚未替換遊戲資產。</p>
+    </main>
+    <script>
+      const canvas = document.querySelector("canvas");
+      const ctx = canvas.getContext("2d");
+      const image = new Image();
+      const frameBounds = [0, 496, 992, 1488, 1983];
+      const anchors = [
+        { x: 278.695, y: 707, visibleHeight: 590 },
+        { x: 252.922, y: 707, visibleHeight: 590 },
+        { x: 228.032, y: 707, visibleHeight: 591 },
+        { x: 208.2, y: 707, visibleHeight: 590 },
+      ];
+      const boardPoint = { x: 360, y: 520 };
+      const targetVisibleHeight = 390;
+      let frame = 0;
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#f8d79f";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.strokeStyle = "#9c5d3f";
+        ctx.lineWidth = 3;
+        for (const y of [120, 320, 520]) {
+          ctx.beginPath();
+          ctx.moveTo(48, y);
+          ctx.lineTo(672, y);
+          ctx.stroke();
+        }
+        for (const x of [160, 360, 560]) {
+          ctx.beginPath();
+          ctx.moveTo(x, 60);
+          ctx.lineTo(x, 570);
+          ctx.stroke();
+        }
+        ctx.fillStyle = "#8c4c32";
+        ctx.beginPath();
+        ctx.arc(boardPoint.x, boardPoint.y, 7, 0, Math.PI * 2);
+        ctx.fill();
+
+        const sourceLeft = frameBounds[frame];
+        const sourceWidth = frameBounds[frame + 1] - sourceLeft;
+        const anchor = anchors[frame];
+        const scale = targetVisibleHeight / anchor.visibleHeight;
+        const destinationWidth = sourceWidth * scale;
+        const destinationHeight = image.height * scale;
+        const destinationX = boardPoint.x - anchor.x * scale;
+        const destinationY = boardPoint.y - anchor.y * scale;
+        ctx.drawImage(
+          image,
+          sourceLeft,
+          0,
+          sourceWidth,
+          image.height,
+          destinationX,
+          destinationY,
+          destinationWidth,
+          destinationHeight,
+        );
+      }
+
+      image.addEventListener("load", () => {
+        draw();
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          setInterval(() => {
+            frame = (frame + 1) % 4;
+            draw();
+          }, 400);
+        }
+      });
+      image.src = "./red-cannon-idle-row-v1.png";
+    </script>
+  </body>
+</html>
