@@ -23,7 +23,7 @@
     <div class="error" id="error" hidden></div>
   </main>
   <script>
-    const registryUrl="../character-assets/size-profiles/optical-size-profiles-v1.json?v=optical-normalizer-v1";
+    const registryUrl="./generated/optical-size-profiles-v1.json?v=optical-normalizer-v1";
     const canvas=document.querySelector("#roster-board"),ctx=canvas.getContext("2d"),rosterElement=document.querySelector("#roster"),errorElement=document.querySelector("#error"),statusElement=document.querySelector("#roster-status"),policyElement=document.querySelector("#policy-label");
     const formatScale=(value)=>value.toFixed(3),formatRatio=(value)=>(value*100).toFixed(0)+"%";
     function statusFor(profile){if(profile.qa.status==="fail")return{label:"fail",className:"is-fail"};if(profile.approval.status==="pending_visual_review")return{label:"pending",className:"is-pending"};return{label:"pass",className:"is-pass"}}

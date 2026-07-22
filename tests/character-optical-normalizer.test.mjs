@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { cp, mkdtemp, mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -13,6 +14,12 @@ import {
 } from "../scripts/generate_character_optical_sizes.mjs";
 
 const root = path.resolve(new URL("..", import.meta.url).pathname);
+const canonicalRegistryPath = "character-assets/size-profiles/optical-size-profiles-v1.json";
+const publicProjectionPath = "public/reviews/generated/optical-size-profiles-v1.json";
+
+function sha256(content) {
+  return createHash("sha256").update(content).digest("hex");
+}
 
 async function createFixtureRoot() {
   const fixtureRoot = await mkdtemp(path.join(os.tmpdir(), "optical-normalizer-fixture-"));
@@ -41,6 +48,20 @@ test("generates a deterministic roster registry from the formal action manifests
   assert.ok(Math.abs(cannon.recommendedRuntimeDisplayScale - 1.28) <= 0.015);
   assert.equal(cannon.actionFrameScales.length, 16);
   assert.equal(new Set(cannon.actionFrameScales).size, 1);
+});
+
+test("publishes a byte-identical generated registry at the public review data seam", async () => {
+  const canonical = await readFile(path.join(root, canonicalRegistryPath));
+  const projection = await readFile(path.join(root, publicProjectionPath));
+  const registry = JSON.parse(canonical.toString("utf8"));
+
+  assert.equal(projection.equals(canonical), true);
+  assert.equal(sha256(projection), sha256(canonical));
+  assert.deepEqual(registry.publicProjection, {
+    path: publicProjectionPath,
+    sourcePath: canonicalRegistryPath,
+    purpose: "public review data; byte-identical generated projection",
+  });
 });
 
 test("discovers a new formal character through the manifest contract", async () => {
@@ -91,7 +112,14 @@ test("check mode catches stale PNG, stale anchors, and hand-edited manifest scal
   try {
     await writeOpticalSizeRegistry({ root: fixtureRoot });
     const registryPath = path.join(fixtureRoot, "character-assets/size-profiles/optical-size-profiles-v1.json");
+    const projectionPath = path.join(fixtureRoot, publicProjectionPath);
     const registry = JSON.parse(await readFile(registryPath, "utf8"));
+    const staleProjection = JSON.parse(await readFile(projectionPath, "utf8"));
+    staleProjection.rosterStatus = "fail";
+    await writeFile(projectionPath, `${JSON.stringify(staleProjection, null, 2)}\n`);
+    await assert.rejects(checkOpticalSizeRegistry({ root: fixtureRoot }), /public.*projection.*stale/i);
+    await writeOpticalSizeRegistry({ root: fixtureRoot });
+
     const cannon = registry.characters.find((profile) => profile.characterId === "red-cannon");
     const manifestPath = path.join(fixtureRoot, "character-assets/manifests/red-cannon.json");
     const manifest = JSON.parse(await readFile(manifestPath, "utf8"));

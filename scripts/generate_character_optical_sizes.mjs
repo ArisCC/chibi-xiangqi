@@ -7,6 +7,7 @@ import sharp from "sharp";
 
 const MODULE_ROOT = path.resolve(new URL("..", import.meta.url).pathname);
 const REGISTRY_RELATIVE_PATH = "character-assets/size-profiles/optical-size-profiles-v1.json";
+const PUBLIC_REGISTRY_RELATIVE_PATH = "public/reviews/generated/optical-size-profiles-v1.json";
 const POLICY_RELATIVE_PATH = "character-assets/size-profiles/optical-size-policy-v1.json";
 const ALGORITHM_VERSION = "optical-normalizer-v1";
 const FRAME_ROW = 0;
@@ -405,6 +406,11 @@ export async function buildOpticalSizeRegistry({ root = MODULE_ROOT, sourceRoot 
     algorithmVersion: ALGORITHM_VERSION,
     policyPath: POLICY_RELATIVE_PATH,
     generatedBy: "scripts/generate_character_optical_sizes.mjs",
+    publicProjection: {
+      path: PUBLIC_REGISTRY_RELATIVE_PATH,
+      sourcePath: REGISTRY_RELATIVE_PATH,
+      purpose: "public review data; byte-identical generated projection",
+    },
     reference: {
       characterId: OPTICAL_SIZE_POLICY.reference.characterId,
       atlasId: OPTICAL_SIZE_POLICY.reference.atlasId,
@@ -433,8 +439,10 @@ export async function writeOpticalSizeRegistry({ root = MODULE_ROOT, sourceRoot 
   await prepareFixtureRoot({ root, sourceRoot });
   const registry = await buildOpticalSizeRegistry({ root });
   const registryPath = path.join(root, REGISTRY_RELATIVE_PATH);
+  const publicRegistryPath = path.join(root, PUBLIC_REGISTRY_RELATIVE_PATH);
   const registryContent = canonicalJson(registry);
   await atomicWrite(registryPath, registryContent);
+  await atomicWrite(publicRegistryPath, registryContent);
   const registryDigest = sha256(registryContent);
   const discoveries = await discoverFormalActionAtlases({ root });
   for (const discovery of discoveries) {
@@ -455,11 +463,18 @@ export async function writeOpticalSizeRegistry({ root = MODULE_ROOT, sourceRoot 
 
 export async function checkOpticalSizeRegistry({ root = MODULE_ROOT } = {}) {
   const registryPath = path.join(root, REGISTRY_RELATIVE_PATH);
+  const publicRegistryPath = path.join(root, PUBLIC_REGISTRY_RELATIVE_PATH);
   assert(await isFile(registryPath), `generated optical registry is missing: ${REGISTRY_RELATIVE_PATH}`);
+  assert(await isFile(publicRegistryPath), `public optical registry projection is missing: ${PUBLIC_REGISTRY_RELATIVE_PATH}`);
+  const registryContent = await readFile(registryPath);
+  const publicRegistryContent = await readFile(publicRegistryPath);
+  assert(publicRegistryContent.equals(registryContent), `public optical registry projection is stale: ${PUBLIC_REGISTRY_RELATIVE_PATH}`);
   const existing = await readJson(registryPath, "generated optical registry");
   const expected = await buildOpticalSizeRegistry({ root });
   assert(JSON.stringify(existing) === JSON.stringify(expected), "generated optical registry is stale; run --write");
-  const registryDigest = await sha256File(registryPath);
+  const registryDigest = sha256(registryContent);
+  assert(existing.publicProjection?.path === PUBLIC_REGISTRY_RELATIVE_PATH, "public optical registry projection path is stale");
+  assert(existing.publicProjection?.sourcePath === REGISTRY_RELATIVE_PATH, "public optical registry projection source is stale");
   const discoveries = await discoverFormalActionAtlases({ root });
   for (const discovery of discoveries) {
     const profile = existing.characters.find((candidate) => candidate.characterId === discovery.manifest.characterId);
@@ -471,7 +486,7 @@ export async function checkOpticalSizeRegistry({ root = MODULE_ROOT } = {}) {
     assert(source.profileId === profile.characterId && source.algorithmVersion === ALGORITHM_VERSION, `${discovery.manifest.characterId} optical profile source metadata is stale`);
     assert(source.registryDigest === registryDigest, `${discovery.manifest.characterId} optical profile registry digest is stale`);
   }
-  return { status: "pass", characters: existing.characters.length, registryDigest };
+  return { status: "pass", characters: existing.characters.length, registryDigest, publicProjectionPath: PUBLIC_REGISTRY_RELATIVE_PATH };
 }
 
 function printResult(result) {
@@ -484,7 +499,7 @@ async function main() {
   const root = rootIndex >= 0 ? path.resolve(process.argv[rootIndex + 1]) : MODULE_ROOT;
   if (args.has("--write")) {
     const registry = await writeOpticalSizeRegistry({ root });
-    printResult({ mode: "write", registryPath: path.join(root, REGISTRY_RELATIVE_PATH), rosterStatus: registry.rosterStatus, characters: registry.characters.map((profile) => ({ characterId: profile.characterId, recommendedRuntimeDisplayScale: profile.recommendedRuntimeDisplayScale })) });
+    printResult({ mode: "write", registryPath: path.join(root, REGISTRY_RELATIVE_PATH), publicProjectionPath: path.join(root, PUBLIC_REGISTRY_RELATIVE_PATH), rosterStatus: registry.rosterStatus, characters: registry.characters.map((profile) => ({ characterId: profile.characterId, recommendedRuntimeDisplayScale: profile.recommendedRuntimeDisplayScale })) });
     return;
   }
   const result = await checkOpticalSizeRegistry({ root });

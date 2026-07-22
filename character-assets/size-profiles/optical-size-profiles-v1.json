@@ -3,6 +3,11 @@
   "algorithmVersion": "optical-normalizer-v1",
   "policyPath": "character-assets/size-profiles/optical-size-policy-v1.json",
   "generatedBy": "scripts/generate_character_optical_sizes.mjs",
+  "publicProjection": {
+    "path": "public/reviews/generated/optical-size-profiles-v1.json",
+    "sourcePath": "character-assets/size-profiles/optical-size-profiles-v1.json",
+    "purpose": "public review data; byte-identical generated projection"
+  },
   "reference": {
     "characterId": "black-pawn",
     "atlasId": "black-pawn-actions-v1",
