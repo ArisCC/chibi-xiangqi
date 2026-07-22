@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>紅炮走路動畫 v1</title>
+    <style>
+      :root { color-scheme: light; font-family: ui-rounded, "Noto Sans TC", system-ui, sans-serif; }
+      * { box-sizing: border-box; }
+      body {
+        min-height: 100svh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        color: #4c271d;
+        background: radial-gradient(circle at top, #fff7df, #efd29a);
+      }
+      main { width: min(720px, 100%); text-align: center; }
+      h1 { margin: 0 0 8px; font-size: clamp(24px, 6vw, 38px); }
+      p { margin: 0 0 18px; color: #795142; }
+      .stage {
+        overflow: hidden;
+        border: 5px solid #9a5b3b;
+        border-radius: 28px;
+        background: #f8d79f;
+        box-shadow: 0 18px 48px rgb(101 55 28 / 18%);
+      }
+      canvas { display: block; width: 100%; height: auto; }
+      .hint { margin-top: 16px; font-size: 14px; }
+      @media (max-width: 520px) { body { padding: 12px; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>紅炮・走路動畫 v1</h1>
+      <p>正面走一格：左右腳交替，腳底接觸點沿棋盤線移動</p>
+      <div class="stage" aria-label="紅炮沿棋盤向下走一個交叉點">
+        <canvas width="720" height="720" role="img" aria-label="紅炮從上方交叉點走到下方交叉點"></canvas>
+      </div>
+      <p class="hint">每次到達下方交叉點後會停一下，再從起點重播；尚未替換遊戲資產。</p>
+    </main>
+    <script>
+      const canvas = document.querySelector("canvas");
+      const ctx = canvas.getContext("2d");
+      const image = new Image();
+      const frameBounds = [0, 496, 992, 1487, 1983];
+      const anchors = [
+        { x: 225.126, y: 692, visibleHeight: 571 },
+        { x: 233.057, y: 688, visibleHeight: 567 },
+        { x: 197.93, y: 691, visibleHeight: 570 },
+        { x: 256.477, y: 692, visibleHeight: 571 },
+      ];
+      const startPoint = { x: 360, y: 380 };
+      const endPoint = { x: 360, y: 630 };
+      const targetVisibleHeight = 307.5;
+      const cycleMs = 2800;
+      const holdStartMs = 400;
+      const travelMs = 1600;
+      const holdEndMs = 800;
+      let animationStart = 0;
+
+      function drawBoard() {
+        ctx.fillStyle = "#f8d79f";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.strokeStyle = "#9c5d3f";
+        ctx.lineWidth = 3;
+        for (const y of [130, 380, 630]) {
+          ctx.beginPath();
+          ctx.moveTo(110, y);
+          ctx.lineTo(610, y);
+          ctx.stroke();
+        }
+        for (const x of [110, 360, 610]) {
+          ctx.beginPath();
+          ctx.moveTo(x, 80);
+          ctx.lineTo(x, 680);
+          ctx.stroke();
+        }
+        ctx.fillStyle = "#8c4c32";
+        for (const point of [startPoint, endPoint]) {
+          ctx.beginPath();
+          ctx.arc(point.x, point.y, 7, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function drawFrame(frame, progress) {
+        drawBoard();
+        const point = {
+          x: startPoint.x + (endPoint.x - startPoint.x) * progress,
+          y: startPoint.y + (endPoint.y - startPoint.y) * progress,
+        };
+        const sourceLeft = frameBounds[frame];
+        const sourceWidth = frameBounds[frame + 1] - sourceLeft;
+        const anchor = anchors[frame];
+        const scale = targetVisibleHeight / anchor.visibleHeight;
+        const destinationWidth = sourceWidth * scale;
+        const destinationHeight = image.height * scale;
+        ctx.drawImage(
+          image,
+          sourceLeft,
+          0,
+          sourceWidth,
+          image.height,
+          point.x - anchor.x * scale,
+          point.y - anchor.y * scale,
+          destinationWidth,
+          destinationHeight,
+        );
+      }
+
+      function animate(timestamp) {
+        if (!animationStart) animationStart = timestamp;
+        const elapsed = (timestamp - animationStart) % cycleMs;
+        let progress = 0;
+        let frame = 0;
+        if (elapsed < holdStartMs) {
+          progress = 0;
+          frame = 0;
+        } else if (elapsed < holdStartMs + travelMs) {
+          progress = (elapsed - holdStartMs) / travelMs;
+          frame = Math.floor(progress * 8) % 4;
+        } else {
+          progress = 1;
+          frame = 3;
+        }
+        drawFrame(frame, progress);
+        requestAnimationFrame(animate);
+      }
+
+      image.addEventListener("load", () => {
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) drawFrame(3, 1);
+        else requestAnimationFrame(animate);
+      });
+      image.src = "./red-cannon-walk-row-v1.png";
+    </script>
+  </body>
+</html>
