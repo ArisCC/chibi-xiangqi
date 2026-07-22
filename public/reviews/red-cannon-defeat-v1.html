@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>紅炮被吃動畫 v1</title>
+    <style>
+      :root { color-scheme: light; font-family: ui-rounded, "Noto Sans TC", system-ui, sans-serif; }
+      * { box-sizing: border-box; }
+      body {
+        min-height: 100svh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        color: #4c271d;
+        background: radial-gradient(circle at top, #fff7df, #efd29a);
+      }
+      main { width: min(820px, 100%); text-align: center; }
+      h1 { margin: 0 0 8px; font-size: clamp(24px, 6vw, 38px); }
+      p { margin: 0 0 18px; color: #795142; }
+      .stage {
+        overflow: hidden;
+        border: 5px solid #9a5b3b;
+        border-radius: 28px;
+        background: #f8d79f;
+        box-shadow: 0 18px 48px rgb(101 55 28 / 18%);
+      }
+      canvas { display: block; width: 100%; height: auto; }
+      .legend {
+        display: flex;
+        justify-content: center;
+        gap: 18px;
+        flex-wrap: wrap;
+        margin-top: 15px;
+        font-size: 14px;
+        color: #795142;
+      }
+      .dot { display: inline-block; width: 10px; height: 10px; margin-right: 5px; border-radius: 50%; }
+      .red { background: #ce3c28; }
+      .black { background: #35312d; }
+      @media (max-width: 520px) { body { padding: 12px; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>紅炮・被吃退場 v1</h1>
+      <p>已過河黑卒向右吃一格：紅炮暈眩退場，黑卒留在目標交叉點</p>
+      <div class="stage" aria-label="黑卒在相鄰交叉點向右吃掉紅炮">
+        <canvas width="820" height="560" role="img" aria-label="黑卒向右移動一格，紅炮暈眩坐下並淡出"></canvas>
+      </div>
+      <div class="legend">
+        <span><i class="dot black"></i>黑卒：已過河，可向右吃一格</span>
+        <span><i class="dot red"></i>紅炮：受擊後退場</span>
+      </div>
+    </main>
+    <script type="module">
+      import { getCharacterScale } from "./character-size-contract-v1.js";
+
+      const canvas = document.querySelector("canvas");
+      const ctx = canvas.getContext("2d");
+      const pawn = new Image();
+      const pawnWalk = new Image();
+      const cannonIdle = new Image();
+      const cannonDefeat = new Image();
+      const gridCell = 135;
+      const pawnStart = { x: 410, y: 400 };
+      const cannonPoint = { x: 545, y: 400 };
+      const pawnScale = getCharacterScale("black-pawn-actions-v1", gridCell);
+      const pawnWalkScale = getCharacterScale("black-pawn-directional-walk-v1", gridCell);
+      const cannonIdleScale = getCharacterScale("red-cannon-attack-row-v1", gridCell);
+      const cannonDefeatScale = getCharacterScale("red-cannon-defeat-row-v1", gridCell);
+      const cannonFrameBounds = [0, 496, 992, 1487, 1983];
+      const cannonIdleAnchor = { x: 201.429, y: 629 };
+      const defeatAnchors = [
+        { x: 296.359, y: 647 },
+        { x: 214.346, y: 656 },
+        { x: 234.436, y: 667 },
+        { x: 211.622, y: 670 },
+      ];
+      const pawnAttackAnchors = [
+        { x: 171.9, y: 369 },
+        { x: 185.4, y: 368 },
+        { x: 240.8, y: 369 },
+        { x: 223.1, y: 369 },
+      ];
+      const pawnRightWalkAnchors = [
+        { x: 179.8, y: 369 },
+        { x: 165.0, y: 369 },
+        { x: 166.4, y: 368 },
+        { x: 170.1, y: 369 },
+      ];
+      const holdMs = 800;
+      const windupMs = 450;
+      const strikeMs = 900;
+      const defeatHoldMs = 500;
+      const fadeMs = 650;
+      const advanceMs = 600;
+      const committedMs = 1200;
+      const cycleMs = holdMs + windupMs + strikeMs + defeatHoldMs + fadeMs + advanceMs + committedMs;
+      let animationStart = 0;
+
+      function smoothstep(value) {
+        return value * value * (3 - 2 * value);
+      }
+
+      function drawBoard() {
+        ctx.fillStyle = "#f8d79f";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.strokeStyle = "#9c5d3f";
+        ctx.lineWidth = 3;
+        for (const y of [130, 265, 400, 535]) {
+          ctx.beginPath();
+          ctx.moveTo(72, y);
+          ctx.lineTo(748, y);
+          ctx.stroke();
+        }
+        for (const x of [140, 275, 410, 545, 680]) {
+          ctx.beginPath();
+          ctx.moveTo(x, 80);
+          ctx.lineTo(x, 535);
+          ctx.stroke();
+        }
+        ctx.fillStyle = "#8c4c32";
+        for (const point of [pawnStart, cannonPoint]) {
+          ctx.beginPath();
+          ctx.arc(point.x, point.y, 6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function drawPawn(row, frame, point) {
+        const anchor = row === 2 ? pawnAttackAnchors[frame] : { x: 223.5, y: 369 };
+        ctx.drawImage(
+          pawn,
+          frame * 384,
+          row * 384,
+          384,
+          384,
+          point.x - anchor.x * pawnScale,
+          point.y - anchor.y * pawnScale,
+          384 * pawnScale,
+          384 * pawnScale,
+        );
+      }
+
+      function drawWalkingPawn(frame, point) {
+        const anchor = pawnRightWalkAnchors[frame];
+        ctx.drawImage(
+          pawnWalk,
+          frame * 384,
+          3 * 384,
+          384,
+          384,
+          point.x - anchor.x * pawnWalkScale,
+          point.y - anchor.y * pawnWalkScale,
+          384 * pawnWalkScale,
+          384 * pawnWalkScale,
+        );
+      }
+
+      function drawIdleCannon(alpha = 1) {
+        const sourceLeft = cannonFrameBounds[3];
+        const sourceWidth = cannonFrameBounds[4] - sourceLeft;
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.drawImage(
+          cannonIdle,
+          sourceLeft,
+          0,
+          sourceWidth,
+          cannonIdle.height,
+          cannonPoint.x - cannonIdleAnchor.x * cannonIdleScale,
+          cannonPoint.y - cannonIdleAnchor.y * cannonIdleScale,
+          sourceWidth * cannonIdleScale,
+          cannonIdle.height * cannonIdleScale,
+        );
+        ctx.restore();
+      }
+
+      function drawDefeatCannon(frame, alpha = 1) {
+        const sourceLeft = cannonFrameBounds[frame];
+        const sourceWidth = cannonFrameBounds[frame + 1] - sourceLeft;
+        const anchor = defeatAnchors[frame];
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.drawImage(
+          cannonDefeat,
+          sourceLeft,
+          0,
+          sourceWidth,
+          cannonDefeat.height,
+          cannonPoint.x - anchor.x * cannonDefeatScale,
+          cannonPoint.y - anchor.y * cannonDefeatScale,
+          sourceWidth * cannonDefeatScale,
+          cannonDefeat.height * cannonDefeatScale,
+        );
+        ctx.restore();
+      }
+
+      function drawScene(elapsed) {
+        drawBoard();
+
+        if (elapsed < holdMs) {
+          drawPawn(0, 0, pawnStart);
+          drawIdleCannon();
+          return;
+        }
+
+        if (elapsed < holdMs + windupMs) {
+          const progress = (elapsed - holdMs) / windupMs;
+          drawIdleCannon();
+          drawPawn(2, Math.min(1, Math.floor(progress * 2)), pawnStart);
+          return;
+        }
+
+        if (elapsed < holdMs + windupMs + strikeMs) {
+          const progress = (elapsed - holdMs - windupMs) / strikeMs;
+          const pawnFrame = Math.min(3, Math.floor(progress * 4));
+          const defeatFrame = Math.min(2, Math.floor(progress * 3));
+          drawDefeatCannon(defeatFrame);
+          drawPawn(2, pawnFrame, pawnStart);
+          return;
+        }
+
+        const afterStrike = elapsed - holdMs - windupMs - strikeMs;
+        if (afterStrike < defeatHoldMs) {
+          drawPawn(2, 3, pawnStart);
+          drawDefeatCannon(3);
+        } else if (afterStrike < defeatHoldMs + fadeMs) {
+          drawPawn(2, 3, pawnStart);
+          drawDefeatCannon(3, 1 - (afterStrike - defeatHoldMs) / fadeMs);
+        } else if (afterStrike < defeatHoldMs + fadeMs + advanceMs) {
+          const progress = (afterStrike - defeatHoldMs - fadeMs) / advanceMs;
+          const movement = smoothstep(progress);
+          drawWalkingPawn(Math.min(3, Math.floor(progress * 4)), {
+            x: pawnStart.x + (cannonPoint.x - pawnStart.x) * movement,
+            y: pawnStart.y,
+          });
+        } else {
+          drawPawn(0, 0, cannonPoint);
+        }
+      }
+
+      function animate(timestamp) {
+        if (!animationStart) animationStart = timestamp;
+        drawScene((timestamp - animationStart) % cycleMs);
+        requestAnimationFrame(animate);
+      }
+
+      Promise.all([
+        new Promise((resolve) => pawn.addEventListener("load", resolve, { once: true })),
+        new Promise((resolve) => pawnWalk.addEventListener("load", resolve, { once: true })),
+        new Promise((resolve) => cannonIdle.addEventListener("load", resolve, { once: true })),
+        new Promise((resolve) => cannonDefeat.addEventListener("load", resolve, { once: true })),
+      ]).then(() => {
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          drawBoard();
+          drawPawn(0, 0, cannonPoint);
+        } else {
+          requestAnimationFrame(animate);
+        }
+      });
+
+      pawn.src = "../characters/black-pawn-fullbody-actions-v1.png";
+      pawnWalk.src = "../characters/black-pawn-directional-walk-v1.png";
+      cannonIdle.src = "./red-cannon-attack-row-v1.png";
+      cannonDefeat.src = "./red-cannon-defeat-row-v1.png";
+    </script>
+  </body>
+</html>

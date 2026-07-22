@@ -56,7 +56,9 @@
         <span><i class="dot black"></i>左側卒：被吃</span>
       </div>
     </main>
-    <script>
+    <script type="module">
+      import { getCharacterScale } from "./character-size-contract-v1.js";
+
       const canvas = document.querySelector("canvas");
       const ctx = canvas.getContext("2d");
       const cannon = new Image();
@@ -72,9 +74,8 @@
       const attacker = { x: 545, y: 400 };
       const screen = { x: 410, y: 400 };
       const target = { x: 275, y: 400 };
-      const targetVisibleHeight = gridCell * 1.23;
-      const cannonScale = targetVisibleHeight / 431;
-      const pawnScale = targetVisibleHeight / 343;
+      const cannonScale = getCharacterScale("red-cannon-attack-row-v1", gridCell);
+      const pawnScale = getCharacterScale("black-pawn-actions-v1", gridCell);
       const cycleMs = 4700;
       const aimMs = 700;
       const igniteMs = 450;
