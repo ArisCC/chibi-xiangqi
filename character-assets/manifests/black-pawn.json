@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "1.0.0",
+  "characterId": "black-pawn",
+  "displayName": "黑卒",
+  "faction": "black",
+  "pieceType": "pawn",
+  "version": "1.0.0",
+  "identity": {
+    "status": "accepted_visual_identity",
+    "known": [
+      "黑方卒的 Q 版全身角色",
+      "現有網站方向測試使用字樣「卒」識別"
+    ],
+    "notEstablished": [
+      "背景故事、姓名、個性與年齡未在本階段定義"
+    ]
+  },
+  "visualConstraints": {
+    "preserve": [
+      "黑色／深色中國風護甲、金色裝飾與紫色腰帶的已驗收視覺",
+      "Q 版全身比例與目前四種動作語意",
+      "角色面向、表情、武器手與逐幀腳底支撐位置需由人工核准"
+    ],
+    "doNotInfer": [
+      "不得從素材臆造未驗證的敘事設定",
+      "不得以固定格中心取代逐幀接觸 anchor"
+    ]
+  },
+  "weaponHand": {
+    "value": "character_right",
+    "status": "observed",
+    "note": "面向觀者的既有素材中，長槍位於畫面左側；此欄只記錄視覺觀察，不延伸為角色設定。"
+  },
+  "atlases": [
+    {
+      "atlasId": "black-pawn-actions-v1",
+      "kind": "action",
+      "path": "public/characters/black-pawn-fullbody-actions-v1.png",
+      "grid": { "columns": 4, "rows": 4 },
+      "cell": { "width": 384, "height": 384 },
+      "rowContract": [
+        { "row": 0, "name": "idle", "semantic": "待機" },
+        { "row": 1, "name": "walk", "semantic": "走路" },
+        { "row": 2, "name": "attack", "semantic": "攻擊" },
+        { "row": 3, "name": "defeat", "semantic": "被吃" }
+      ],
+      "fps": { "idle": 4.17, "walk": 4.17, "attack": 4.17, "defeat": 4.17 },
+      "renderScale": 1.38,
+      "anchors": {
+        "path": "character-assets/anchors/black-pawn-actions-v1.json",
+        "format": "frame-grid-v1",
+        "sourceKind": "runtime_hardcoded"
+      },
+      "edgeContactAllowances": [
+        {
+          "row": 2,
+          "column": 1,
+          "sides": ["left", "right"],
+          "reason": "既有攻擊特效觸及該 cell 左右邊界，但仍在 384×384 cell 內；以逐格明列方式保留已驗收 PNG。"
+        }
+      ],
+      "validation": {
+        "png": { "colorType": 6, "bitDepth": 8, "interlace": 0 },
+        "alphaThreshold": 32,
+        "contactThreshold": 64,
+        "contactBandHeight": 10,
+        "cornerTransparentSize": 4,
+        "cornerAlphaMax": 0,
+        "minOpaquePixels": 1000,
+        "anchorTolerance": 0.11,
+        "safeBounds": { "left": 4, "top": 4, "right": 380, "bottom": 370 }
+      }
+    },
+    {
+      "atlasId": "black-pawn-directional-walk-v1",
+      "kind": "directional_walk",
+      "path": "public/characters/black-pawn-directional-walk-v1.png",
+      "grid": { "columns": 4, "rows": 4 },
+      "cell": { "width": 384, "height": 384 },
+      "rowContract": [
+        { "row": 0, "name": "down", "semantic": "畫面向下／正面" },
+        { "row": 1, "name": "up", "semantic": "畫面向上／背面" },
+        { "row": 2, "name": "left", "semantic": "畫面向左／左側面" },
+        { "row": 3, "name": "right", "semantic": "畫面向右／右側面" }
+      ],
+      "fps": { "idle": 4.17, "walk": 9.52 },
+      "renderScale": 1.34,
+      "anchors": {
+        "path": "character-assets/anchors/black-pawn-directional-walk-v1.json",
+        "format": "frame-grid-v1",
+        "sourceKind": "generated_anchor_json"
+      },
+      "edgeContactAllowances": [],
+      "validation": {
+        "png": { "colorType": 6, "bitDepth": 8, "interlace": 0 },
+        "alphaThreshold": 32,
+        "contactThreshold": 64,
+        "contactBandHeight": 10,
+        "cornerTransparentSize": 4,
+        "cornerAlphaMax": 0,
+        "minOpaquePixels": 1000,
+        "anchorTolerance": 0.11,
+        "safeBounds": { "left": 4, "top": 4, "right": 380, "bottom": 370 }
+      }
+    }
+  ],
+  "validation": {
+    "contract": "rgba-atlas-v1",
+    "validator": "scripts/validate_character_assets.py",
+    "runtimeBehavior": "manifest is descriptive in phase 1; existing runtime paths and anchor constants remain authoritative"
+  }
+}

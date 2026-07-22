@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.0.0",
+  "characterId": "red-commander",
+  "displayName": "紅帥",
+  "faction": "red",
+  "pieceType": "commander",
+  "version": "1.0.0",
+  "identity": {
+    "status": "accepted_visual_identity",
+    "known": [
+      "紅方帥的 Q 版全身角色",
+      "現有網站棋盤使用字樣「帥」識別"
+    ],
+    "notEstablished": [
+      "背景故事、姓名、個性與年齡未在本階段定義"
+    ]
+  },
+  "visualConstraints": {
+    "preserve": [
+      "紅色中國風服裝、金色頭冠與披風的已驗收視覺",
+      "Q 版全身比例與目前四種動作語意",
+      "角色面向、表情、武器手與逐幀腳底支撐位置需由人工核准"
+    ],
+    "doNotInfer": [
+      "不得從素材臆造未驗證的敘事設定",
+      "不得以固定格中心取代逐幀接觸 anchor"
+    ]
+  },
+  "weaponHand": {
+    "value": "character_right",
+    "status": "observed",
+    "note": "面向觀者的既有素材中，劍位於畫面左側；此欄只記錄視覺觀察，不延伸為角色設定。"
+  },
+  "atlases": [
+    {
+      "atlasId": "red-commander-actions-v4",
+      "kind": "action",
+      "path": "public/characters/red-commander-fullbody-actions-v4.png",
+      "grid": { "columns": 4, "rows": 4 },
+      "cell": { "width": 384, "height": 384 },
+      "rowContract": [
+        { "row": 0, "name": "idle", "semantic": "待機" },
+        { "row": 1, "name": "walk", "semantic": "走路" },
+        { "row": 2, "name": "attack", "semantic": "攻擊" },
+        { "row": 3, "name": "defeat", "semantic": "被吃" }
+      ],
+      "fps": { "idle": 4, "walk": 7, "attack": 5, "defeat": 3.5 },
+      "renderScale": 1.56,
+      "anchors": {
+        "path": "character-assets/anchors/red-commander-actions-v4.json",
+        "format": "frame-grid-v1",
+        "sourceKind": "runtime_hardcoded"
+      },
+      "edgeContactAllowances": [],
+      "validation": {
+        "png": { "colorType": 6, "bitDepth": 8, "interlace": 0 },
+        "alphaThreshold": 32,
+        "contactThreshold": 64,
+        "contactBandHeight": 10,
+        "cornerTransparentSize": 4,
+        "cornerAlphaMax": 0,
+        "minOpaquePixels": 1000,
+        "anchorTolerance": 0.11,
+        "safeBounds": { "left": 4, "top": 4, "right": 380, "bottom": 370 }
+      }
+    },
+    {
+      "atlasId": "red-commander-directional-walk-v1",
+      "kind": "directional_walk",
+      "path": "public/characters/red-commander-directional-walk-v1.png",
+      "grid": { "columns": 4, "rows": 4 },
+      "cell": { "width": 384, "height": 384 },
+      "rowContract": [
+        { "row": 0, "name": "down", "semantic": "畫面向下／正面" },
+        { "row": 1, "name": "up", "semantic": "畫面向上／背面" },
+        { "row": 2, "name": "left", "semantic": "畫面向左／左側面" },
+        { "row": 3, "name": "right", "semantic": "畫面向右／右側面" }
+      ],
+      "fps": { "idle": 3.85, "walk": 9.52 },
+      "renderScale": 1.5,
+      "anchors": {
+        "path": "character-assets/anchors/red-commander-directional-walk-v1.json",
+        "format": "frame-grid-v1",
+        "sourceKind": "generated_anchor_json"
+      },
+      "edgeContactAllowances": [],
+      "validation": {
+        "png": { "colorType": 6, "bitDepth": 8, "interlace": 0 },
+        "alphaThreshold": 32,
+        "contactThreshold": 64,
+        "contactBandHeight": 10,
+        "cornerTransparentSize": 4,
+        "cornerAlphaMax": 0,
+        "minOpaquePixels": 1000,
+        "anchorTolerance": 0.11,
+        "safeBounds": { "left": 4, "top": 4, "right": 380, "bottom": 370 }
+      }
+    }
+  ],
+  "validation": {
+    "contract": "rgba-atlas-v1",
+    "validator": "scripts/validate_character_assets.py",
+    "runtimeBehavior": "manifest is descriptive in phase 1; existing runtime paths and anchor constants remain authoritative"
+  }
+}
