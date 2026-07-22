@@ -1,8 +1,6 @@
-# vinext-starter
+# Q 版擬人化象棋實戰原型
 
-A clean full-stack starter running on
-[vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and
-Drizzle support.
+以 vinext / Sites 執行的中國象棋角色驗證場：首頁預設進入紅帥、紅炮、黑卒共用的 9×10 交叉線棋盤，並保留方向、吃子、火箭炮與可玩炮局 review。
 
 ## Prerequisites
 
@@ -89,6 +87,9 @@ actions tied to the current ChatGPT user. Leave public content anonymous.
 
 - `npm run dev`: start local development
 - `npm run build`: verify the vinext build output
+- `npm run test:commander-game`: verify red-palace, commander capture, black-pawn defeat, forged/stale rejection
+- `npm run test:commander-assets`: verify formal commander atlas, semantic foot anchors, and generated optical registry
+- `npm run check:character-optical-sizes`: verify the generated roster scale registry and public projection
 - `npm test`: build the starter and verify its rendered loading skeleton
 - `npm run db:generate`: generate Drizzle migrations after schema changes
 

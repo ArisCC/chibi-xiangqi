@@ -11,6 +11,8 @@
     "start": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext start",
     "test": "npm run build && node --test tests/rendered-html.test.mjs",
     "test:cannon-game": "node --test tests/cannon-game-engine.test.mjs",
+    "test:commander-game": "node --test tests/commander-game-engine.test.mjs",
+    "test:commander-assets": "node --test tests/commander-assets.test.mjs",
     "test:red-cannon-assets": "node --test tests/red-cannon-formal-assets.test.mjs",
     "test:rocket-cannon": "node --test tests/rocket-cannon-rules.test.mjs",
     "test:character-optical": "node --test tests/character-optical-normalizer.test.mjs",

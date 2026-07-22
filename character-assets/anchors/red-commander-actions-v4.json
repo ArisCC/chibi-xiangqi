@@ -2,35 +2,35 @@
   "schemaVersion": "1.0.0",
   "atlasId": "red-commander-actions-v4",
   "source": {
-    "kind": "runtime_hardcoded",
-    "path": "app/components/ChessBoardDemo.tsx",
+    "kind": "formal_semantic",
+    "path": "public/characters/red-commander-fullbody-actions-v4.png",
     "method": "alpha-contact-band",
-    "evidence": "ATLAS_CONTACT_ANCHORS"
+    "evidence": "accepted formal atlas alpha contact measurement"
   },
   "frames": {
     "0": [
-      { "x": 246.1, "y": 368 },
-      { "x": 233.8, "y": 368 },
-      { "x": 205.1, "y": 369 },
-      { "x": 169.3, "y": 369 }
+      { "x": 246.1, "y": 368, "semantic": "foot-contact" },
+      { "x": 233.8, "y": 368, "semantic": "foot-contact" },
+      { "x": 205.1, "y": 369, "semantic": "foot-contact" },
+      { "x": 169.3, "y": 369, "semantic": "foot-contact" }
     ],
     "1": [
-      { "x": 222.8, "y": 365 },
-      { "x": 185.5, "y": 366 },
-      { "x": 176.0, "y": 369 },
-      { "x": 148.9, "y": 367 }
+      { "x": 222.8, "y": 365, "semantic": "foot-contact" },
+      { "x": 185.5, "y": 366, "semantic": "foot-contact" },
+      { "x": 176.0, "y": 369, "semantic": "foot-contact" },
+      { "x": 148.9, "y": 367, "semantic": "foot-contact" }
     ],
     "2": [
-      { "x": 231.8, "y": 364 },
-      { "x": 202.3, "y": 362 },
-      { "x": 172.9, "y": 367 },
-      { "x": 187.7, "y": 369 }
+      { "x": 231.8, "y": 364, "semantic": "foot-contact" },
+      { "x": 202.3, "y": 362, "semantic": "foot-contact" },
+      { "x": 172.9, "y": 367, "semantic": "foot-contact" },
+      { "x": 187.7, "y": 369, "semantic": "foot-contact" }
     ],
     "3": [
-      { "x": 226.1, "y": 348 },
-      { "x": 186.7, "y": 349 },
-      { "x": 124.5, "y": 369 },
-      { "x": 192.4, "y": 358 }
+      { "x": 226.1, "y": 348, "semantic": "foot-contact" },
+      { "x": 186.7, "y": 349, "semantic": "foot-contact" },
+      { "x": 124.5, "y": 369, "semantic": "foot-contact" },
+      { "x": 192.4, "y": 358, "semantic": "foot-contact" }
     ]
   }
 }

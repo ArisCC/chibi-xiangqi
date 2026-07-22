@@ -1490,3 +1490,147 @@ button {
     max-height: 235px;
   }
 }
+
+/* 紅帥三角色實戰：共用棋盤 renderer 的正式 vertical slice */
+.commander-playground-layout {
+  grid-template-columns: minmax(0, 1fr) minmax(350px, 390px);
+  align-items: start;
+}
+
+.commander-playground-stage {
+  height: min(800px, calc(100svh - 145px));
+  min-height: min(800px, calc(100svh - 145px));
+}
+
+.commander-playground-canvas-wrap {
+  background:
+    radial-gradient(circle at 50% 24%, rgba(255, 255, 255, 0.98), rgba(255, 243, 212, 0.91) 51%, rgba(255, 214, 178, 0.78)),
+    #ffe8c7;
+}
+
+.commander-playground-canvas {
+  cursor: pointer;
+}
+
+.commander-playground-canvas:focus-visible {
+  outline: 3px solid rgba(70, 170, 166, 0.34);
+  outline-offset: -5px;
+}
+
+.commander-playground-panel .panel-kicker {
+  margin-top: 23px;
+}
+
+.commander-scenario-list {
+  display: grid;
+  gap: 7px;
+  margin-top: 17px;
+}
+
+.commander-scenario-button {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  color: var(--ink-soft);
+  background: rgba(255, 255, 255, 0.56);
+  cursor: pointer;
+  text-align: left;
+}
+
+.commander-scenario-button:hover:not(:disabled),
+.commander-scenario-button:focus-visible {
+  border-color: rgba(228, 88, 98, 0.4);
+}
+
+.commander-scenario-button.is-active {
+  border-color: rgba(228, 88, 98, 0.45);
+  color: var(--coral-deep);
+  background: #fff0e7;
+}
+
+.commander-scenario-button:disabled {
+  cursor: wait;
+  opacity: 0.58;
+}
+
+.commander-scenario-button strong {
+  font-size: 10px;
+}
+
+.commander-scenario-button small {
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.35;
+}
+
+.commander-control-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.commander-control-row .chess-action,
+.commander-control-row .chess-reset {
+  width: 100%;
+}
+
+.commander-status-card {
+  margin-top: 13px;
+}
+
+.commander-action-block {
+  margin-top: 15px;
+}
+
+.commander-layer-note {
+  max-width: calc(100% - 24px);
+  line-height: 1.3;
+}
+
+@media (max-width: 1000px) {
+  .commander-playground-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(285px, 325px);
+  }
+}
+
+@media (max-width: 740px) {
+  .commander-playground-layout {
+    align-items: stretch;
+  }
+
+  .commander-playground-stage {
+    height: auto;
+  }
+
+  .commander-playground-stage .commander-playground-canvas-wrap {
+    flex: 0 0 auto;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 8 / 9;
+  }
+
+  .commander-playground-panel .panel-kicker {
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 430px) {
+  .prototype-switcher-buttons button {
+    min-width: 0;
+    padding: 0 4px;
+    font-size: 9px;
+  }
+
+  .commander-scenario-button {
+    padding: 8px;
+  }
+
+  .commander-status-card strong {
+    max-width: 68%;
+  }
+}

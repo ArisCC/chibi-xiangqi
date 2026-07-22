@@ -26,3 +26,14 @@
 
 **Direction**：從 actor 起點指向終點的正交軸與方向；它同時是規則結果與動作呈現的共同語言。
 
+## 紅帥三角色實戰垂直切片
+
+**CommanderAction**：紅帥或黑卒在當前 Position 中被 domain 接受的一格正交 move 或 capture；UI 不自行重算九宮、卒步法或己方棋子限制。
+
+**CommanderAnimationCommand**：`applyAction` 在 commit transition 前產生的純資料命令；renderer 依 actor、target、direction 與 targetType 選擇 action atlas 的 idle／walk／attack／defeat row，並在動畫完成時一次套用 Position。
+
+**RedPalace**：紅帥可落點固定為 `x=3..5`、`y=7..9`；只允許一格正交移動或吃相鄰敵子，不允許離宮或吃己方棋子。
+
+**CommanderFootContact**：正式紅帥 action atlas 的 16 幀皆由 `character-assets/anchors/red-commander-actions-v4.json` 提供 `foot-contact` semantic anchor，renderer 使用 generated optical registry 的單一角色 scale 對齊交叉點；禁止 CSS translate、逐幀手調或角色特例縮放。
+
+**CommanderScenarios**：首頁預設的紅帥實戰頁共用同一棋盤與 renderer，提供三角色相鄰待機、紅帥移動、紅帥吃黑卒、黑卒吃紅帥四個可重設情境；commit 後 actor 回 clean idle、target 移除且不保留 persistent VFX。

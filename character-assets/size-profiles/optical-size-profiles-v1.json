@@ -1105,14 +1105,15 @@
       },
       "inputDigests": {
         "atlasSha256": "19323d31f902eed1a6bfaf6b770c46e0e1920d8335e4f8c79d6c3ba4a8973ab9",
-        "anchorsSha256": "a5ac5d7bee2ef77392a0b481fce9cf2d92a4ca4e70f6e0d26425b986dae8f1ea"
+        "anchorsSha256": "7b49cbfd01a4ce33cfe0f4f69cbe8a0349c4d480bdfed4c0c63ecf16a4805dad"
       },
       "referenceFrame": {
         "row": 0,
         "column": 0,
         "anchor": {
           "x": 246.1,
-          "y": 368
+          "y": 368,
+          "semantic": "foot-contact"
         },
         "visibleBounds": {
           "left": 134,
@@ -1166,7 +1167,8 @@
           "column": 0,
           "anchor": {
             "x": 246.1,
-            "y": 368
+            "y": 368,
+            "semantic": "foot-contact"
           },
           "visibleBounds": {
             "left": 134,
@@ -1192,7 +1194,8 @@
           "column": 1,
           "anchor": {
             "x": 233.8,
-            "y": 368
+            "y": 368,
+            "semantic": "foot-contact"
           },
           "visibleBounds": {
             "left": 122,
@@ -1218,7 +1221,8 @@
           "column": 2,
           "anchor": {
             "x": 205.1,
-            "y": 369
+            "y": 369,
+            "semantic": "foot-contact"
           },
           "visibleBounds": {
             "left": 89,
@@ -1244,7 +1248,8 @@
           "column": 3,
           "anchor": {
             "x": 169.3,
-            "y": 369
+            "y": 369,
+            "semantic": "foot-contact"
           },
           "visibleBounds": {
             "left": 62,
@@ -1270,7 +1275,8 @@
           "column": 0,
           "anchor": {
             "x": 222.8,
-            "y": 365
+            "y": 365,
+            "semantic": "foot-contact"
           },
           "visibleBounds": {
             "left": 134,
@@ -1296,7 +1302,8 @@
           "column": 1,
           "anchor": {
             "x": 185.5,
-            "y": 366
+            "y": 366,
+            "semantic": "foot-contact"
           },
           "visibleBounds": {
             "left": 93,
@@ -1322,7 +1329,8 @@
           "column": 2,
           "anchor": {
             "x": 176,
-            "y": 369
+            "y": 369,
+            "semantic": "foot-contact"
           },
           "visibleBounds": {
             "left": 76,
@@ -1348,7 +1356,8 @@
           "column": 3,
           "anchor": {
             "x": 148.9,
-            "y": 367
+            "y": 367,
+            "semantic": "foot-contact"
           },
           "visibleBounds": {
             "left": 42,
@@ -1374,7 +1383,8 @@
           "column": 0,
           "anchor": {
             "x": 231.8,
-            "y": 364
+            "y": 364,
+            "semantic": "foot-contact"
           },
           "visibleBounds": {
             "left": 72,
@@ -1400,7 +1410,8 @@
           "column": 1,
           "anchor": {
             "x": 202.3,
-            "y": 362
+            "y": 362,
+            "semantic": "foot-contact"
           },
           "visibleBounds": {
             "left": 50,
@@ -1426,7 +1437,8 @@
           "column": 2,
           "anchor": {
             "x": 172.9,
-            "y": 367
+            "y": 367,
+            "semantic": "foot-contact"
           },
           "visibleBounds": {
             "left": 38,
@@ -1452,7 +1464,8 @@
           "column": 3,
           "anchor": {
             "x": 187.7,
-            "y": 369
+            "y": 369,
+            "semantic": "foot-contact"
           },
           "visibleBounds": {
             "left": 32,
@@ -1478,7 +1491,8 @@
           "column": 0,
           "anchor": {
             "x": 226.1,
-            "y": 348
+            "y": 348,
+            "semantic": "foot-contact"
           },
           "visibleBounds": {
             "left": 78,
@@ -1504,7 +1518,8 @@
           "column": 1,
           "anchor": {
             "x": 186.7,
-            "y": 349
+            "y": 349,
+            "semantic": "foot-contact"
           },
           "visibleBounds": {
             "left": 93,
@@ -1530,7 +1545,8 @@
           "column": 2,
           "anchor": {
             "x": 124.5,
-            "y": 369
+            "y": 369,
+            "semantic": "foot-contact"
           },
           "visibleBounds": {
             "left": 35,
@@ -1556,7 +1572,8 @@
           "column": 3,
           "anchor": {
             "x": 192.4,
-            "y": 358
+            "y": 358,
+            "semantic": "foot-contact"
           },
           "visibleBounds": {
             "left": 57,
