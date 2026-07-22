@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1.0.0",
+  "status": "accepted-inputs-immutable",
+  "files": [
+    {
+      "path": "public/characters/red-cannon-fullbody-actions-v1.png",
+      "sha256": "83bc6352f278f8a5ee28d99b0e9f1934902a408130fcbfae115194ff1aecb657"
+    },
+    {
+      "path": "public/characters/red-commander-directional-walk-v1.png",
+      "sha256": "1e0bc3ee50711093d1f0d1e17b3a09e570a05cae4d2ffaa7acd5577134bedb71"
+    },
+    {
+      "path": "public/characters/red-commander-expressions-v2.png",
+      "sha256": "89633120ae7334629eec241831f6998a37517a53dcab30ecff6c9c511120300c"
+    },
+    {
+      "path": "public/characters/red-commander-fullbody-actions-v3.png",
+      "sha256": "4af6c81e936b72269e0607e3741110a8dee1a84175977d86b47ceec5f8c754fd"
+    },
+    {
+      "path": "public/characters/red-commander-fullbody-actions-v4.png",
+      "sha256": "19323d31f902eed1a6bfaf6b770c46e0e1920d8335e4f8c79d6c3ba4a8973ab9"
+    },
+    {
+      "path": "public/characters/red-commander-parts-v1.png",
+      "sha256": "850f3a47f01d51ada3bf5b5947935505c67b5ca19db66f5019315638aa353d75"
+    },
+    {
+      "path": "public/prototypes/rocket-cannon-v1/rocket-cannon-poses-v1.png",
+      "sha256": "9ef1cf033ad2de3741fd843954592a5a3346b0507fb7b5d07876425add25bc4d"
+    },
+    {
+      "path": "public/prototypes/rocket-cannon-v1/rocket-cannon-settled-v1.png",
+      "sha256": "d3955b068b89602191911391d44216f1bd02dd02719de386a83bd7682e1b3fce"
+    },
+    {
+      "path": "public/reviews/red-cannon-attack-row-v1.png",
+      "sha256": "e5356c796e34b59d5561b112b158450f3c5efbdcec97435b0549306a2f044aed"
+    },
+    {
+      "path": "public/reviews/red-cannon-board-comparison-v2.png",
+      "sha256": "219b9fc1ce3ae240d25da35eea29f754190fd601819e95bc28cb95ecffa2d705"
+    },
+    {
+      "path": "public/reviews/red-cannon-defeat-row-v1.png",
+      "sha256": "d8d64f37ad59ddd63f72bcf2c894a53555c2cc74a288eb49e784fad7cb696907"
+    },
+    {
+      "path": "public/reviews/red-cannon-idle-row-v1.png",
+      "sha256": "d3fe3e7427cbc3114df724eb503528ce136ca05fcdd7fff171b30d39e3670acf"
+    },
+    {
+      "path": "public/reviews/red-cannon-proportion-v2.png",
+      "sha256": "8750c5cd1d93cf265f7bd3aea5bfcbd5dea833a01c91d9244b89127579179587"
+    },
+    {
+      "path": "public/reviews/red-cannon-walk-row-v1.png",
+      "sha256": "66104f600083272d7b7fa3b17bccdacf0f7c85d7702d8e1728c9d7c80d1e428b"
+    }
+  ]
+}

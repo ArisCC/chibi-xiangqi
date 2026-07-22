@@ -45,7 +45,13 @@
       "rocket-flame",
       "impact-vfx",
       "dizzy-vfx"
-    ]
+    ],
+    "opticalSizeInput": {
+      "policyPath": "character-assets/size-profiles/optical-size-policy-v1.json",
+      "referenceCharacterId": "black-pawn",
+      "referenceAtlasId": "black-pawn-actions-v1",
+      "formula": "generated optical registry from anchor-centered core body"
+    }
   },
   "atlases": [
     {
@@ -116,6 +122,36 @@
             "name": "defeat",
             "source": "public/reviews/red-cannon-defeat-row-v1.png"
           }
+        ],
+        "frames": [
+          {
+            "row": 0,
+            "name": "idle",
+            "columns": 4,
+            "semantic": "待機",
+            "sourcePath": "public/characters/red-cannon-fullbody-actions-v1.png"
+          },
+          {
+            "row": 1,
+            "name": "walk",
+            "columns": 4,
+            "semantic": "走路",
+            "sourcePath": "public/characters/red-cannon-fullbody-actions-v1.png"
+          },
+          {
+            "row": 2,
+            "name": "attack",
+            "columns": 4,
+            "semantic": "攻擊",
+            "sourcePath": "public/characters/red-cannon-fullbody-actions-v1.png"
+          },
+          {
+            "row": 3,
+            "name": "defeat",
+            "columns": 4,
+            "semantic": "被吃",
+            "sourcePath": "public/characters/red-cannon-fullbody-actions-v1.png"
+          }
         ]
       },
       "edgeContactAllowances": [],
@@ -143,8 +179,27 @@
         "registryPath": "character-assets/size-profiles/optical-size-profiles-v1.json",
         "profileId": "red-cannon",
         "algorithmVersion": "optical-normalizer-v1",
-        "registryDigest": "75c13222511d64bf88260266bd7f2b9aad9bc091a47bdbc9adb8eb6f668d6a32"
-      }
+        "registryDigest": "186f9d8f066a2221c45a6731ac858061c03e0b4df259ad05a07f2c0d166b41d6"
+      },
+      "nativeFacing": "left",
+      "directionalCapabilities": {
+        "supportedDirections": [
+          "down"
+        ],
+        "fallbackDirections": [
+          "up",
+          "left",
+          "right"
+        ],
+        "fullyDirectional": false,
+        "contract": "character-assets/contracts/direction-contract-v1.json"
+      },
+      "actionRows": [
+        "idle",
+        "walk",
+        "attack",
+        "defeat"
+      ]
     },
     {
       "atlasId": "red-cannon-directional-walk-provisional-v1",
@@ -212,6 +267,36 @@
             "name": "defeat",
             "source": "public/reviews/red-cannon-defeat-row-v1.png"
           }
+        ],
+        "frames": [
+          {
+            "row": 0,
+            "name": "idle",
+            "columns": 4,
+            "semantic": "待機",
+            "sourcePath": "public/characters/red-cannon-fullbody-actions-v1.png"
+          },
+          {
+            "row": 1,
+            "name": "walk",
+            "columns": 4,
+            "semantic": "走路",
+            "sourcePath": "public/characters/red-cannon-fullbody-actions-v1.png"
+          },
+          {
+            "row": 2,
+            "name": "attack",
+            "columns": 4,
+            "semantic": "攻擊",
+            "sourcePath": "public/characters/red-cannon-fullbody-actions-v1.png"
+          },
+          {
+            "row": 3,
+            "name": "defeat",
+            "columns": 4,
+            "semantic": "被吃",
+            "sourcePath": "public/characters/red-cannon-fullbody-actions-v1.png"
+          }
         ]
       },
       "edgeContactAllowances": [],
@@ -241,7 +326,26 @@
         "horizontalMirror": true,
         "verticalBehavior": "front-facing-walk-row",
         "notFourDirectionAtlas": true
-      }
+      },
+      "nativeFacing": "left",
+      "directionalCapabilities": {
+        "supportedDirections": [
+          "down"
+        ],
+        "fallbackDirections": [
+          "up",
+          "left",
+          "right"
+        ],
+        "fullyDirectional": false,
+        "contract": "character-assets/contracts/direction-contract-v1.json"
+      },
+      "actionRows": [
+        "idle",
+        "walk",
+        "attack",
+        "defeat"
+      ]
     }
   ],
   "validation": {
@@ -249,5 +353,34 @@
     "validator": "scripts/validate_character_assets.py",
     "generator": "scripts/generate_red_cannon_atlas.mjs",
     "runtimeBehavior": "formal atlas and generated per-frame anchors are authoritative for CannonPlayground"
+  },
+  "roster": {
+    "side": "red",
+    "role": "cannon",
+    "nativeFacing": "left",
+    "directionalCapabilities": {
+      "supportedDirections": [
+        "down"
+      ],
+      "fallbackDirections": [
+        "up",
+        "left",
+        "right"
+      ],
+      "fullyDirectional": false,
+      "contract": "character-assets/contracts/direction-contract-v1.json"
+    },
+    "actionRows": [
+      "idle",
+      "walk",
+      "attack",
+      "defeat"
+    ],
+    "rig": "connected-chibi-rig-v1",
+    "equipmentLayer": "accepted-native-equipment"
+  },
+  "integrity": {
+    "acceptedAssetManifest": "character-assets/contracts/accepted-asset-hashes-v1.json",
+    "acceptedAssetStatus": "immutable-input-hashes-checked-by-validator"
   }
 }

@@ -44,6 +44,3192 @@
   },
   "characters": [
     {
+      "characterId": "black-advisor",
+      "displayName": "黑士",
+      "atlasId": "black-advisor-actions-v1",
+      "atlasPath": "public/characters/black-advisor-fullbody-actions-v1.png",
+      "anchorPath": "character-assets/anchors/black-advisor-actions-v1.json",
+      "manifestPath": "character-assets/manifests/black-advisor.json",
+      "cell": {
+        "width": 384,
+        "height": 384
+      },
+      "grid": {
+        "columns": 4,
+        "rows": 4
+      },
+      "inputDigests": {
+        "atlasSha256": "e989b139cadbdde077c68ab6cbf13fea8caa6ad45c2410311b759e78b212373a",
+        "anchorsSha256": "b34a600fddb481b8024a35e6426d237190ee0f0fbe6ecd1f29d34e1c53b4c35d"
+      },
+      "referenceFrame": {
+        "row": 0,
+        "column": 0,
+        "anchor": {
+          "x": 223.549,
+          "y": 369,
+          "semantic": "foot-contact"
+        },
+        "visibleBounds": {
+          "left": 72,
+          "top": 27,
+          "right": 312,
+          "bottom": 370
+        }
+      },
+      "measurement": {
+        "footToTopVisibleHeightPx": 343,
+        "footToTopCoreHeightPx": 343,
+        "anchorCenteredCoreWidthPx": 146,
+        "anchorCenteredCoreAreaPx": 40006,
+        "anchorCenteredCoreRobustAreaPx": 41206.149091,
+        "trimmedCoreOccupancyPx": 120.134545
+      },
+      "differenceRatios": {
+        "height": 1,
+        "visibleHeight": 1,
+        "width": 1,
+        "area": 1.004775,
+        "opticalMass": 1.002623
+      },
+      "normalizedRatios": {
+        "height": 0.997384,
+        "width": 0.997384,
+        "area": 0.999524
+      },
+      "recommendedRuntimeDisplayScale": 1.336494,
+      "actionFrameScales": [
+        1.336494,
+        1.336494,
+        1.336494,
+        1.336494,
+        1.336494,
+        1.336494,
+        1.336494,
+        1.336494,
+        1.336494,
+        1.336494,
+        1.336494,
+        1.336494,
+        1.336494,
+        1.336494,
+        1.336494,
+        1.336494
+      ],
+      "frames": [
+        {
+          "row": 0,
+          "column": 0,
+          "anchor": {
+            "x": 223.549,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 72,
+            "top": 27,
+            "right": 312,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 151,
+            "top": 27,
+            "right": 297,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 40006,
+          "anchorCenteredCoreRobustAreaPx": 41206.149091,
+          "appliedRuntimeDisplayScale": 1.336494
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "anchor": {
+            "x": 223.642,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 72,
+            "top": 27,
+            "right": 313,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 151,
+            "top": 27,
+            "right": 297,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 40754,
+          "anchorCenteredCoreRobustAreaPx": 42137.861818,
+          "appliedRuntimeDisplayScale": 1.336494
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "anchor": {
+            "x": 224.721,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 74,
+            "top": 27,
+            "right": 309,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 152,
+            "top": 27,
+            "right": 298,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 40482,
+          "anchorCenteredCoreRobustAreaPx": 41767.421818,
+          "appliedRuntimeDisplayScale": 1.336494
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "anchor": {
+            "x": 221.19,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 78,
+            "top": 27,
+            "right": 307,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 149,
+            "top": 27,
+            "right": 295,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 40199,
+          "anchorCenteredCoreRobustAreaPx": 41446.872727,
+          "appliedRuntimeDisplayScale": 1.336494
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "anchor": {
+            "x": 175.02,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 71,
+            "top": 27,
+            "right": 313,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 103,
+            "top": 27,
+            "right": 249,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 31559,
+          "anchorCenteredCoreRobustAreaPx": 32325.567273,
+          "appliedRuntimeDisplayScale": 1.336494
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "anchor": {
+            "x": 184.219,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 79,
+            "top": 27,
+            "right": 305,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 112,
+            "top": 27,
+            "right": 258,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 33741,
+          "anchorCenteredCoreRobustAreaPx": 34530.745455,
+          "appliedRuntimeDisplayScale": 1.336494
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "anchor": {
+            "x": 176.803,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 77,
+            "top": 27,
+            "right": 307,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 104,
+            "top": 27,
+            "right": 250,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 32699,
+          "anchorCenteredCoreRobustAreaPx": 33666.385455,
+          "appliedRuntimeDisplayScale": 1.336494
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "anchor": {
+            "x": 191.539,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 80,
+            "top": 27,
+            "right": 305,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 119,
+            "top": 27,
+            "right": 265,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 34085,
+          "anchorCenteredCoreRobustAreaPx": 35042.127273,
+          "appliedRuntimeDisplayScale": 1.336494
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "anchor": {
+            "x": 171.941,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 20,
+            "top": 27,
+            "right": 364,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 99,
+            "top": 27,
+            "right": 245,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 40087,
+          "anchorCenteredCoreRobustAreaPx": 42233.901818,
+          "appliedRuntimeDisplayScale": 1.336494
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "anchor": {
+            "x": 185.398,
+            "y": 368,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 0,
+            "top": 60,
+            "right": 384,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 309,
+          "footToTopCoreHeightPx": 309,
+          "anchorCenteredCoreBounds": {
+            "left": 113,
+            "top": 60,
+            "right": 259,
+            "bottom": 369
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 34591,
+          "anchorCenteredCoreRobustAreaPx": 36216.289157,
+          "appliedRuntimeDisplayScale": 1.336494
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "anchor": {
+            "x": 240.835,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 6,
+            "top": 27,
+            "right": 378,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 168,
+            "top": 27,
+            "right": 314,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 38370,
+          "anchorCenteredCoreRobustAreaPx": 40018.745455,
+          "appliedRuntimeDisplayScale": 1.336494
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "anchor": {
+            "x": 223.052,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 58,
+            "top": 27,
+            "right": 325,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 151,
+            "top": 27,
+            "right": 297,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 40239,
+          "anchorCenteredCoreRobustAreaPx": 42417.250909,
+          "appliedRuntimeDisplayScale": 1.336494
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "anchor": {
+            "x": 196.396,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 25,
+            "top": 27,
+            "right": 359,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 124,
+            "top": 27,
+            "right": 270,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 36335,
+          "anchorCenteredCoreRobustAreaPx": 37586.563636,
+          "appliedRuntimeDisplayScale": 1.336494
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "anchor": {
+            "x": 195.357,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 60,
+            "top": 27,
+            "right": 323,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 123,
+            "top": 27,
+            "right": 269,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 36477,
+          "anchorCenteredCoreRobustAreaPx": 37910.854545,
+          "appliedRuntimeDisplayScale": 1.336494
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "anchor": {
+            "x": 185.538,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 29,
+            "top": 27,
+            "right": 354,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 113,
+            "top": 27,
+            "right": 259,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 26335,
+          "anchorCenteredCoreRobustAreaPx": 26284.423792,
+          "appliedRuntimeDisplayScale": 1.336494
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "anchor": {
+            "x": 245.394,
+            "y": 368,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 20,
+            "top": 27,
+            "right": 364,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 342,
+          "footToTopCoreHeightPx": 340,
+          "anchorCenteredCoreBounds": {
+            "left": 173,
+            "top": 29,
+            "right": 319,
+            "bottom": 369
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 36978,
+          "anchorCenteredCoreRobustAreaPx": 38563.75,
+          "appliedRuntimeDisplayScale": 1.336494
+        }
+      ],
+      "approval": {
+        "status": "pending_visual_review",
+        "scope": "whole-character-family",
+        "provenance": "universal policy measurement from canonical idle frame"
+      },
+      "qa": {
+        "status": "pass",
+        "footAnchorAligned": true,
+        "adjacentCoreOverlap": false,
+        "allActionFramesUseSharedScale": true,
+        "normalizedRatiosWithinTolerance": true
+      },
+      "provenance": {
+        "generator": "scripts/generate_character_optical_sizes.mjs",
+        "algorithmVersion": "optical-normalizer-v1",
+        "policyPath": "character-assets/size-profiles/optical-size-policy-v1.json",
+        "canonicalReferenceFrame": {
+          "row": 0,
+          "column": 0
+        },
+        "measurementMethod": "alpha visible-height evidence + anchor-centered core foot-to-top height/width + trimmed row occupancy area",
+        "excludedFromOpticalFormula": "pixels outside the universal anchor-centered core window, including side equipment and VFX outside the core body"
+      }
+    },
+    {
+      "characterId": "black-cannon",
+      "displayName": "黑砲",
+      "atlasId": "black-cannon-actions-v1",
+      "atlasPath": "public/characters/black-cannon-fullbody-actions-v1.png",
+      "anchorPath": "character-assets/anchors/black-cannon-actions-v1.json",
+      "manifestPath": "character-assets/manifests/black-cannon.json",
+      "cell": {
+        "width": 384,
+        "height": 384
+      },
+      "grid": {
+        "columns": 4,
+        "rows": 4
+      },
+      "inputDigests": {
+        "atlasSha256": "436541dd248074ec64a6e897b10ff39237f2d814a10b77ed92bacce63d0f6933",
+        "anchorsSha256": "0b8886968f800d573e8ce70e5c9296512d213037c1fe9cc1ad32f2371b6fc31a"
+      },
+      "referenceFrame": {
+        "row": 0,
+        "column": 0,
+        "anchor": {
+          "x": 190.477,
+          "y": 369,
+          "semantic": "foot-contact"
+        },
+        "visibleBounds": {
+          "left": 92,
+          "top": 26,
+          "right": 300,
+          "bottom": 370
+        }
+      },
+      "measurement": {
+        "footToTopVisibleHeightPx": 344,
+        "footToTopCoreHeightPx": 344,
+        "anchorCenteredCoreWidthPx": 146,
+        "anchorCenteredCoreAreaPx": 42483,
+        "anchorCenteredCoreRobustAreaPx": 44627.768116,
+        "trimmedCoreOccupancyPx": 129.731884
+      },
+      "differenceRatios": {
+        "height": 1.002915,
+        "visibleHeight": 1.002915,
+        "width": 1,
+        "area": 1.088208,
+        "opticalMass": 1.048353
+      },
+      "normalizedRatios": {
+        "height": 0.956658,
+        "width": 0.953877,
+        "area": 0.99014
+      },
+      "recommendedRuntimeDisplayScale": 1.278195,
+      "actionFrameScales": [
+        1.278195,
+        1.278195,
+        1.278195,
+        1.278195,
+        1.278195,
+        1.278195,
+        1.278195,
+        1.278195,
+        1.278195,
+        1.278195,
+        1.278195,
+        1.278195,
+        1.278195,
+        1.278195,
+        1.278195,
+        1.278195
+      ],
+      "frames": [
+        {
+          "row": 0,
+          "column": 0,
+          "anchor": {
+            "x": 190.477,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 92,
+            "top": 26,
+            "right": 300,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 344,
+          "footToTopCoreHeightPx": 344,
+          "anchorCenteredCoreBounds": {
+            "left": 118,
+            "top": 26,
+            "right": 264,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 42483,
+          "anchorCenteredCoreRobustAreaPx": 44627.768116,
+          "appliedRuntimeDisplayScale": 1.278195
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "anchor": {
+            "x": 190.794,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 92,
+            "top": 26,
+            "right": 300,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 344,
+          "footToTopCoreHeightPx": 344,
+          "anchorCenteredCoreBounds": {
+            "left": 118,
+            "top": 26,
+            "right": 264,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 42477,
+          "anchorCenteredCoreRobustAreaPx": 44625.275362,
+          "appliedRuntimeDisplayScale": 1.278195
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "anchor": {
+            "x": 190.164,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 92,
+            "top": 26,
+            "right": 300,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 344,
+          "footToTopCoreHeightPx": 344,
+          "anchorCenteredCoreBounds": {
+            "left": 118,
+            "top": 26,
+            "right": 264,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 42487,
+          "anchorCenteredCoreRobustAreaPx": 44647.710145,
+          "appliedRuntimeDisplayScale": 1.278195
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "anchor": {
+            "x": 190.967,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 92,
+            "top": 26,
+            "right": 301,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 344,
+          "footToTopCoreHeightPx": 344,
+          "anchorCenteredCoreBounds": {
+            "left": 118,
+            "top": 26,
+            "right": 264,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 42458,
+          "anchorCenteredCoreRobustAreaPx": 44604.086957,
+          "appliedRuntimeDisplayScale": 1.278195
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "anchor": {
+            "x": 190.279,
+            "y": 368,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 110,
+            "top": 26,
+            "right": 325,
+            "bottom": 369
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 118,
+            "top": 26,
+            "right": 264,
+            "bottom": 369
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 36487,
+          "anchorCenteredCoreRobustAreaPx": 37814.814545,
+          "appliedRuntimeDisplayScale": 1.278195
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "anchor": {
+            "x": 194.695,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 92,
+            "top": 29,
+            "right": 303,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 341,
+          "footToTopCoreHeightPx": 341,
+          "anchorCenteredCoreBounds": {
+            "left": 122,
+            "top": 29,
+            "right": 268,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 41363,
+          "anchorCenteredCoreRobustAreaPx": 43364.457875,
+          "appliedRuntimeDisplayScale": 1.278195
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "anchor": {
+            "x": 199.792,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 109,
+            "top": 27,
+            "right": 318,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 127,
+            "top": 27,
+            "right": 273,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 39854,
+          "anchorCenteredCoreRobustAreaPx": 41691.338182,
+          "appliedRuntimeDisplayScale": 1.278195
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "anchor": {
+            "x": 191.93,
+            "y": 368,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 67,
+            "top": 26,
+            "right": 281,
+            "bottom": 369
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 119,
+            "top": 26,
+            "right": 265,
+            "bottom": 369
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 41077,
+          "anchorCenteredCoreRobustAreaPx": 43342.727273,
+          "appliedRuntimeDisplayScale": 1.278195
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "anchor": {
+            "x": 181.058,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 17,
+            "top": 26,
+            "right": 276,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 344,
+          "footToTopCoreHeightPx": 344,
+          "anchorCenteredCoreBounds": {
+            "left": 109,
+            "top": 26,
+            "right": 255,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 40129,
+          "anchorCenteredCoreRobustAreaPx": 42032.811594,
+          "appliedRuntimeDisplayScale": 1.278195
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "anchor": {
+            "x": 181.518,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 15,
+            "top": 57,
+            "right": 331,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 313,
+          "footToTopCoreHeightPx": 313,
+          "anchorCenteredCoreBounds": {
+            "left": 109,
+            "top": 57,
+            "right": 255,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 36905,
+          "anchorCenteredCoreRobustAreaPx": 38715.98008,
+          "appliedRuntimeDisplayScale": 1.278195
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "anchor": {
+            "x": 189.144,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 10,
+            "top": 78,
+            "right": 337,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 292,
+          "footToTopCoreHeightPx": 292,
+          "anchorCenteredCoreBounds": {
+            "left": 117,
+            "top": 78,
+            "right": 263,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 31276,
+          "anchorCenteredCoreRobustAreaPx": 32662.820513,
+          "appliedRuntimeDisplayScale": 1.278195
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "anchor": {
+            "x": 190.898,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 78,
+            "top": 13,
+            "right": 309,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 357,
+          "footToTopCoreHeightPx": 357,
+          "anchorCenteredCoreBounds": {
+            "left": 118,
+            "top": 13,
+            "right": 264,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 44771,
+          "anchorCenteredCoreRobustAreaPx": 47023.243902,
+          "appliedRuntimeDisplayScale": 1.278195
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "anchor": {
+            "x": 192.347,
+            "y": 368,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 68,
+            "top": 26,
+            "right": 293,
+            "bottom": 369
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 120,
+            "top": 26,
+            "right": 266,
+            "bottom": 369
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 40663,
+          "anchorCenteredCoreRobustAreaPx": 42768.981818,
+          "appliedRuntimeDisplayScale": 1.278195
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "anchor": {
+            "x": 192.689,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 59,
+            "top": 33,
+            "right": 328,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 337,
+          "footToTopCoreHeightPx": 334,
+          "anchorCenteredCoreBounds": {
+            "left": 120,
+            "top": 36,
+            "right": 266,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 37464,
+          "anchorCenteredCoreRobustAreaPx": 38934.679104,
+          "appliedRuntimeDisplayScale": 1.278195
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "anchor": {
+            "x": 190.607,
+            "y": 368,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 84,
+            "top": 58,
+            "right": 305,
+            "bottom": 369
+          },
+          "footToTopVisibleHeightPx": 311,
+          "footToTopCoreHeightPx": 311,
+          "anchorCenteredCoreBounds": {
+            "left": 118,
+            "top": 58,
+            "right": 264,
+            "bottom": 369
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 36464,
+          "anchorCenteredCoreRobustAreaPx": 38793.815261,
+          "appliedRuntimeDisplayScale": 1.278195
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "anchor": {
+            "x": 187.293,
+            "y": 368,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 94,
+            "top": 70,
+            "right": 307,
+            "bottom": 369
+          },
+          "footToTopVisibleHeightPx": 299,
+          "footToTopCoreHeightPx": 299,
+          "anchorCenteredCoreBounds": {
+            "left": 115,
+            "top": 70,
+            "right": 261,
+            "bottom": 369
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 36771,
+          "anchorCenteredCoreRobustAreaPx": 39200.016598,
+          "appliedRuntimeDisplayScale": 1.278195
+        }
+      ],
+      "approval": {
+        "status": "pending_visual_review",
+        "scope": "whole-character-family",
+        "provenance": "universal policy measurement from canonical idle frame"
+      },
+      "qa": {
+        "status": "pass",
+        "footAnchorAligned": true,
+        "adjacentCoreOverlap": false,
+        "allActionFramesUseSharedScale": true,
+        "normalizedRatiosWithinTolerance": true
+      },
+      "provenance": {
+        "generator": "scripts/generate_character_optical_sizes.mjs",
+        "algorithmVersion": "optical-normalizer-v1",
+        "policyPath": "character-assets/size-profiles/optical-size-policy-v1.json",
+        "canonicalReferenceFrame": {
+          "row": 0,
+          "column": 0
+        },
+        "measurementMethod": "alpha visible-height evidence + anchor-centered core foot-to-top height/width + trimmed row occupancy area",
+        "excludedFromOpticalFormula": "pixels outside the universal anchor-centered core window, including side equipment and VFX outside the core body"
+      }
+    },
+    {
+      "characterId": "black-chariot",
+      "displayName": "黑車",
+      "atlasId": "black-chariot-actions-v1",
+      "atlasPath": "public/characters/black-chariot-fullbody-actions-v1.png",
+      "anchorPath": "character-assets/anchors/black-chariot-actions-v1.json",
+      "manifestPath": "character-assets/manifests/black-chariot.json",
+      "cell": {
+        "width": 384,
+        "height": 384
+      },
+      "grid": {
+        "columns": 4,
+        "rows": 4
+      },
+      "inputDigests": {
+        "atlasSha256": "898100b366b728d49cf10d1eacc5e4376f220f8c030ed45d18e57600837e8fab",
+        "anchorsSha256": "902746210c158019abce6ba85aa50180a827456c5f82edbbcc79ce7e77b9d5ba"
+      },
+      "referenceFrame": {
+        "row": 0,
+        "column": 0,
+        "anchor": {
+          "x": 223.549,
+          "y": 369,
+          "semantic": "foot-contact"
+        },
+        "visibleBounds": {
+          "left": 72,
+          "top": 27,
+          "right": 312,
+          "bottom": 370
+        }
+      },
+      "measurement": {
+        "footToTopVisibleHeightPx": 343,
+        "footToTopCoreHeightPx": 343,
+        "anchorCenteredCoreWidthPx": 146,
+        "anchorCenteredCoreAreaPx": 39202,
+        "anchorCenteredCoreRobustAreaPx": 41010.327273,
+        "trimmedCoreOccupancyPx": 119.563636
+      },
+      "differenceRatios": {
+        "height": 1,
+        "visibleHeight": 1,
+        "width": 1,
+        "area": 1,
+        "opticalMass": 1
+      },
+      "normalizedRatios": {
+        "height": 1,
+        "width": 1,
+        "area": 1
+      },
+      "recommendedRuntimeDisplayScale": 1.34,
+      "actionFrameScales": [
+        1.34,
+        1.34,
+        1.34,
+        1.34,
+        1.34,
+        1.34,
+        1.34,
+        1.34,
+        1.34,
+        1.34,
+        1.34,
+        1.34,
+        1.34,
+        1.34,
+        1.34,
+        1.34
+      ],
+      "frames": [
+        {
+          "row": 0,
+          "column": 0,
+          "anchor": {
+            "x": 223.549,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 72,
+            "top": 27,
+            "right": 312,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 151,
+            "top": 27,
+            "right": 297,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 39202,
+          "anchorCenteredCoreRobustAreaPx": 41010.327273,
+          "appliedRuntimeDisplayScale": 1.34
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "anchor": {
+            "x": 223.642,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 72,
+            "top": 27,
+            "right": 313,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 151,
+            "top": 27,
+            "right": 297,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 40055,
+          "anchorCenteredCoreRobustAreaPx": 42026.854545,
+          "appliedRuntimeDisplayScale": 1.34
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "anchor": {
+            "x": 224.721,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 74,
+            "top": 27,
+            "right": 309,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 152,
+            "top": 27,
+            "right": 298,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 39713,
+          "anchorCenteredCoreRobustAreaPx": 41585.32,
+          "appliedRuntimeDisplayScale": 1.34
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "anchor": {
+            "x": 221.19,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 78,
+            "top": 27,
+            "right": 307,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 149,
+            "top": 27,
+            "right": 295,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 39408,
+          "anchorCenteredCoreRobustAreaPx": 41231.094545,
+          "appliedRuntimeDisplayScale": 1.34
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "anchor": {
+            "x": 175.02,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 71,
+            "top": 27,
+            "right": 313,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 103,
+            "top": 27,
+            "right": 249,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 31618,
+          "anchorCenteredCoreRobustAreaPx": 32081.101818,
+          "appliedRuntimeDisplayScale": 1.34
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "anchor": {
+            "x": 184.219,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 79,
+            "top": 27,
+            "right": 305,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 112,
+            "top": 27,
+            "right": 258,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 33536,
+          "anchorCenteredCoreRobustAreaPx": 34440.941818,
+          "appliedRuntimeDisplayScale": 1.34
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "anchor": {
+            "x": 176.803,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 77,
+            "top": 27,
+            "right": 307,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 104,
+            "top": 27,
+            "right": 250,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 32739,
+          "anchorCenteredCoreRobustAreaPx": 33529.185455,
+          "appliedRuntimeDisplayScale": 1.34
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "anchor": {
+            "x": 191.539,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 80,
+            "top": 27,
+            "right": 305,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 119,
+            "top": 27,
+            "right": 265,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 33580,
+          "anchorCenteredCoreRobustAreaPx": 34576.894545,
+          "appliedRuntimeDisplayScale": 1.34
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "anchor": {
+            "x": 171.941,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 20,
+            "top": 27,
+            "right": 364,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 99,
+            "top": 27,
+            "right": 245,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 39619,
+          "anchorCenteredCoreRobustAreaPx": 41939.545455,
+          "appliedRuntimeDisplayScale": 1.34
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "anchor": {
+            "x": 185.398,
+            "y": 368,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 0,
+            "top": 60,
+            "right": 384,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 309,
+          "footToTopCoreHeightPx": 309,
+          "anchorCenteredCoreBounds": {
+            "left": 113,
+            "top": 60,
+            "right": 259,
+            "bottom": 369
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 34112,
+          "anchorCenteredCoreRobustAreaPx": 35718.662651,
+          "appliedRuntimeDisplayScale": 1.34
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "anchor": {
+            "x": 240.835,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 6,
+            "top": 27,
+            "right": 378,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 168,
+            "top": 27,
+            "right": 314,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 37484,
+          "anchorCenteredCoreRobustAreaPx": 39050.861818,
+          "appliedRuntimeDisplayScale": 1.34
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "anchor": {
+            "x": 223.052,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 58,
+            "top": 27,
+            "right": 325,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 151,
+            "top": 27,
+            "right": 297,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 39571,
+          "anchorCenteredCoreRobustAreaPx": 41822.301818,
+          "appliedRuntimeDisplayScale": 1.34
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "anchor": {
+            "x": 196.396,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 25,
+            "top": 27,
+            "right": 359,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 124,
+            "top": 27,
+            "right": 270,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 36207,
+          "anchorCenteredCoreRobustAreaPx": 37560.370909,
+          "appliedRuntimeDisplayScale": 1.34
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "anchor": {
+            "x": 195.357,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 60,
+            "top": 27,
+            "right": 323,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 123,
+            "top": 27,
+            "right": 269,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 36325,
+          "anchorCenteredCoreRobustAreaPx": 37848.490909,
+          "appliedRuntimeDisplayScale": 1.34
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "anchor": {
+            "x": 185.538,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 29,
+            "top": 27,
+            "right": 354,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 113,
+            "top": 27,
+            "right": 259,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 25603,
+          "anchorCenteredCoreRobustAreaPx": 25420.148699,
+          "appliedRuntimeDisplayScale": 1.34
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "anchor": {
+            "x": 245.394,
+            "y": 368,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 20,
+            "top": 27,
+            "right": 364,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 342,
+          "footToTopCoreHeightPx": 337,
+          "anchorCenteredCoreBounds": {
+            "left": 173,
+            "top": 32,
+            "right": 319,
+            "bottom": 369
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 36622,
+          "anchorCenteredCoreRobustAreaPx": 38404.321033,
+          "appliedRuntimeDisplayScale": 1.34
+        }
+      ],
+      "approval": {
+        "status": "pending_visual_review",
+        "scope": "whole-character-family",
+        "provenance": "universal policy measurement from canonical idle frame"
+      },
+      "qa": {
+        "status": "pass",
+        "footAnchorAligned": true,
+        "adjacentCoreOverlap": false,
+        "allActionFramesUseSharedScale": true,
+        "normalizedRatiosWithinTolerance": true
+      },
+      "provenance": {
+        "generator": "scripts/generate_character_optical_sizes.mjs",
+        "algorithmVersion": "optical-normalizer-v1",
+        "policyPath": "character-assets/size-profiles/optical-size-policy-v1.json",
+        "canonicalReferenceFrame": {
+          "row": 0,
+          "column": 0
+        },
+        "measurementMethod": "alpha visible-height evidence + anchor-centered core foot-to-top height/width + trimmed row occupancy area",
+        "excludedFromOpticalFormula": "pixels outside the universal anchor-centered core window, including side equipment and VFX outside the core body"
+      }
+    },
+    {
+      "characterId": "black-commander",
+      "displayName": "黑將",
+      "atlasId": "black-commander-actions-v1",
+      "atlasPath": "public/characters/black-commander-fullbody-actions-v1.png",
+      "anchorPath": "character-assets/anchors/black-commander-actions-v1.json",
+      "manifestPath": "character-assets/manifests/black-commander.json",
+      "cell": {
+        "width": 384,
+        "height": 384
+      },
+      "grid": {
+        "columns": 4,
+        "rows": 4
+      },
+      "inputDigests": {
+        "atlasSha256": "6d97aa6d695ec67f4a52288fac43a016ff801b969a3f35293cf1218461b376f9",
+        "anchorsSha256": "4aa0a8eb5e1e0a97a3ae939baf8403d90a7e905f50aae2ab960fd9f65b134832"
+      },
+      "referenceFrame": {
+        "row": 0,
+        "column": 0,
+        "anchor": {
+          "x": 223.549,
+          "y": 369,
+          "semantic": "foot-contact"
+        },
+        "visibleBounds": {
+          "left": 72,
+          "top": 5,
+          "right": 312,
+          "bottom": 370
+        }
+      },
+      "measurement": {
+        "footToTopVisibleHeightPx": 365,
+        "footToTopCoreHeightPx": 365,
+        "anchorCenteredCoreWidthPx": 146,
+        "anchorCenteredCoreAreaPx": 40886,
+        "anchorCenteredCoreRobustAreaPx": 43250.631399,
+        "trimmedCoreOccupancyPx": 118.494881
+      },
+      "differenceRatios": {
+        "height": 1.06414,
+        "visibleHeight": 1.06414,
+        "width": 1,
+        "area": 1.054628,
+        "opticalMass": 1.045814
+      },
+      "normalizedRatios": {
+        "height": 1.017523,
+        "width": 0.956193,
+        "area": 0.964252
+      },
+      "recommendedRuntimeDisplayScale": 1.281299,
+      "actionFrameScales": [
+        1.281299,
+        1.281299,
+        1.281299,
+        1.281299,
+        1.281299,
+        1.281299,
+        1.281299,
+        1.281299,
+        1.281299,
+        1.281299,
+        1.281299,
+        1.281299,
+        1.281299,
+        1.281299,
+        1.281299,
+        1.281299
+      ],
+      "frames": [
+        {
+          "row": 0,
+          "column": 0,
+          "anchor": {
+            "x": 223.549,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 72,
+            "top": 5,
+            "right": 312,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 365,
+          "footToTopCoreHeightPx": 365,
+          "anchorCenteredCoreBounds": {
+            "left": 151,
+            "top": 5,
+            "right": 297,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 40886,
+          "anchorCenteredCoreRobustAreaPx": 43250.631399,
+          "appliedRuntimeDisplayScale": 1.281299
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "anchor": {
+            "x": 223.642,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 72,
+            "top": 4,
+            "right": 313,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 366,
+          "footToTopCoreHeightPx": 366,
+          "anchorCenteredCoreBounds": {
+            "left": 151,
+            "top": 4,
+            "right": 297,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 41539,
+          "anchorCenteredCoreRobustAreaPx": 44127.897959,
+          "appliedRuntimeDisplayScale": 1.281299
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "anchor": {
+            "x": 224.721,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 74,
+            "top": 4,
+            "right": 309,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 366,
+          "footToTopCoreHeightPx": 366,
+          "anchorCenteredCoreBounds": {
+            "left": 152,
+            "top": 4,
+            "right": 298,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 41300,
+          "anchorCenteredCoreRobustAreaPx": 43812.938776,
+          "appliedRuntimeDisplayScale": 1.281299
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "anchor": {
+            "x": 221.19,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 78,
+            "top": 4,
+            "right": 307,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 366,
+          "footToTopCoreHeightPx": 366,
+          "anchorCenteredCoreBounds": {
+            "left": 149,
+            "top": 4,
+            "right": 295,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 40952,
+          "anchorCenteredCoreRobustAreaPx": 43390.918367,
+          "appliedRuntimeDisplayScale": 1.281299
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "anchor": {
+            "x": 175.02,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 71,
+            "top": 5,
+            "right": 313,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 365,
+          "footToTopCoreHeightPx": 365,
+          "anchorCenteredCoreBounds": {
+            "left": 103,
+            "top": 5,
+            "right": 249,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 32292,
+          "anchorCenteredCoreRobustAreaPx": 33684.641638,
+          "appliedRuntimeDisplayScale": 1.281299
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "anchor": {
+            "x": 184.219,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 79,
+            "top": 5,
+            "right": 305,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 365,
+          "footToTopCoreHeightPx": 365,
+          "anchorCenteredCoreBounds": {
+            "left": 112,
+            "top": 5,
+            "right": 258,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 34446,
+          "anchorCenteredCoreRobustAreaPx": 35907.030717,
+          "appliedRuntimeDisplayScale": 1.281299
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "anchor": {
+            "x": 176.803,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 77,
+            "top": 5,
+            "right": 307,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 365,
+          "footToTopCoreHeightPx": 365,
+          "anchorCenteredCoreBounds": {
+            "left": 104,
+            "top": 5,
+            "right": 250,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 33394,
+          "anchorCenteredCoreRobustAreaPx": 34927.883959,
+          "appliedRuntimeDisplayScale": 1.281299
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "anchor": {
+            "x": 191.539,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 80,
+            "top": 4,
+            "right": 305,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 366,
+          "footToTopCoreHeightPx": 366,
+          "anchorCenteredCoreBounds": {
+            "left": 119,
+            "top": 4,
+            "right": 265,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 34832,
+          "anchorCenteredCoreRobustAreaPx": 36479.244898,
+          "appliedRuntimeDisplayScale": 1.281299
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "anchor": {
+            "x": 171.941,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 20,
+            "top": 5,
+            "right": 364,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 365,
+          "footToTopCoreHeightPx": 365,
+          "anchorCenteredCoreBounds": {
+            "left": 99,
+            "top": 5,
+            "right": 245,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 40768,
+          "anchorCenteredCoreRobustAreaPx": 43447.457338,
+          "appliedRuntimeDisplayScale": 1.281299
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "anchor": {
+            "x": 185.398,
+            "y": 368,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 0,
+            "top": 38,
+            "right": 384,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 331,
+          "footToTopCoreHeightPx": 331,
+          "anchorCenteredCoreBounds": {
+            "left": 113,
+            "top": 38,
+            "right": 259,
+            "bottom": 369
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 35247,
+          "anchorCenteredCoreRobustAreaPx": 37365.528302,
+          "appliedRuntimeDisplayScale": 1.281299
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "anchor": {
+            "x": 240.835,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 6,
+            "top": 5,
+            "right": 378,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 365,
+          "footToTopCoreHeightPx": 365,
+          "anchorCenteredCoreBounds": {
+            "left": 168,
+            "top": 5,
+            "right": 314,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 39335,
+          "anchorCenteredCoreRobustAreaPx": 41627.440273,
+          "appliedRuntimeDisplayScale": 1.281299
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "anchor": {
+            "x": 223.052,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 58,
+            "top": 4,
+            "right": 325,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 366,
+          "footToTopCoreHeightPx": 366,
+          "anchorCenteredCoreBounds": {
+            "left": 151,
+            "top": 4,
+            "right": 297,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 40988,
+          "anchorCenteredCoreRobustAreaPx": 43769.367347,
+          "appliedRuntimeDisplayScale": 1.281299
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "anchor": {
+            "x": 196.396,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 25,
+            "top": 5,
+            "right": 359,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 365,
+          "footToTopCoreHeightPx": 365,
+          "anchorCenteredCoreBounds": {
+            "left": 124,
+            "top": 5,
+            "right": 270,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 36955,
+          "anchorCenteredCoreRobustAreaPx": 38770.972696,
+          "appliedRuntimeDisplayScale": 1.281299
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "anchor": {
+            "x": 195.357,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 60,
+            "top": 4,
+            "right": 323,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 366,
+          "footToTopCoreHeightPx": 366,
+          "anchorCenteredCoreBounds": {
+            "left": 123,
+            "top": 4,
+            "right": 269,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 37114,
+          "anchorCenteredCoreRobustAreaPx": 39078.591837,
+          "appliedRuntimeDisplayScale": 1.281299
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "anchor": {
+            "x": 185.538,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 29,
+            "top": 4,
+            "right": 354,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 366,
+          "footToTopCoreHeightPx": 366,
+          "anchorCenteredCoreBounds": {
+            "left": 113,
+            "top": 4,
+            "right": 259,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 27544,
+          "anchorCenteredCoreRobustAreaPx": 27570.972222,
+          "appliedRuntimeDisplayScale": 1.281299
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "anchor": {
+            "x": 245.394,
+            "y": 368,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 20,
+            "top": 5,
+            "right": 364,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 364,
+          "footToTopCoreHeightPx": 364,
+          "anchorCenteredCoreBounds": {
+            "left": 173,
+            "top": 5,
+            "right": 319,
+            "bottom": 369
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 37656,
+          "anchorCenteredCoreRobustAreaPx": 39666.027397,
+          "appliedRuntimeDisplayScale": 1.281299
+        }
+      ],
+      "approval": {
+        "status": "pending_visual_review",
+        "scope": "whole-character-family",
+        "provenance": "universal policy measurement from canonical idle frame"
+      },
+      "qa": {
+        "status": "pass",
+        "footAnchorAligned": true,
+        "adjacentCoreOverlap": false,
+        "allActionFramesUseSharedScale": true,
+        "normalizedRatiosWithinTolerance": true
+      },
+      "provenance": {
+        "generator": "scripts/generate_character_optical_sizes.mjs",
+        "algorithmVersion": "optical-normalizer-v1",
+        "policyPath": "character-assets/size-profiles/optical-size-policy-v1.json",
+        "canonicalReferenceFrame": {
+          "row": 0,
+          "column": 0
+        },
+        "measurementMethod": "alpha visible-height evidence + anchor-centered core foot-to-top height/width + trimmed row occupancy area",
+        "excludedFromOpticalFormula": "pixels outside the universal anchor-centered core window, including side equipment and VFX outside the core body"
+      }
+    },
+    {
+      "characterId": "black-elephant",
+      "displayName": "黑象",
+      "atlasId": "black-elephant-actions-v1",
+      "atlasPath": "public/characters/black-elephant-fullbody-actions-v1.png",
+      "anchorPath": "character-assets/anchors/black-elephant-actions-v1.json",
+      "manifestPath": "character-assets/manifests/black-elephant.json",
+      "cell": {
+        "width": 384,
+        "height": 384
+      },
+      "grid": {
+        "columns": 4,
+        "rows": 4
+      },
+      "inputDigests": {
+        "atlasSha256": "c0e26950bb085750e3cb9753d439651f4693a3c526a638c43e0bcdf36e1a9f99",
+        "anchorsSha256": "30ae4aa1ab13c73df42eb26a337aa8f44067575881cdaa8f500cb02b31427aec"
+      },
+      "referenceFrame": {
+        "row": 0,
+        "column": 0,
+        "anchor": {
+          "x": 223.549,
+          "y": 369,
+          "semantic": "foot-contact"
+        },
+        "visibleBounds": {
+          "left": 72,
+          "top": 27,
+          "right": 312,
+          "bottom": 370
+        }
+      },
+      "measurement": {
+        "footToTopVisibleHeightPx": 343,
+        "footToTopCoreHeightPx": 343,
+        "anchorCenteredCoreWidthPx": 146,
+        "anchorCenteredCoreAreaPx": 39218,
+        "anchorCenteredCoreRobustAreaPx": 41010.327273,
+        "trimmedCoreOccupancyPx": 119.563636
+      },
+      "differenceRatios": {
+        "height": 1,
+        "visibleHeight": 1,
+        "width": 1,
+        "area": 1,
+        "opticalMass": 1
+      },
+      "normalizedRatios": {
+        "height": 1,
+        "width": 1,
+        "area": 1
+      },
+      "recommendedRuntimeDisplayScale": 1.34,
+      "actionFrameScales": [
+        1.34,
+        1.34,
+        1.34,
+        1.34,
+        1.34,
+        1.34,
+        1.34,
+        1.34,
+        1.34,
+        1.34,
+        1.34,
+        1.34,
+        1.34,
+        1.34,
+        1.34,
+        1.34
+      ],
+      "frames": [
+        {
+          "row": 0,
+          "column": 0,
+          "anchor": {
+            "x": 223.549,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 72,
+            "top": 27,
+            "right": 312,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 151,
+            "top": 27,
+            "right": 297,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 39218,
+          "anchorCenteredCoreRobustAreaPx": 41010.327273,
+          "appliedRuntimeDisplayScale": 1.34
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "anchor": {
+            "x": 223.642,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 72,
+            "top": 27,
+            "right": 313,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 151,
+            "top": 27,
+            "right": 297,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 40030,
+          "anchorCenteredCoreRobustAreaPx": 41974.469091,
+          "appliedRuntimeDisplayScale": 1.34
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "anchor": {
+            "x": 224.721,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 74,
+            "top": 27,
+            "right": 309,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 152,
+            "top": 27,
+            "right": 298,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 39730,
+          "anchorCenteredCoreRobustAreaPx": 41585.32,
+          "appliedRuntimeDisplayScale": 1.34
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "anchor": {
+            "x": 221.19,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 78,
+            "top": 27,
+            "right": 307,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 149,
+            "top": 27,
+            "right": 295,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 39425,
+          "anchorCenteredCoreRobustAreaPx": 41231.094545,
+          "appliedRuntimeDisplayScale": 1.34
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "anchor": {
+            "x": 175.02,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 71,
+            "top": 27,
+            "right": 313,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 103,
+            "top": 27,
+            "right": 249,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 32621,
+          "anchorCenteredCoreRobustAreaPx": 33554.130909,
+          "appliedRuntimeDisplayScale": 1.34
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "anchor": {
+            "x": 184.219,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 79,
+            "top": 27,
+            "right": 305,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 112,
+            "top": 27,
+            "right": 258,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 34530,
+          "anchorCenteredCoreRobustAreaPx": 35649.549091,
+          "appliedRuntimeDisplayScale": 1.34
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "anchor": {
+            "x": 176.803,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 77,
+            "top": 27,
+            "right": 307,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 104,
+            "top": 27,
+            "right": 250,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 33766,
+          "anchorCenteredCoreRobustAreaPx": 34886.218182,
+          "appliedRuntimeDisplayScale": 1.34
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "anchor": {
+            "x": 191.539,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 80,
+            "top": 27,
+            "right": 305,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 119,
+            "top": 27,
+            "right": 265,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 34455,
+          "anchorCenteredCoreRobustAreaPx": 35580.949091,
+          "appliedRuntimeDisplayScale": 1.34
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "anchor": {
+            "x": 171.941,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 20,
+            "top": 27,
+            "right": 364,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 99,
+            "top": 27,
+            "right": 245,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 40255,
+          "anchorCenteredCoreRobustAreaPx": 42709.112727,
+          "appliedRuntimeDisplayScale": 1.34
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "anchor": {
+            "x": 185.398,
+            "y": 368,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 0,
+            "top": 60,
+            "right": 384,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 309,
+          "footToTopCoreHeightPx": 309,
+          "anchorCenteredCoreBounds": {
+            "left": 113,
+            "top": 60,
+            "right": 259,
+            "bottom": 369
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 34822,
+          "anchorCenteredCoreRobustAreaPx": 36582.373494,
+          "appliedRuntimeDisplayScale": 1.34
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "anchor": {
+            "x": 240.835,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 6,
+            "top": 27,
+            "right": 378,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 168,
+            "top": 27,
+            "right": 314,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 37500,
+          "anchorCenteredCoreRobustAreaPx": 39050.861818,
+          "appliedRuntimeDisplayScale": 1.34
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "anchor": {
+            "x": 223.052,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 58,
+            "top": 27,
+            "right": 325,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 151,
+            "top": 27,
+            "right": 297,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 39588,
+          "anchorCenteredCoreRobustAreaPx": 41822.301818,
+          "appliedRuntimeDisplayScale": 1.34
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "anchor": {
+            "x": 196.396,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 25,
+            "top": 27,
+            "right": 359,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 124,
+            "top": 27,
+            "right": 270,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 36696,
+          "anchorCenteredCoreRobustAreaPx": 38116.654545,
+          "appliedRuntimeDisplayScale": 1.34
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "anchor": {
+            "x": 195.357,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 60,
+            "top": 27,
+            "right": 323,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 123,
+            "top": 27,
+            "right": 269,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 36957,
+          "anchorCenteredCoreRobustAreaPx": 38615.563636,
+          "appliedRuntimeDisplayScale": 1.34
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "anchor": {
+            "x": 185.538,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 29,
+            "top": 27,
+            "right": 354,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 113,
+            "top": 27,
+            "right": 259,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 26891,
+          "anchorCenteredCoreRobustAreaPx": 26772.709091,
+          "appliedRuntimeDisplayScale": 1.34
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "anchor": {
+            "x": 245.394,
+            "y": 368,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 20,
+            "top": 27,
+            "right": 364,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 342,
+          "footToTopCoreHeightPx": 338,
+          "anchorCenteredCoreBounds": {
+            "left": 173,
+            "top": 31,
+            "right": 319,
+            "bottom": 369
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 37927,
+          "anchorCenteredCoreRobustAreaPx": 40034.360294,
+          "appliedRuntimeDisplayScale": 1.34
+        }
+      ],
+      "approval": {
+        "status": "pending_visual_review",
+        "scope": "whole-character-family",
+        "provenance": "universal policy measurement from canonical idle frame"
+      },
+      "qa": {
+        "status": "pass",
+        "footAnchorAligned": true,
+        "adjacentCoreOverlap": false,
+        "allActionFramesUseSharedScale": true,
+        "normalizedRatiosWithinTolerance": true
+      },
+      "provenance": {
+        "generator": "scripts/generate_character_optical_sizes.mjs",
+        "algorithmVersion": "optical-normalizer-v1",
+        "policyPath": "character-assets/size-profiles/optical-size-policy-v1.json",
+        "canonicalReferenceFrame": {
+          "row": 0,
+          "column": 0
+        },
+        "measurementMethod": "alpha visible-height evidence + anchor-centered core foot-to-top height/width + trimmed row occupancy area",
+        "excludedFromOpticalFormula": "pixels outside the universal anchor-centered core window, including side equipment and VFX outside the core body"
+      }
+    },
+    {
+      "characterId": "black-horse",
+      "displayName": "黑馬",
+      "atlasId": "black-horse-actions-v1",
+      "atlasPath": "public/characters/black-horse-fullbody-actions-v1.png",
+      "anchorPath": "character-assets/anchors/black-horse-actions-v1.json",
+      "manifestPath": "character-assets/manifests/black-horse.json",
+      "cell": {
+        "width": 384,
+        "height": 384
+      },
+      "grid": {
+        "columns": 4,
+        "rows": 4
+      },
+      "inputDigests": {
+        "atlasSha256": "8f58d8d748f63551791ebc03276cf9a89560a8fd13ee3f6f784b36567c7c8259",
+        "anchorsSha256": "af7c15e63dd1d1e0f0d4f7a0b247547043eb38a506da0107c3c1b659b2b3c3b1"
+      },
+      "referenceFrame": {
+        "row": 0,
+        "column": 0,
+        "anchor": {
+          "x": 223.549,
+          "y": 369,
+          "semantic": "foot-contact"
+        },
+        "visibleBounds": {
+          "left": 72,
+          "top": 23,
+          "right": 312,
+          "bottom": 370
+        }
+      },
+      "measurement": {
+        "footToTopVisibleHeightPx": 347,
+        "footToTopCoreHeightPx": 347,
+        "anchorCenteredCoreWidthPx": 146,
+        "anchorCenteredCoreAreaPx": 40044,
+        "anchorCenteredCoreRobustAreaPx": 41445.978495,
+        "trimmedCoreOccupancyPx": 119.44086
+      },
+      "differenceRatios": {
+        "height": 1.011662,
+        "visibleHeight": 1.011662,
+        "width": 1,
+        "area": 1.010623,
+        "opticalMass": 1.008748
+      },
+      "normalizedRatios": {
+        "height": 1.002888,
+        "width": 0.991328,
+        "area": 0.99317
+      },
+      "recommendedRuntimeDisplayScale": 1.328379,
+      "actionFrameScales": [
+        1.328379,
+        1.328379,
+        1.328379,
+        1.328379,
+        1.328379,
+        1.328379,
+        1.328379,
+        1.328379,
+        1.328379,
+        1.328379,
+        1.328379,
+        1.328379,
+        1.328379,
+        1.328379,
+        1.328379,
+        1.328379
+      ],
+      "frames": [
+        {
+          "row": 0,
+          "column": 0,
+          "anchor": {
+            "x": 223.549,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 72,
+            "top": 23,
+            "right": 312,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 347,
+          "footToTopCoreHeightPx": 347,
+          "anchorCenteredCoreBounds": {
+            "left": 151,
+            "top": 23,
+            "right": 297,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 40044,
+          "anchorCenteredCoreRobustAreaPx": 41445.978495,
+          "appliedRuntimeDisplayScale": 1.328379
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "anchor": {
+            "x": 223.642,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 72,
+            "top": 23,
+            "right": 313,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 347,
+          "footToTopCoreHeightPx": 347,
+          "anchorCenteredCoreBounds": {
+            "left": 151,
+            "top": 23,
+            "right": 297,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 40859,
+          "anchorCenteredCoreRobustAreaPx": 42469.566308,
+          "appliedRuntimeDisplayScale": 1.328379
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "anchor": {
+            "x": 224.721,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 74,
+            "top": 23,
+            "right": 309,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 347,
+          "footToTopCoreHeightPx": 347,
+          "anchorCenteredCoreBounds": {
+            "left": 152,
+            "top": 23,
+            "right": 298,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 40497,
+          "anchorCenteredCoreRobustAreaPx": 41975.806452,
+          "appliedRuntimeDisplayScale": 1.328379
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "anchor": {
+            "x": 221.19,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 76,
+            "top": 23,
+            "right": 307,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 347,
+          "footToTopCoreHeightPx": 347,
+          "anchorCenteredCoreBounds": {
+            "left": 149,
+            "top": 23,
+            "right": 295,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 40280,
+          "anchorCenteredCoreRobustAreaPx": 41732.035842,
+          "appliedRuntimeDisplayScale": 1.328379
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "anchor": {
+            "x": 175.02,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 71,
+            "top": 23,
+            "right": 313,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 347,
+          "footToTopCoreHeightPx": 347,
+          "anchorCenteredCoreBounds": {
+            "left": 103,
+            "top": 23,
+            "right": 249,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 31583,
+          "anchorCenteredCoreRobustAreaPx": 32396.616487,
+          "appliedRuntimeDisplayScale": 1.328379
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "anchor": {
+            "x": 184.219,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 79,
+            "top": 23,
+            "right": 307,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 347,
+          "footToTopCoreHeightPx": 347,
+          "anchorCenteredCoreBounds": {
+            "left": 112,
+            "top": 23,
+            "right": 258,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 33767,
+          "anchorCenteredCoreRobustAreaPx": 34657.713262,
+          "appliedRuntimeDisplayScale": 1.328379
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "anchor": {
+            "x": 176.803,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 77,
+            "top": 23,
+            "right": 308,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 347,
+          "footToTopCoreHeightPx": 347,
+          "anchorCenteredCoreBounds": {
+            "left": 104,
+            "top": 23,
+            "right": 250,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 32727,
+          "anchorCenteredCoreRobustAreaPx": 33758.498208,
+          "appliedRuntimeDisplayScale": 1.328379
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "anchor": {
+            "x": 191.539,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 78,
+            "top": 23,
+            "right": 305,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 347,
+          "footToTopCoreHeightPx": 347,
+          "anchorCenteredCoreBounds": {
+            "left": 119,
+            "top": 23,
+            "right": 265,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 34105,
+          "anchorCenteredCoreRobustAreaPx": 35096.749104,
+          "appliedRuntimeDisplayScale": 1.328379
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "anchor": {
+            "x": 171.941,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 20,
+            "top": 23,
+            "right": 364,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 347,
+          "footToTopCoreHeightPx": 347,
+          "anchorCenteredCoreBounds": {
+            "left": 99,
+            "top": 23,
+            "right": 245,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 40085,
+          "anchorCenteredCoreRobustAreaPx": 42244.451613,
+          "appliedRuntimeDisplayScale": 1.328379
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "anchor": {
+            "x": 185.398,
+            "y": 368,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 0,
+            "top": 56,
+            "right": 384,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 313,
+          "footToTopCoreHeightPx": 313,
+          "anchorCenteredCoreBounds": {
+            "left": 113,
+            "top": 56,
+            "right": 259,
+            "bottom": 369
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 34579,
+          "anchorCenteredCoreRobustAreaPx": 36317.976096,
+          "appliedRuntimeDisplayScale": 1.328379
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "anchor": {
+            "x": 240.835,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 6,
+            "top": 23,
+            "right": 378,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 347,
+          "footToTopCoreHeightPx": 347,
+          "anchorCenteredCoreBounds": {
+            "left": 168,
+            "top": 23,
+            "right": 314,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 38385,
+          "anchorCenteredCoreRobustAreaPx": 40031.860215,
+          "appliedRuntimeDisplayScale": 1.328379
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "anchor": {
+            "x": 223.052,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 58,
+            "top": 23,
+            "right": 325,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 347,
+          "footToTopCoreHeightPx": 347,
+          "anchorCenteredCoreBounds": {
+            "left": 151,
+            "top": 23,
+            "right": 297,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 40232,
+          "anchorCenteredCoreRobustAreaPx": 42413.598566,
+          "appliedRuntimeDisplayScale": 1.328379
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "anchor": {
+            "x": 196.396,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 25,
+            "top": 23,
+            "right": 359,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 347,
+          "footToTopCoreHeightPx": 347,
+          "anchorCenteredCoreBounds": {
+            "left": 124,
+            "top": 23,
+            "right": 270,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 36376,
+          "anchorCenteredCoreRobustAreaPx": 37708.577061,
+          "appliedRuntimeDisplayScale": 1.328379
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "anchor": {
+            "x": 195.357,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 60,
+            "top": 23,
+            "right": 323,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 347,
+          "footToTopCoreHeightPx": 347,
+          "anchorCenteredCoreBounds": {
+            "left": 123,
+            "top": 23,
+            "right": 269,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 36548,
+          "anchorCenteredCoreRobustAreaPx": 38021.996416,
+          "appliedRuntimeDisplayScale": 1.328379
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "anchor": {
+            "x": 185.538,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 29,
+            "top": 23,
+            "right": 354,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 347,
+          "footToTopCoreHeightPx": 347,
+          "anchorCenteredCoreBounds": {
+            "left": 113,
+            "top": 23,
+            "right": 259,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 26354,
+          "anchorCenteredCoreRobustAreaPx": 26213.516484,
+          "appliedRuntimeDisplayScale": 1.328379
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "anchor": {
+            "x": 245.394,
+            "y": 368,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 20,
+            "top": 23,
+            "right": 364,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 346,
+          "footToTopCoreHeightPx": 346,
+          "anchorCenteredCoreBounds": {
+            "left": 173,
+            "top": 23,
+            "right": 319,
+            "bottom": 369
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 37056,
+          "anchorCenteredCoreRobustAreaPx": 38747.021583,
+          "appliedRuntimeDisplayScale": 1.328379
+        }
+      ],
+      "approval": {
+        "status": "pending_visual_review",
+        "scope": "whole-character-family",
+        "provenance": "universal policy measurement from canonical idle frame"
+      },
+      "qa": {
+        "status": "pass",
+        "footAnchorAligned": true,
+        "adjacentCoreOverlap": false,
+        "allActionFramesUseSharedScale": true,
+        "normalizedRatiosWithinTolerance": true
+      },
+      "provenance": {
+        "generator": "scripts/generate_character_optical_sizes.mjs",
+        "algorithmVersion": "optical-normalizer-v1",
+        "policyPath": "character-assets/size-profiles/optical-size-policy-v1.json",
+        "canonicalReferenceFrame": {
+          "row": 0,
+          "column": 0
+        },
+        "measurementMethod": "alpha visible-height evidence + anchor-centered core foot-to-top height/width + trimmed row occupancy area",
+        "excludedFromOpticalFormula": "pixels outside the universal anchor-centered core window, including side equipment and VFX outside the core body"
+      }
+    },
+    {
       "characterId": "black-pawn",
       "displayName": "黑卒",
       "atlasId": "black-pawn-actions-v1",
@@ -60,14 +3246,15 @@
       },
       "inputDigests": {
         "atlasSha256": "39ce446a0b69393e9a8d2e088e740c0e6337a53cfa208450ee7b7b1aa402d7ab",
-        "anchorsSha256": "7cc34a0655a2b4a81d0d9ab2c18b0db73bba3934774ee59252e8f984a7dd2f64"
+        "anchorsSha256": "2dbc02e6fb6f466016083ef44618309d54253868046de3c3084a2f54e0a0555f"
       },
       "referenceFrame": {
         "row": 0,
         "column": 0,
         "anchor": {
           "x": 223.5,
-          "y": 369
+          "y": 369,
+          "semantic": "foot-contact"
         },
         "visibleBounds": {
           "left": 72,
@@ -121,7 +3308,8 @@
           "column": 0,
           "anchor": {
             "x": 223.5,
-            "y": 369
+            "y": 369,
+            "semantic": "foot-contact"
           },
           "visibleBounds": {
             "left": 72,
@@ -147,7 +3335,8 @@
           "column": 1,
           "anchor": {
             "x": 223.6,
-            "y": 369
+            "y": 369,
+            "semantic": "foot-contact"
           },
           "visibleBounds": {
             "left": 72,
@@ -173,7 +3362,8 @@
           "column": 2,
           "anchor": {
             "x": 224.7,
-            "y": 369
+            "y": 369,
+            "semantic": "foot-contact"
           },
           "visibleBounds": {
             "left": 74,
@@ -199,7 +3389,8 @@
           "column": 3,
           "anchor": {
             "x": 221.2,
-            "y": 369
+            "y": 369,
+            "semantic": "foot-contact"
           },
           "visibleBounds": {
             "left": 78,
@@ -225,7 +3416,8 @@
           "column": 0,
           "anchor": {
             "x": 175,
-            "y": 369
+            "y": 369,
+            "semantic": "foot-contact"
           },
           "visibleBounds": {
             "left": 71,
@@ -251,7 +3443,8 @@
           "column": 1,
           "anchor": {
             "x": 184.2,
-            "y": 369
+            "y": 369,
+            "semantic": "foot-contact"
           },
           "visibleBounds": {
             "left": 79,
@@ -277,7 +3470,8 @@
           "column": 2,
           "anchor": {
             "x": 176.8,
-            "y": 369
+            "y": 369,
+            "semantic": "foot-contact"
           },
           "visibleBounds": {
             "left": 77,
@@ -303,7 +3497,8 @@
           "column": 3,
           "anchor": {
             "x": 191.5,
-            "y": 369
+            "y": 369,
+            "semantic": "foot-contact"
           },
           "visibleBounds": {
             "left": 80,
@@ -329,7 +3524,8 @@
           "column": 0,
           "anchor": {
             "x": 171.9,
-            "y": 369
+            "y": 369,
+            "semantic": "foot-contact"
           },
           "visibleBounds": {
             "left": 20,
@@ -355,7 +3551,8 @@
           "column": 1,
           "anchor": {
             "x": 185.4,
-            "y": 368
+            "y": 368,
+            "semantic": "foot-contact"
           },
           "visibleBounds": {
             "left": 0,
@@ -381,7 +3578,8 @@
           "column": 2,
           "anchor": {
             "x": 240.8,
-            "y": 369
+            "y": 369,
+            "semantic": "foot-contact"
           },
           "visibleBounds": {
             "left": 6,
@@ -407,7 +3605,8 @@
           "column": 3,
           "anchor": {
             "x": 223.1,
-            "y": 369
+            "y": 369,
+            "semantic": "foot-contact"
           },
           "visibleBounds": {
             "left": 58,
@@ -433,7 +3632,8 @@
           "column": 0,
           "anchor": {
             "x": 196.4,
-            "y": 369
+            "y": 369,
+            "semantic": "foot-contact"
           },
           "visibleBounds": {
             "left": 25,
@@ -459,7 +3659,8 @@
           "column": 1,
           "anchor": {
             "x": 195.4,
-            "y": 369
+            "y": 369,
+            "semantic": "foot-contact"
           },
           "visibleBounds": {
             "left": 60,
@@ -485,7 +3686,8 @@
           "column": 2,
           "anchor": {
             "x": 185.5,
-            "y": 369
+            "y": 369,
+            "semantic": "foot-contact"
           },
           "visibleBounds": {
             "left": 29,
@@ -511,7 +3713,8 @@
           "column": 3,
           "anchor": {
             "x": 245.4,
-            "y": 368
+            "y": 368,
+            "semantic": "foot-contact"
           },
           "visibleBounds": {
             "left": 20,
@@ -535,6 +3738,537 @@
       ],
       "approval": {
         "status": "accepted_reference",
+        "scope": "whole-character-family",
+        "provenance": "universal policy measurement from canonical idle frame"
+      },
+      "qa": {
+        "status": "pass",
+        "footAnchorAligned": true,
+        "adjacentCoreOverlap": false,
+        "allActionFramesUseSharedScale": true,
+        "normalizedRatiosWithinTolerance": true
+      },
+      "provenance": {
+        "generator": "scripts/generate_character_optical_sizes.mjs",
+        "algorithmVersion": "optical-normalizer-v1",
+        "policyPath": "character-assets/size-profiles/optical-size-policy-v1.json",
+        "canonicalReferenceFrame": {
+          "row": 0,
+          "column": 0
+        },
+        "measurementMethod": "alpha visible-height evidence + anchor-centered core foot-to-top height/width + trimmed row occupancy area",
+        "excludedFromOpticalFormula": "pixels outside the universal anchor-centered core window, including side equipment and VFX outside the core body"
+      }
+    },
+    {
+      "characterId": "red-advisor",
+      "displayName": "紅仕",
+      "atlasId": "red-advisor-actions-v1",
+      "atlasPath": "public/characters/red-advisor-fullbody-actions-v1.png",
+      "anchorPath": "character-assets/anchors/red-advisor-actions-v1.json",
+      "manifestPath": "character-assets/manifests/red-advisor.json",
+      "cell": {
+        "width": 384,
+        "height": 384
+      },
+      "grid": {
+        "columns": 4,
+        "rows": 4
+      },
+      "inputDigests": {
+        "atlasSha256": "b68a51c824055e91aea434d7c8f97594308bd8ed611b8e373d94f876777850fb",
+        "anchorsSha256": "6144558ed84a0131eb51b4fde811c5c77aa6f5b97f17df991c36388c838f3837"
+      },
+      "referenceFrame": {
+        "row": 0,
+        "column": 0,
+        "anchor": {
+          "x": 246.112,
+          "y": 368,
+          "semantic": "foot-contact"
+        },
+        "visibleBounds": {
+          "left": 132,
+          "top": 60,
+          "right": 353,
+          "bottom": 369
+        }
+      },
+      "measurement": {
+        "footToTopVisibleHeightPx": 309,
+        "footToTopCoreHeightPx": 309,
+        "anchorCenteredCoreWidthPx": 146,
+        "anchorCenteredCoreAreaPx": 32059,
+        "anchorCenteredCoreRobustAreaPx": 33009.638554,
+        "trimmedCoreOccupancyPx": 106.827309
+      },
+      "differenceRatios": {
+        "height": 0.900875,
+        "visibleHeight": 0.900875,
+        "width": 1,
+        "area": 0.80491,
+        "opticalMass": 0.864624
+      },
+      "normalizedRatios": {
+        "height": 1.041927,
+        "width": 1.156572,
+        "area": 1.076696
+      },
+      "recommendedRuntimeDisplayScale": 1.549807,
+      "actionFrameScales": [
+        1.549807,
+        1.549807,
+        1.549807,
+        1.549807,
+        1.549807,
+        1.549807,
+        1.549807,
+        1.549807,
+        1.549807,
+        1.549807,
+        1.549807,
+        1.549807,
+        1.549807,
+        1.549807,
+        1.549807,
+        1.549807
+      ],
+      "frames": [
+        {
+          "row": 0,
+          "column": 0,
+          "anchor": {
+            "x": 246.112,
+            "y": 368,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 132,
+            "top": 60,
+            "right": 353,
+            "bottom": 369
+          },
+          "footToTopVisibleHeightPx": 309,
+          "footToTopCoreHeightPx": 309,
+          "anchorCenteredCoreBounds": {
+            "left": 174,
+            "top": 60,
+            "right": 320,
+            "bottom": 369
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 32059,
+          "anchorCenteredCoreRobustAreaPx": 33009.638554,
+          "appliedRuntimeDisplayScale": 1.549807
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "anchor": {
+            "x": 233.843,
+            "y": 368,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 120,
+            "top": 60,
+            "right": 341,
+            "bottom": 369
+          },
+          "footToTopVisibleHeightPx": 309,
+          "footToTopCoreHeightPx": 309,
+          "anchorCenteredCoreBounds": {
+            "left": 161,
+            "top": 60,
+            "right": 307,
+            "bottom": 369
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 32142,
+          "anchorCenteredCoreRobustAreaPx": 33092.783133,
+          "appliedRuntimeDisplayScale": 1.549807
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "anchor": {
+            "x": 205.095,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 89,
+            "top": 61,
+            "right": 310,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 309,
+          "footToTopCoreHeightPx": 309,
+          "anchorCenteredCoreBounds": {
+            "left": 133,
+            "top": 61,
+            "right": 279,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 32219,
+          "anchorCenteredCoreRobustAreaPx": 33237.975904,
+          "appliedRuntimeDisplayScale": 1.549807
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "anchor": {
+            "x": 169.324,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 60,
+            "top": 60,
+            "right": 273,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 310,
+          "footToTopCoreHeightPx": 310,
+          "anchorCenteredCoreBounds": {
+            "left": 97,
+            "top": 60,
+            "right": 243,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 31470,
+          "anchorCenteredCoreRobustAreaPx": 32375,
+          "appliedRuntimeDisplayScale": 1.549807
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "anchor": {
+            "x": 222.808,
+            "y": 365,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 134,
+            "top": 78,
+            "right": 369,
+            "bottom": 366
+          },
+          "footToTopVisibleHeightPx": 288,
+          "footToTopCoreHeightPx": 288,
+          "anchorCenteredCoreBounds": {
+            "left": 150,
+            "top": 78,
+            "right": 296,
+            "bottom": 366
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 27891,
+          "anchorCenteredCoreRobustAreaPx": 28937.793103,
+          "appliedRuntimeDisplayScale": 1.549807
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "anchor": {
+            "x": 185.541,
+            "y": 366,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 93,
+            "top": 76,
+            "right": 334,
+            "bottom": 367
+          },
+          "footToTopVisibleHeightPx": 291,
+          "footToTopCoreHeightPx": 291,
+          "anchorCenteredCoreBounds": {
+            "left": 113,
+            "top": 76,
+            "right": 259,
+            "bottom": 367
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 28728,
+          "anchorCenteredCoreRobustAreaPx": 29785.660944,
+          "appliedRuntimeDisplayScale": 1.549807
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "anchor": {
+            "x": 176.042,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 76,
+            "top": 77,
+            "right": 321,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 293,
+          "footToTopCoreHeightPx": 293,
+          "anchorCenteredCoreBounds": {
+            "left": 104,
+            "top": 77,
+            "right": 250,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 28390,
+          "anchorCenteredCoreRobustAreaPx": 29162.851064,
+          "appliedRuntimeDisplayScale": 1.549807
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "anchor": {
+            "x": 148.887,
+            "y": 367,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 42,
+            "top": 77,
+            "right": 288,
+            "bottom": 368
+          },
+          "footToTopVisibleHeightPx": 291,
+          "footToTopCoreHeightPx": 291,
+          "anchorCenteredCoreBounds": {
+            "left": 76,
+            "top": 77,
+            "right": 222,
+            "bottom": 368
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 27825,
+          "anchorCenteredCoreRobustAreaPx": 28504.261803,
+          "appliedRuntimeDisplayScale": 1.549807
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "anchor": {
+            "x": 231.849,
+            "y": 364,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 72,
+            "top": 102,
+            "right": 349,
+            "bottom": 365
+          },
+          "footToTopVisibleHeightPx": 263,
+          "footToTopCoreHeightPx": 263,
+          "anchorCenteredCoreBounds": {
+            "left": 159,
+            "top": 102,
+            "right": 305,
+            "bottom": 365
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 27203,
+          "anchorCenteredCoreRobustAreaPx": 28145.985782,
+          "appliedRuntimeDisplayScale": 1.549807
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "anchor": {
+            "x": 202.333,
+            "y": 362,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 50,
+            "top": 104,
+            "right": 341,
+            "bottom": 363
+          },
+          "footToTopVisibleHeightPx": 259,
+          "footToTopCoreHeightPx": 259,
+          "anchorCenteredCoreBounds": {
+            "left": 130,
+            "top": 104,
+            "right": 276,
+            "bottom": 363
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 25821,
+          "anchorCenteredCoreRobustAreaPx": 26712.937799,
+          "appliedRuntimeDisplayScale": 1.549807
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "anchor": {
+            "x": 172.887,
+            "y": 367,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 38,
+            "top": 103,
+            "right": 337,
+            "bottom": 368
+          },
+          "footToTopVisibleHeightPx": 265,
+          "footToTopCoreHeightPx": 265,
+          "anchorCenteredCoreBounds": {
+            "left": 100,
+            "top": 103,
+            "right": 246,
+            "bottom": 368
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 25342,
+          "anchorCenteredCoreRobustAreaPx": 26243.70892,
+          "appliedRuntimeDisplayScale": 1.549807
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "anchor": {
+            "x": 187.717,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 32,
+            "top": 105,
+            "right": 308,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 265,
+          "footToTopCoreHeightPx": 265,
+          "anchorCenteredCoreBounds": {
+            "left": 115,
+            "top": 105,
+            "right": 261,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 26911,
+          "anchorCenteredCoreRobustAreaPx": 27634.647887,
+          "appliedRuntimeDisplayScale": 1.549807
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "anchor": {
+            "x": 226.058,
+            "y": 348,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 78,
+            "top": 72,
+            "right": 360,
+            "bottom": 349
+          },
+          "footToTopVisibleHeightPx": 277,
+          "footToTopCoreHeightPx": 277,
+          "anchorCenteredCoreBounds": {
+            "left": 154,
+            "top": 72,
+            "right": 300,
+            "bottom": 349
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 28579,
+          "anchorCenteredCoreRobustAreaPx": 29460.130045,
+          "appliedRuntimeDisplayScale": 1.549807
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "anchor": {
+            "x": 186.695,
+            "y": 349,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 93,
+            "top": 72,
+            "right": 300,
+            "bottom": 350
+          },
+          "footToTopVisibleHeightPx": 278,
+          "footToTopCoreHeightPx": 278,
+          "anchorCenteredCoreBounds": {
+            "left": 114,
+            "top": 72,
+            "right": 260,
+            "bottom": 350
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 30514,
+          "anchorCenteredCoreRobustAreaPx": 31529.419643,
+          "appliedRuntimeDisplayScale": 1.549807
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "anchor": {
+            "x": 124.537,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 35,
+            "top": 102,
+            "right": 325,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 268,
+          "footToTopCoreHeightPx": 268,
+          "anchorCenteredCoreBounds": {
+            "left": 52,
+            "top": 102,
+            "right": 198,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 18124,
+          "anchorCenteredCoreRobustAreaPx": 17660.703704,
+          "appliedRuntimeDisplayScale": 1.549807
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "anchor": {
+            "x": 192.393,
+            "y": 358,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 57,
+            "top": 132,
+            "right": 299,
+            "bottom": 359
+          },
+          "footToTopVisibleHeightPx": 227,
+          "footToTopCoreHeightPx": 227,
+          "anchorCenteredCoreBounds": {
+            "left": 120,
+            "top": 132,
+            "right": 266,
+            "bottom": 359
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 21686,
+          "anchorCenteredCoreRobustAreaPx": 22150.486339,
+          "appliedRuntimeDisplayScale": 1.549807
+        }
+      ],
+      "approval": {
+        "status": "pending_visual_review",
         "scope": "whole-character-family",
         "provenance": "universal policy measurement from canonical idle frame"
       },
@@ -1089,6 +4823,537 @@
       }
     },
     {
+      "characterId": "red-chariot",
+      "displayName": "紅車",
+      "atlasId": "red-chariot-actions-v1",
+      "atlasPath": "public/characters/red-chariot-fullbody-actions-v1.png",
+      "anchorPath": "character-assets/anchors/red-chariot-actions-v1.json",
+      "manifestPath": "character-assets/manifests/red-chariot.json",
+      "cell": {
+        "width": 384,
+        "height": 384
+      },
+      "grid": {
+        "columns": 4,
+        "rows": 4
+      },
+      "inputDigests": {
+        "atlasSha256": "b8d1cb601badb5505ab9772d534d5ff694ab30c846cb7d97de37715bf58d9e38",
+        "anchorsSha256": "d76ff371de185c9383be5f6b22532c865ce71498e7989a5fae1637e7bbd319ab"
+      },
+      "referenceFrame": {
+        "row": 0,
+        "column": 0,
+        "anchor": {
+          "x": 246.112,
+          "y": 368,
+          "semantic": "foot-contact"
+        },
+        "visibleBounds": {
+          "left": 134,
+          "top": 60,
+          "right": 353,
+          "bottom": 369
+        }
+      },
+      "measurement": {
+        "footToTopVisibleHeightPx": 309,
+        "footToTopCoreHeightPx": 309,
+        "anchorCenteredCoreWidthPx": 146,
+        "anchorCenteredCoreAreaPx": 32413,
+        "anchorCenteredCoreRobustAreaPx": 33627.638554,
+        "trimmedCoreOccupancyPx": 108.827309
+      },
+      "differenceRatios": {
+        "height": 0.900875,
+        "visibleHeight": 0.900875,
+        "width": 1,
+        "area": 0.81998,
+        "opticalMass": 0.87349
+      },
+      "normalizedRatios": {
+        "height": 1.031351,
+        "width": 1.144833,
+        "area": 1.0747
+      },
+      "recommendedRuntimeDisplayScale": 1.534076,
+      "actionFrameScales": [
+        1.534076,
+        1.534076,
+        1.534076,
+        1.534076,
+        1.534076,
+        1.534076,
+        1.534076,
+        1.534076,
+        1.534076,
+        1.534076,
+        1.534076,
+        1.534076,
+        1.534076,
+        1.534076,
+        1.534076,
+        1.534076
+      ],
+      "frames": [
+        {
+          "row": 0,
+          "column": 0,
+          "anchor": {
+            "x": 246.112,
+            "y": 368,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 134,
+            "top": 60,
+            "right": 353,
+            "bottom": 369
+          },
+          "footToTopVisibleHeightPx": 309,
+          "footToTopCoreHeightPx": 309,
+          "anchorCenteredCoreBounds": {
+            "left": 174,
+            "top": 60,
+            "right": 320,
+            "bottom": 369
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 32413,
+          "anchorCenteredCoreRobustAreaPx": 33627.638554,
+          "appliedRuntimeDisplayScale": 1.534076
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "anchor": {
+            "x": 233.843,
+            "y": 368,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 122,
+            "top": 60,
+            "right": 341,
+            "bottom": 369
+          },
+          "footToTopVisibleHeightPx": 309,
+          "footToTopCoreHeightPx": 309,
+          "anchorCenteredCoreBounds": {
+            "left": 161,
+            "top": 60,
+            "right": 307,
+            "bottom": 369
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 32505,
+          "anchorCenteredCoreRobustAreaPx": 33730.638554,
+          "appliedRuntimeDisplayScale": 1.534076
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "anchor": {
+            "x": 205.095,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 89,
+            "top": 61,
+            "right": 309,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 309,
+          "footToTopCoreHeightPx": 309,
+          "anchorCenteredCoreBounds": {
+            "left": 133,
+            "top": 61,
+            "right": 279,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 32677,
+          "anchorCenteredCoreRobustAreaPx": 33939.120482,
+          "appliedRuntimeDisplayScale": 1.534076
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "anchor": {
+            "x": 169.324,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 62,
+            "top": 60,
+            "right": 273,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 310,
+          "footToTopCoreHeightPx": 310,
+          "anchorCenteredCoreBounds": {
+            "left": 97,
+            "top": 60,
+            "right": 243,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 31806,
+          "anchorCenteredCoreRobustAreaPx": 32985,
+          "appliedRuntimeDisplayScale": 1.534076
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "anchor": {
+            "x": 222.808,
+            "y": 365,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 134,
+            "top": 78,
+            "right": 369,
+            "bottom": 366
+          },
+          "footToTopVisibleHeightPx": 288,
+          "footToTopCoreHeightPx": 288,
+          "anchorCenteredCoreBounds": {
+            "left": 150,
+            "top": 78,
+            "right": 296,
+            "bottom": 366
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 28231,
+          "anchorCenteredCoreRobustAreaPx": 29290.344828,
+          "appliedRuntimeDisplayScale": 1.534076
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "anchor": {
+            "x": 185.541,
+            "y": 366,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 93,
+            "top": 76,
+            "right": 334,
+            "bottom": 367
+          },
+          "footToTopVisibleHeightPx": 291,
+          "footToTopCoreHeightPx": 291,
+          "anchorCenteredCoreBounds": {
+            "left": 113,
+            "top": 76,
+            "right": 259,
+            "bottom": 367
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 28866,
+          "anchorCenteredCoreRobustAreaPx": 29950.519313,
+          "appliedRuntimeDisplayScale": 1.534076
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "anchor": {
+            "x": 176.042,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 76,
+            "top": 77,
+            "right": 321,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 293,
+          "footToTopCoreHeightPx": 293,
+          "anchorCenteredCoreBounds": {
+            "left": 104,
+            "top": 77,
+            "right": 250,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 28156,
+          "anchorCenteredCoreRobustAreaPx": 28987.051064,
+          "appliedRuntimeDisplayScale": 1.534076
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "anchor": {
+            "x": 148.887,
+            "y": 367,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 42,
+            "top": 77,
+            "right": 288,
+            "bottom": 368
+          },
+          "footToTopVisibleHeightPx": 291,
+          "footToTopCoreHeightPx": 291,
+          "anchorCenteredCoreBounds": {
+            "left": 76,
+            "top": 77,
+            "right": 222,
+            "bottom": 368
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 27619,
+          "anchorCenteredCoreRobustAreaPx": 28344.399142,
+          "appliedRuntimeDisplayScale": 1.534076
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "anchor": {
+            "x": 231.849,
+            "y": 364,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 72,
+            "top": 102,
+            "right": 349,
+            "bottom": 365
+          },
+          "footToTopVisibleHeightPx": 263,
+          "footToTopCoreHeightPx": 263,
+          "anchorCenteredCoreBounds": {
+            "left": 159,
+            "top": 102,
+            "right": 305,
+            "bottom": 365
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 27645,
+          "anchorCenteredCoreRobustAreaPx": 28789.151659,
+          "appliedRuntimeDisplayScale": 1.534076
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "anchor": {
+            "x": 202.333,
+            "y": 362,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 50,
+            "top": 104,
+            "right": 341,
+            "bottom": 363
+          },
+          "footToTopVisibleHeightPx": 259,
+          "footToTopCoreHeightPx": 259,
+          "anchorCenteredCoreBounds": {
+            "left": 130,
+            "top": 104,
+            "right": 276,
+            "bottom": 363
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 25565,
+          "anchorCenteredCoreRobustAreaPx": 26486.157895,
+          "appliedRuntimeDisplayScale": 1.534076
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "anchor": {
+            "x": 172.887,
+            "y": 367,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 38,
+            "top": 103,
+            "right": 337,
+            "bottom": 368
+          },
+          "footToTopVisibleHeightPx": 265,
+          "footToTopCoreHeightPx": 265,
+          "anchorCenteredCoreBounds": {
+            "left": 100,
+            "top": 103,
+            "right": 246,
+            "bottom": 368
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 25170,
+          "anchorCenteredCoreRobustAreaPx": 25957.558685,
+          "appliedRuntimeDisplayScale": 1.534076
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "anchor": {
+            "x": 187.717,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 32,
+            "top": 105,
+            "right": 308,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 265,
+          "footToTopCoreHeightPx": 265,
+          "anchorCenteredCoreBounds": {
+            "left": 115,
+            "top": 105,
+            "right": 261,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 26713,
+          "anchorCenteredCoreRobustAreaPx": 27584.882629,
+          "appliedRuntimeDisplayScale": 1.534076
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "anchor": {
+            "x": 226.058,
+            "y": 348,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 78,
+            "top": 72,
+            "right": 360,
+            "bottom": 349
+          },
+          "footToTopVisibleHeightPx": 277,
+          "footToTopCoreHeightPx": 277,
+          "anchorCenteredCoreBounds": {
+            "left": 154,
+            "top": 72,
+            "right": 300,
+            "bottom": 349
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 28548,
+          "anchorCenteredCoreRobustAreaPx": 29594.282511,
+          "appliedRuntimeDisplayScale": 1.534076
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "anchor": {
+            "x": 186.695,
+            "y": 349,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 93,
+            "top": 72,
+            "right": 297,
+            "bottom": 350
+          },
+          "footToTopVisibleHeightPx": 278,
+          "footToTopCoreHeightPx": 278,
+          "anchorCenteredCoreBounds": {
+            "left": 114,
+            "top": 72,
+            "right": 260,
+            "bottom": 350
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 30476,
+          "anchorCenteredCoreRobustAreaPx": 31667.178571,
+          "appliedRuntimeDisplayScale": 1.534076
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "anchor": {
+            "x": 124.537,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 35,
+            "top": 102,
+            "right": 325,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 268,
+          "footToTopCoreHeightPx": 268,
+          "anchorCenteredCoreBounds": {
+            "left": 52,
+            "top": 102,
+            "right": 198,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 18117,
+          "anchorCenteredCoreRobustAreaPx": 17683.037037,
+          "appliedRuntimeDisplayScale": 1.534076
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "anchor": {
+            "x": 192.393,
+            "y": 358,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 57,
+            "top": 132,
+            "right": 299,
+            "bottom": 359
+          },
+          "footToTopVisibleHeightPx": 227,
+          "footToTopCoreHeightPx": 227,
+          "anchorCenteredCoreBounds": {
+            "left": 120,
+            "top": 132,
+            "right": 266,
+            "bottom": 359
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 20880,
+          "anchorCenteredCoreRobustAreaPx": 21377.693989,
+          "appliedRuntimeDisplayScale": 1.534076
+        }
+      ],
+      "approval": {
+        "status": "pending_visual_review",
+        "scope": "whole-character-family",
+        "provenance": "universal policy measurement from canonical idle frame"
+      },
+      "qa": {
+        "status": "pass",
+        "footAnchorAligned": true,
+        "adjacentCoreOverlap": false,
+        "allActionFramesUseSharedScale": true,
+        "normalizedRatiosWithinTolerance": true
+      },
+      "provenance": {
+        "generator": "scripts/generate_character_optical_sizes.mjs",
+        "algorithmVersion": "optical-normalizer-v1",
+        "policyPath": "character-assets/size-profiles/optical-size-policy-v1.json",
+        "canonicalReferenceFrame": {
+          "row": 0,
+          "column": 0
+        },
+        "measurementMethod": "alpha visible-height evidence + anchor-centered core foot-to-top height/width + trimmed row occupancy area",
+        "excludedFromOpticalFormula": "pixels outside the universal anchor-centered core window, including side equipment and VFX outside the core body"
+      }
+    },
+    {
       "characterId": "red-commander",
       "displayName": "紅帥",
       "atlasId": "red-commander-actions-v4",
@@ -1593,6 +5858,1599 @@
           "anchorCenteredCoreAreaPx": 20739,
           "anchorCenteredCoreRobustAreaPx": 21351.644809,
           "appliedRuntimeDisplayScale": 1.55109
+        }
+      ],
+      "approval": {
+        "status": "pending_visual_review",
+        "scope": "whole-character-family",
+        "provenance": "universal policy measurement from canonical idle frame"
+      },
+      "qa": {
+        "status": "pass",
+        "footAnchorAligned": true,
+        "adjacentCoreOverlap": false,
+        "allActionFramesUseSharedScale": true,
+        "normalizedRatiosWithinTolerance": true
+      },
+      "provenance": {
+        "generator": "scripts/generate_character_optical_sizes.mjs",
+        "algorithmVersion": "optical-normalizer-v1",
+        "policyPath": "character-assets/size-profiles/optical-size-policy-v1.json",
+        "canonicalReferenceFrame": {
+          "row": 0,
+          "column": 0
+        },
+        "measurementMethod": "alpha visible-height evidence + anchor-centered core foot-to-top height/width + trimmed row occupancy area",
+        "excludedFromOpticalFormula": "pixels outside the universal anchor-centered core window, including side equipment and VFX outside the core body"
+      }
+    },
+    {
+      "characterId": "red-elephant",
+      "displayName": "紅相",
+      "atlasId": "red-elephant-actions-v1",
+      "atlasPath": "public/characters/red-elephant-fullbody-actions-v1.png",
+      "anchorPath": "character-assets/anchors/red-elephant-actions-v1.json",
+      "manifestPath": "character-assets/manifests/red-elephant.json",
+      "cell": {
+        "width": 384,
+        "height": 384
+      },
+      "grid": {
+        "columns": 4,
+        "rows": 4
+      },
+      "inputDigests": {
+        "atlasSha256": "8af885d39032db6fced1d0a758dd7815856affa13d8e04758cf1a2899aa82abe",
+        "anchorsSha256": "01d20aabebdceadf197fbf051a02c74dd1a420808e4df0c55021ba0b3b25f78b"
+      },
+      "referenceFrame": {
+        "row": 0,
+        "column": 0,
+        "anchor": {
+          "x": 246.112,
+          "y": 368,
+          "semantic": "foot-contact"
+        },
+        "visibleBounds": {
+          "left": 134,
+          "top": 60,
+          "right": 353,
+          "bottom": 369
+        }
+      },
+      "measurement": {
+        "footToTopVisibleHeightPx": 309,
+        "footToTopCoreHeightPx": 309,
+        "anchorCenteredCoreWidthPx": 146,
+        "anchorCenteredCoreAreaPx": 32847,
+        "anchorCenteredCoreRobustAreaPx": 34099.204819,
+        "trimmedCoreOccupancyPx": 110.353414
+      },
+      "differenceRatios": {
+        "height": 0.900875,
+        "visibleHeight": 0.900875,
+        "width": 1,
+        "area": 0.831478,
+        "opticalMass": 0.880206
+      },
+      "normalizedRatios": {
+        "height": 1.023482,
+        "width": 1.136099,
+        "area": 1.073206
+      },
+      "recommendedRuntimeDisplayScale": 1.522372,
+      "actionFrameScales": [
+        1.522372,
+        1.522372,
+        1.522372,
+        1.522372,
+        1.522372,
+        1.522372,
+        1.522372,
+        1.522372,
+        1.522372,
+        1.522372,
+        1.522372,
+        1.522372,
+        1.522372,
+        1.522372,
+        1.522372,
+        1.522372
+      ],
+      "frames": [
+        {
+          "row": 0,
+          "column": 0,
+          "anchor": {
+            "x": 246.112,
+            "y": 368,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 134,
+            "top": 60,
+            "right": 353,
+            "bottom": 369
+          },
+          "footToTopVisibleHeightPx": 309,
+          "footToTopCoreHeightPx": 309,
+          "anchorCenteredCoreBounds": {
+            "left": 174,
+            "top": 60,
+            "right": 320,
+            "bottom": 369
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 32847,
+          "anchorCenteredCoreRobustAreaPx": 34099.204819,
+          "appliedRuntimeDisplayScale": 1.522372
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "anchor": {
+            "x": 233.843,
+            "y": 368,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 122,
+            "top": 60,
+            "right": 341,
+            "bottom": 369
+          },
+          "footToTopVisibleHeightPx": 309,
+          "footToTopCoreHeightPx": 309,
+          "anchorCenteredCoreBounds": {
+            "left": 161,
+            "top": 60,
+            "right": 307,
+            "bottom": 369
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 32909,
+          "anchorCenteredCoreRobustAreaPx": 34177.385542,
+          "appliedRuntimeDisplayScale": 1.522372
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "anchor": {
+            "x": 205.095,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 89,
+            "top": 61,
+            "right": 309,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 309,
+          "footToTopCoreHeightPx": 309,
+          "anchorCenteredCoreBounds": {
+            "left": 133,
+            "top": 61,
+            "right": 279,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 33009,
+          "anchorCenteredCoreRobustAreaPx": 34302.722892,
+          "appliedRuntimeDisplayScale": 1.522372
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "anchor": {
+            "x": 169.324,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 62,
+            "top": 60,
+            "right": 273,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 310,
+          "footToTopCoreHeightPx": 310,
+          "anchorCenteredCoreBounds": {
+            "left": 97,
+            "top": 60,
+            "right": 243,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 32437,
+          "anchorCenteredCoreRobustAreaPx": 33668.75,
+          "appliedRuntimeDisplayScale": 1.522372
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "anchor": {
+            "x": 222.808,
+            "y": 365,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 134,
+            "top": 78,
+            "right": 369,
+            "bottom": 366
+          },
+          "footToTopVisibleHeightPx": 288,
+          "footToTopCoreHeightPx": 288,
+          "anchorCenteredCoreBounds": {
+            "left": 150,
+            "top": 78,
+            "right": 296,
+            "bottom": 366
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 28392,
+          "anchorCenteredCoreRobustAreaPx": 29544.827586,
+          "appliedRuntimeDisplayScale": 1.522372
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "anchor": {
+            "x": 185.541,
+            "y": 366,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 93,
+            "top": 76,
+            "right": 334,
+            "bottom": 367
+          },
+          "footToTopVisibleHeightPx": 291,
+          "footToTopCoreHeightPx": 291,
+          "anchorCenteredCoreBounds": {
+            "left": 113,
+            "top": 76,
+            "right": 259,
+            "bottom": 367
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 28970,
+          "anchorCenteredCoreRobustAreaPx": 30212.793991,
+          "appliedRuntimeDisplayScale": 1.522372
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "anchor": {
+            "x": 176.042,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 76,
+            "top": 77,
+            "right": 321,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 293,
+          "footToTopCoreHeightPx": 293,
+          "anchorCenteredCoreBounds": {
+            "left": 104,
+            "top": 77,
+            "right": 250,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 28888,
+          "anchorCenteredCoreRobustAreaPx": 29863.557447,
+          "appliedRuntimeDisplayScale": 1.522372
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "anchor": {
+            "x": 148.887,
+            "y": 367,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 42,
+            "top": 77,
+            "right": 288,
+            "bottom": 368
+          },
+          "footToTopVisibleHeightPx": 291,
+          "footToTopCoreHeightPx": 291,
+          "anchorCenteredCoreBounds": {
+            "left": 76,
+            "top": 77,
+            "right": 222,
+            "bottom": 368
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 28517,
+          "anchorCenteredCoreRobustAreaPx": 29323.55794,
+          "appliedRuntimeDisplayScale": 1.522372
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "anchor": {
+            "x": 231.849,
+            "y": 364,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 72,
+            "top": 102,
+            "right": 349,
+            "bottom": 365
+          },
+          "footToTopVisibleHeightPx": 263,
+          "footToTopCoreHeightPx": 263,
+          "anchorCenteredCoreBounds": {
+            "left": 159,
+            "top": 102,
+            "right": 305,
+            "bottom": 365
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 28093,
+          "anchorCenteredCoreRobustAreaPx": 29392.43128,
+          "appliedRuntimeDisplayScale": 1.522372
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "anchor": {
+            "x": 202.333,
+            "y": 362,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 50,
+            "top": 104,
+            "right": 341,
+            "bottom": 363
+          },
+          "footToTopVisibleHeightPx": 259,
+          "footToTopCoreHeightPx": 259,
+          "anchorCenteredCoreBounds": {
+            "left": 130,
+            "top": 104,
+            "right": 276,
+            "bottom": 363
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 26632,
+          "anchorCenteredCoreRobustAreaPx": 27637.406699,
+          "appliedRuntimeDisplayScale": 1.522372
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "anchor": {
+            "x": 172.887,
+            "y": 367,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 38,
+            "top": 103,
+            "right": 337,
+            "bottom": 368
+          },
+          "footToTopVisibleHeightPx": 265,
+          "footToTopCoreHeightPx": 265,
+          "anchorCenteredCoreBounds": {
+            "left": 100,
+            "top": 103,
+            "right": 246,
+            "bottom": 368
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 26538,
+          "anchorCenteredCoreRobustAreaPx": 27551.29108,
+          "appliedRuntimeDisplayScale": 1.522372
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "anchor": {
+            "x": 187.717,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 32,
+            "top": 105,
+            "right": 308,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 265,
+          "footToTopCoreHeightPx": 265,
+          "anchorCenteredCoreBounds": {
+            "left": 115,
+            "top": 105,
+            "right": 261,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 27838,
+          "anchorCenteredCoreRobustAreaPx": 28917.347418,
+          "appliedRuntimeDisplayScale": 1.522372
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "anchor": {
+            "x": 226.058,
+            "y": 348,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 78,
+            "top": 72,
+            "right": 360,
+            "bottom": 349
+          },
+          "footToTopVisibleHeightPx": 277,
+          "footToTopCoreHeightPx": 277,
+          "anchorCenteredCoreBounds": {
+            "left": 154,
+            "top": 72,
+            "right": 300,
+            "bottom": 349
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 29397,
+          "anchorCenteredCoreRobustAreaPx": 30630.237668,
+          "appliedRuntimeDisplayScale": 1.522372
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "anchor": {
+            "x": 186.695,
+            "y": 349,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 93,
+            "top": 72,
+            "right": 297,
+            "bottom": 350
+          },
+          "footToTopVisibleHeightPx": 278,
+          "footToTopCoreHeightPx": 278,
+          "anchorCenteredCoreBounds": {
+            "left": 114,
+            "top": 72,
+            "right": 260,
+            "bottom": 350
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 31587,
+          "anchorCenteredCoreRobustAreaPx": 33029.875,
+          "appliedRuntimeDisplayScale": 1.522372
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "anchor": {
+            "x": 124.537,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 35,
+            "top": 102,
+            "right": 325,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 268,
+          "footToTopCoreHeightPx": 268,
+          "anchorCenteredCoreBounds": {
+            "left": 52,
+            "top": 102,
+            "right": 198,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 19479,
+          "anchorCenteredCoreRobustAreaPx": 19247.611111,
+          "appliedRuntimeDisplayScale": 1.522372
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "anchor": {
+            "x": 192.393,
+            "y": 358,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 57,
+            "top": 132,
+            "right": 299,
+            "bottom": 359
+          },
+          "footToTopVisibleHeightPx": 227,
+          "footToTopCoreHeightPx": 227,
+          "anchorCenteredCoreBounds": {
+            "left": 120,
+            "top": 132,
+            "right": 266,
+            "bottom": 359
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 22493,
+          "anchorCenteredCoreRobustAreaPx": 23358.672131,
+          "appliedRuntimeDisplayScale": 1.522372
+        }
+      ],
+      "approval": {
+        "status": "pending_visual_review",
+        "scope": "whole-character-family",
+        "provenance": "universal policy measurement from canonical idle frame"
+      },
+      "qa": {
+        "status": "pass",
+        "footAnchorAligned": true,
+        "adjacentCoreOverlap": false,
+        "allActionFramesUseSharedScale": true,
+        "normalizedRatiosWithinTolerance": true
+      },
+      "provenance": {
+        "generator": "scripts/generate_character_optical_sizes.mjs",
+        "algorithmVersion": "optical-normalizer-v1",
+        "policyPath": "character-assets/size-profiles/optical-size-policy-v1.json",
+        "canonicalReferenceFrame": {
+          "row": 0,
+          "column": 0
+        },
+        "measurementMethod": "alpha visible-height evidence + anchor-centered core foot-to-top height/width + trimmed row occupancy area",
+        "excludedFromOpticalFormula": "pixels outside the universal anchor-centered core window, including side equipment and VFX outside the core body"
+      }
+    },
+    {
+      "characterId": "red-horse",
+      "displayName": "紅馬",
+      "atlasId": "red-horse-actions-v1",
+      "atlasPath": "public/characters/red-horse-fullbody-actions-v1.png",
+      "anchorPath": "character-assets/anchors/red-horse-actions-v1.json",
+      "manifestPath": "character-assets/manifests/red-horse.json",
+      "cell": {
+        "width": 384,
+        "height": 384
+      },
+      "grid": {
+        "columns": 4,
+        "rows": 4
+      },
+      "inputDigests": {
+        "atlasSha256": "ec52db83b198ab9c9cff0c5289a50f539361194a3f751755dd7d8d3911a7cd44",
+        "anchorsSha256": "a96ccfca8e006ffb8737f56e3bfb14e329bdafc96ed702abaf4943c1653e171f"
+      },
+      "referenceFrame": {
+        "row": 0,
+        "column": 0,
+        "anchor": {
+          "x": 246.112,
+          "y": 368,
+          "semantic": "foot-contact"
+        },
+        "visibleBounds": {
+          "left": 133,
+          "top": 56,
+          "right": 356,
+          "bottom": 369
+        }
+      },
+      "measurement": {
+        "footToTopVisibleHeightPx": 313,
+        "footToTopCoreHeightPx": 313,
+        "anchorCenteredCoreWidthPx": 146,
+        "anchorCenteredCoreAreaPx": 32229,
+        "anchorCenteredCoreRobustAreaPx": 33185.482072,
+        "trimmedCoreOccupancyPx": 106.023904
+      },
+      "differenceRatios": {
+        "height": 0.912536,
+        "visibleHeight": 0.912536,
+        "width": 1,
+        "area": 0.809198,
+        "opticalMass": 0.869947
+      },
+      "normalizedRatios": {
+        "height": 1.048957,
+        "width": 1.149496,
+        "area": 1.069226
+      },
+      "recommendedRuntimeDisplayScale": 1.540324,
+      "actionFrameScales": [
+        1.540324,
+        1.540324,
+        1.540324,
+        1.540324,
+        1.540324,
+        1.540324,
+        1.540324,
+        1.540324,
+        1.540324,
+        1.540324,
+        1.540324,
+        1.540324,
+        1.540324,
+        1.540324,
+        1.540324,
+        1.540324
+      ],
+      "frames": [
+        {
+          "row": 0,
+          "column": 0,
+          "anchor": {
+            "x": 246.112,
+            "y": 368,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 133,
+            "top": 56,
+            "right": 356,
+            "bottom": 369
+          },
+          "footToTopVisibleHeightPx": 313,
+          "footToTopCoreHeightPx": 313,
+          "anchorCenteredCoreBounds": {
+            "left": 174,
+            "top": 56,
+            "right": 320,
+            "bottom": 369
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 32229,
+          "anchorCenteredCoreRobustAreaPx": 33185.482072,
+          "appliedRuntimeDisplayScale": 1.540324
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "anchor": {
+            "x": 233.843,
+            "y": 368,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 121,
+            "top": 56,
+            "right": 344,
+            "bottom": 369
+          },
+          "footToTopVisibleHeightPx": 313,
+          "footToTopCoreHeightPx": 313,
+          "anchorCenteredCoreBounds": {
+            "left": 161,
+            "top": 56,
+            "right": 307,
+            "bottom": 369
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 32311,
+          "anchorCenteredCoreRobustAreaPx": 33270.278884,
+          "appliedRuntimeDisplayScale": 1.540324
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "anchor": {
+            "x": 205.095,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 86,
+            "top": 57,
+            "right": 310,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 313,
+          "footToTopCoreHeightPx": 313,
+          "anchorCenteredCoreBounds": {
+            "left": 133,
+            "top": 57,
+            "right": 279,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 32357,
+          "anchorCenteredCoreRobustAreaPx": 33375.027888,
+          "appliedRuntimeDisplayScale": 1.540324
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "anchor": {
+            "x": 169.324,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 61,
+            "top": 56,
+            "right": 276,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 314,
+          "footToTopCoreHeightPx": 314,
+          "anchorCenteredCoreBounds": {
+            "left": 97,
+            "top": 56,
+            "right": 243,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 31640,
+          "anchorCenteredCoreRobustAreaPx": 32525.166667,
+          "appliedRuntimeDisplayScale": 1.540324
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "anchor": {
+            "x": 222.808,
+            "y": 365,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 134,
+            "top": 74,
+            "right": 369,
+            "bottom": 366
+          },
+          "footToTopVisibleHeightPx": 292,
+          "footToTopCoreHeightPx": 292,
+          "anchorCenteredCoreBounds": {
+            "left": 150,
+            "top": 74,
+            "right": 296,
+            "bottom": 366
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 27980,
+          "anchorCenteredCoreRobustAreaPx": 29122.632479,
+          "appliedRuntimeDisplayScale": 1.540324
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "anchor": {
+            "x": 185.541,
+            "y": 366,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 93,
+            "top": 72,
+            "right": 334,
+            "bottom": 367
+          },
+          "footToTopVisibleHeightPx": 295,
+          "footToTopCoreHeightPx": 295,
+          "anchorCenteredCoreBounds": {
+            "left": 113,
+            "top": 72,
+            "right": 259,
+            "bottom": 367
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 28651,
+          "anchorCenteredCoreRobustAreaPx": 29803.71308,
+          "appliedRuntimeDisplayScale": 1.540324
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "anchor": {
+            "x": 176.042,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 76,
+            "top": 73,
+            "right": 321,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 297,
+          "footToTopCoreHeightPx": 297,
+          "anchorCenteredCoreBounds": {
+            "left": 104,
+            "top": 73,
+            "right": 250,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 28477,
+          "anchorCenteredCoreRobustAreaPx": 29281.217573,
+          "appliedRuntimeDisplayScale": 1.540324
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "anchor": {
+            "x": 148.887,
+            "y": 367,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 42,
+            "top": 73,
+            "right": 288,
+            "bottom": 368
+          },
+          "footToTopVisibleHeightPx": 295,
+          "footToTopCoreHeightPx": 295,
+          "anchorCenteredCoreBounds": {
+            "left": 76,
+            "top": 73,
+            "right": 222,
+            "bottom": 368
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 27909,
+          "anchorCenteredCoreRobustAreaPx": 28615,
+          "appliedRuntimeDisplayScale": 1.540324
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "anchor": {
+            "x": 231.849,
+            "y": 364,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 72,
+            "top": 98,
+            "right": 349,
+            "bottom": 365
+          },
+          "footToTopVisibleHeightPx": 267,
+          "footToTopCoreHeightPx": 267,
+          "anchorCenteredCoreBounds": {
+            "left": 159,
+            "top": 98,
+            "right": 305,
+            "bottom": 365
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 27012,
+          "anchorCenteredCoreRobustAreaPx": 27903.362791,
+          "appliedRuntimeDisplayScale": 1.540324
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "anchor": {
+            "x": 202.333,
+            "y": 362,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 50,
+            "top": 100,
+            "right": 341,
+            "bottom": 363
+          },
+          "footToTopVisibleHeightPx": 263,
+          "footToTopCoreHeightPx": 263,
+          "anchorCenteredCoreBounds": {
+            "left": 130,
+            "top": 100,
+            "right": 276,
+            "bottom": 363
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 25958,
+          "anchorCenteredCoreRobustAreaPx": 26847.189573,
+          "appliedRuntimeDisplayScale": 1.540324
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "anchor": {
+            "x": 172.887,
+            "y": 367,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 38,
+            "top": 99,
+            "right": 337,
+            "bottom": 368
+          },
+          "footToTopVisibleHeightPx": 269,
+          "footToTopCoreHeightPx": 269,
+          "anchorCenteredCoreBounds": {
+            "left": 100,
+            "top": 99,
+            "right": 246,
+            "bottom": 368
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 25232,
+          "anchorCenteredCoreRobustAreaPx": 26151.262673,
+          "appliedRuntimeDisplayScale": 1.540324
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "anchor": {
+            "x": 187.717,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 32,
+            "top": 101,
+            "right": 308,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 269,
+          "footToTopCoreHeightPx": 269,
+          "anchorCenteredCoreBounds": {
+            "left": 115,
+            "top": 101,
+            "right": 261,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 27079,
+          "anchorCenteredCoreRobustAreaPx": 27829.723502,
+          "appliedRuntimeDisplayScale": 1.540324
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "anchor": {
+            "x": 226.058,
+            "y": 348,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 78,
+            "top": 68,
+            "right": 360,
+            "bottom": 349
+          },
+          "footToTopVisibleHeightPx": 281,
+          "footToTopCoreHeightPx": 281,
+          "anchorCenteredCoreBounds": {
+            "left": 154,
+            "top": 68,
+            "right": 300,
+            "bottom": 349
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 28673,
+          "anchorCenteredCoreRobustAreaPx": 29618.648889,
+          "appliedRuntimeDisplayScale": 1.540324
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "anchor": {
+            "x": 186.695,
+            "y": 349,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 89,
+            "top": 68,
+            "right": 299,
+            "bottom": 350
+          },
+          "footToTopVisibleHeightPx": 282,
+          "footToTopCoreHeightPx": 282,
+          "anchorCenteredCoreBounds": {
+            "left": 114,
+            "top": 68,
+            "right": 260,
+            "bottom": 350
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 30576,
+          "anchorCenteredCoreRobustAreaPx": 31722.504425,
+          "appliedRuntimeDisplayScale": 1.540324
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "anchor": {
+            "x": 124.537,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 35,
+            "top": 98,
+            "right": 325,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 272,
+          "footToTopCoreHeightPx": 272,
+          "anchorCenteredCoreBounds": {
+            "left": 52,
+            "top": 98,
+            "right": 198,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 18303,
+          "anchorCenteredCoreRobustAreaPx": 17733.651376,
+          "appliedRuntimeDisplayScale": 1.540324
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "anchor": {
+            "x": 192.393,
+            "y": 358,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 57,
+            "top": 128,
+            "right": 299,
+            "bottom": 359
+          },
+          "footToTopVisibleHeightPx": 231,
+          "footToTopCoreHeightPx": 231,
+          "anchorCenteredCoreBounds": {
+            "left": 120,
+            "top": 128,
+            "right": 266,
+            "bottom": 359
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 21702,
+          "anchorCenteredCoreRobustAreaPx": 22198.475676,
+          "appliedRuntimeDisplayScale": 1.540324
+        }
+      ],
+      "approval": {
+        "status": "pending_visual_review",
+        "scope": "whole-character-family",
+        "provenance": "universal policy measurement from canonical idle frame"
+      },
+      "qa": {
+        "status": "pass",
+        "footAnchorAligned": true,
+        "adjacentCoreOverlap": false,
+        "allActionFramesUseSharedScale": true,
+        "normalizedRatiosWithinTolerance": true
+      },
+      "provenance": {
+        "generator": "scripts/generate_character_optical_sizes.mjs",
+        "algorithmVersion": "optical-normalizer-v1",
+        "policyPath": "character-assets/size-profiles/optical-size-policy-v1.json",
+        "canonicalReferenceFrame": {
+          "row": 0,
+          "column": 0
+        },
+        "measurementMethod": "alpha visible-height evidence + anchor-centered core foot-to-top height/width + trimmed row occupancy area",
+        "excludedFromOpticalFormula": "pixels outside the universal anchor-centered core window, including side equipment and VFX outside the core body"
+      }
+    },
+    {
+      "characterId": "red-pawn",
+      "displayName": "紅兵",
+      "atlasId": "red-pawn-actions-v1",
+      "atlasPath": "public/characters/red-pawn-fullbody-actions-v1.png",
+      "anchorPath": "character-assets/anchors/red-pawn-actions-v1.json",
+      "manifestPath": "character-assets/manifests/red-pawn.json",
+      "cell": {
+        "width": 384,
+        "height": 384
+      },
+      "grid": {
+        "columns": 4,
+        "rows": 4
+      },
+      "inputDigests": {
+        "atlasSha256": "65afb781e57e13924390b30f560f9dda575c7f762e5b691deb7c920f4fe0d0b4",
+        "anchorsSha256": "a963b09aa524321c5141c24808704eaf58d299cfbbb0aee91056bd7222cd3e19"
+      },
+      "referenceFrame": {
+        "row": 0,
+        "column": 0,
+        "anchor": {
+          "x": 223.549,
+          "y": 369,
+          "semantic": "foot-contact"
+        },
+        "visibleBounds": {
+          "left": 72,
+          "top": 27,
+          "right": 312,
+          "bottom": 370
+        }
+      },
+      "measurement": {
+        "footToTopVisibleHeightPx": 343,
+        "footToTopCoreHeightPx": 343,
+        "anchorCenteredCoreWidthPx": 146,
+        "anchorCenteredCoreAreaPx": 40078,
+        "anchorCenteredCoreRobustAreaPx": 41295.952727,
+        "trimmedCoreOccupancyPx": 120.396364
+      },
+      "differenceRatios": {
+        "height": 1,
+        "visibleHeight": 1,
+        "width": 1,
+        "area": 1.006965,
+        "opticalMass": 1.003825
+      },
+      "normalizedRatios": {
+        "height": 0.99619,
+        "width": 0.99619,
+        "area": 0.999307
+      },
+      "recommendedRuntimeDisplayScale": 1.334895,
+      "actionFrameScales": [
+        1.334895,
+        1.334895,
+        1.334895,
+        1.334895,
+        1.334895,
+        1.334895,
+        1.334895,
+        1.334895,
+        1.334895,
+        1.334895,
+        1.334895,
+        1.334895,
+        1.334895,
+        1.334895,
+        1.334895,
+        1.334895
+      ],
+      "frames": [
+        {
+          "row": 0,
+          "column": 0,
+          "anchor": {
+            "x": 223.549,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 72,
+            "top": 27,
+            "right": 312,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 151,
+            "top": 27,
+            "right": 297,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 40078,
+          "anchorCenteredCoreRobustAreaPx": 41295.952727,
+          "appliedRuntimeDisplayScale": 1.334895
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "anchor": {
+            "x": 223.642,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 72,
+            "top": 27,
+            "right": 313,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 151,
+            "top": 27,
+            "right": 297,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 40788,
+          "anchorCenteredCoreRobustAreaPx": 42184.010909,
+          "appliedRuntimeDisplayScale": 1.334895
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "anchor": {
+            "x": 224.721,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 74,
+            "top": 27,
+            "right": 309,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 152,
+            "top": 27,
+            "right": 298,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 40530,
+          "anchorCenteredCoreRobustAreaPx": 41836.021818,
+          "appliedRuntimeDisplayScale": 1.334895
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "anchor": {
+            "x": 221.19,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 78,
+            "top": 27,
+            "right": 307,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 149,
+            "top": 27,
+            "right": 295,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 40172,
+          "anchorCenteredCoreRobustAreaPx": 41419.432727,
+          "appliedRuntimeDisplayScale": 1.334895
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "anchor": {
+            "x": 175.02,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 71,
+            "top": 27,
+            "right": 313,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 103,
+            "top": 27,
+            "right": 249,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 31582,
+          "anchorCenteredCoreRobustAreaPx": 32374.210909,
+          "appliedRuntimeDisplayScale": 1.334895
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "anchor": {
+            "x": 184.219,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 79,
+            "top": 27,
+            "right": 305,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 112,
+            "top": 27,
+            "right": 258,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 33776,
+          "anchorCenteredCoreRobustAreaPx": 34598.098182,
+          "appliedRuntimeDisplayScale": 1.334895
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "anchor": {
+            "x": 176.803,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 77,
+            "top": 27,
+            "right": 307,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 104,
+            "top": 27,
+            "right": 250,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 32731,
+          "anchorCenteredCoreRobustAreaPx": 33723.76,
+          "appliedRuntimeDisplayScale": 1.334895
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "anchor": {
+            "x": 191.539,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 80,
+            "top": 27,
+            "right": 305,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 119,
+            "top": 27,
+            "right": 265,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 34113,
+          "anchorCenteredCoreRobustAreaPx": 35097.007273,
+          "appliedRuntimeDisplayScale": 1.334895
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "anchor": {
+            "x": 171.941,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 20,
+            "top": 27,
+            "right": 364,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 99,
+            "top": 27,
+            "right": 245,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 40052,
+          "anchorCenteredCoreRobustAreaPx": 42223.923636,
+          "appliedRuntimeDisplayScale": 1.334895
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "anchor": {
+            "x": 185.398,
+            "y": 368,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 0,
+            "top": 60,
+            "right": 384,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 309,
+          "footToTopCoreHeightPx": 309,
+          "anchorCenteredCoreBounds": {
+            "left": 113,
+            "top": 60,
+            "right": 259,
+            "bottom": 369
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 34603,
+          "anchorCenteredCoreRobustAreaPx": 36244.831325,
+          "appliedRuntimeDisplayScale": 1.334895
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "anchor": {
+            "x": 240.835,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 6,
+            "top": 27,
+            "right": 378,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 168,
+            "top": 27,
+            "right": 314,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 38476,
+          "anchorCenteredCoreRobustAreaPx": 40164.676364,
+          "appliedRuntimeDisplayScale": 1.334895
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "anchor": {
+            "x": 223.052,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 58,
+            "top": 27,
+            "right": 325,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 151,
+            "top": 27,
+            "right": 297,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 40284,
+          "anchorCenteredCoreRobustAreaPx": 42487.098182,
+          "appliedRuntimeDisplayScale": 1.334895
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "anchor": {
+            "x": 196.396,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 25,
+            "top": 27,
+            "right": 359,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 124,
+            "top": 27,
+            "right": 270,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 36351,
+          "anchorCenteredCoreRobustAreaPx": 37620.24,
+          "appliedRuntimeDisplayScale": 1.334895
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "anchor": {
+            "x": 195.357,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 60,
+            "top": 27,
+            "right": 323,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 123,
+            "top": 27,
+            "right": 269,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 36488,
+          "anchorCenteredCoreRobustAreaPx": 37942.036364,
+          "appliedRuntimeDisplayScale": 1.334895
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "anchor": {
+            "x": 185.538,
+            "y": 369,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 29,
+            "top": 27,
+            "right": 354,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 343,
+          "footToTopCoreHeightPx": 343,
+          "anchorCenteredCoreBounds": {
+            "left": 113,
+            "top": 27,
+            "right": 259,
+            "bottom": 370
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 26432,
+          "anchorCenteredCoreRobustAreaPx": 26401.486989,
+          "appliedRuntimeDisplayScale": 1.334895
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "anchor": {
+            "x": 245.394,
+            "y": 368,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 20,
+            "top": 27,
+            "right": 364,
+            "bottom": 370
+          },
+          "footToTopVisibleHeightPx": 342,
+          "footToTopCoreHeightPx": 340,
+          "anchorCenteredCoreBounds": {
+            "left": 173,
+            "top": 29,
+            "right": 319,
+            "bottom": 369
+          },
+          "anchorCenteredCoreWidthPx": 146,
+          "anchorCenteredCoreAreaPx": 37007,
+          "anchorCenteredCoreRobustAreaPx": 38578.75,
+          "appliedRuntimeDisplayScale": 1.334895
         }
       ],
       "approval": {

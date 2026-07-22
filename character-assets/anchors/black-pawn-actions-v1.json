@@ -9,28 +9,92 @@
   },
   "frames": {
     "0": [
-      { "x": 223.5, "y": 369 },
-      { "x": 223.6, "y": 369 },
-      { "x": 224.7, "y": 369 },
-      { "x": 221.2, "y": 369 }
+      {
+        "x": 223.5,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 223.6,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 224.7,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 221.2,
+        "y": 369,
+        "semantic": "foot-contact"
+      }
     ],
     "1": [
-      { "x": 175.0, "y": 369 },
-      { "x": 184.2, "y": 369 },
-      { "x": 176.8, "y": 369 },
-      { "x": 191.5, "y": 369 }
+      {
+        "x": 175.0,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 184.2,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 176.8,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 191.5,
+        "y": 369,
+        "semantic": "foot-contact"
+      }
     ],
     "2": [
-      { "x": 171.9, "y": 369 },
-      { "x": 185.4, "y": 368 },
-      { "x": 240.8, "y": 369 },
-      { "x": 223.1, "y": 369 }
+      {
+        "x": 171.9,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 185.4,
+        "y": 368,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 240.8,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 223.1,
+        "y": 369,
+        "semantic": "foot-contact"
+      }
     ],
     "3": [
-      { "x": 196.4, "y": 369 },
-      { "x": 195.4, "y": 369 },
-      { "x": 185.5, "y": 369 },
-      { "x": 245.4, "y": 368 }
+      {
+        "x": 196.4,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 195.4,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 185.5,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 245.4,
+        "y": 368,
+        "semantic": "foot-contact"
+      }
     ]
   }
 }

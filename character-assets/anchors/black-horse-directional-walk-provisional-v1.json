@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "1.0.0",
+  "atlasId": "black-horse-directional-walk-provisional-v1",
+  "source": {
+    "kind": "generated",
+    "path": "scripts/generate_full_roster_assets.py",
+    "method": "deterministic-derived-atlas-alpha-contact-band",
+    "evidence": "public/characters/black-pawn-fullbody-actions-v1.png -> public/characters/black-horse-fullbody-actions-v1.png; contactThreshold=64; contactBandHeight=10"
+  },
+  "frames": {
+    "0": [
+      {
+        "x": 223.549,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 223.642,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 224.721,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 221.19,
+        "y": 369,
+        "semantic": "foot-contact"
+      }
+    ],
+    "1": [
+      {
+        "x": 175.02,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 184.219,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 176.803,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 191.539,
+        "y": 369,
+        "semantic": "foot-contact"
+      }
+    ],
+    "2": [
+      {
+        "x": 171.941,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 185.398,
+        "y": 368,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 240.835,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 223.052,
+        "y": 369,
+        "semantic": "foot-contact"
+      }
+    ],
+    "3": [
+      {
+        "x": 196.396,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 195.357,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 185.538,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 245.394,
+        "y": 368,
+        "semantic": "foot-contact"
+      }
+    ]
+  }
+}

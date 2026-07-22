@@ -1,0 +1,352 @@
+{
+  "schemaVersion": "1.0.0",
+  "characterId": "red-chariot",
+  "displayName": "紅車",
+  "faction": "red",
+  "pieceType": "chariot",
+  "version": "1.0.0",
+  "identity": {
+    "status": "batch_internal_qa_derived_identity",
+    "known": [
+      "紅車 的 Q 版全身角色身份",
+      "共用已驗收 connected-anatomy action rig，並以角色裝備／徽記區分棋種"
+    ],
+    "notEstablished": [
+      "背景故事、姓名、個性與年齡未在本階段定義"
+    ]
+  },
+  "visualConstraints": {
+    "preserve": [
+      "紅／黑陣營 palette 與已驗收 Q 版頭身比例",
+      "角色專屬裝備／徽記在每個 action frame 保持可辨識",
+      "每幀腳底接觸 anchor 與相鄰棋子 core body 不重疊"
+    ],
+    "doNotInfer": [
+      "未有生成證據的 up／left／right 不宣稱為原生方向",
+      "不得以固定格中心取代逐幀接觸 anchor",
+      "不得把 persistent VFX 烘焙到 idle／committed runtime 狀態"
+    ]
+  },
+  "weaponHand": null,
+  "roster": {
+    "side": "red",
+    "role": "chariot",
+    "nativeFacing": "front",
+    "directionalCapabilities": {
+      "supportedDirections": [
+        "down"
+      ],
+      "fallbackDirections": [
+        "up",
+        "left",
+        "right"
+      ],
+      "fullyDirectional": false,
+      "contract": "character-assets/contracts/direction-contract-v1.json"
+    },
+    "actionRows": [
+      "idle",
+      "walk",
+      "attack",
+      "defeat"
+    ],
+    "rig": "connected-chibi-rig-v1",
+    "equipmentLayer": "role-equipment-v1"
+  },
+  "sizeContract": {
+    "contract": "universal-optical-normalizer-v1",
+    "opticalSizeInput": {
+      "policyPath": "character-assets/size-profiles/optical-size-policy-v1.json",
+      "referenceCharacterId": "black-pawn",
+      "referenceAtlasId": "black-pawn-actions-v1",
+      "formula": "generated optical registry from anchor-centered core body"
+    }
+  },
+  "atlases": [
+    {
+      "atlasId": "red-chariot-actions-v1",
+      "kind": "action",
+      "path": "public/characters/red-chariot-fullbody-actions-v1.png",
+      "grid": {
+        "columns": 4,
+        "rows": 4
+      },
+      "cell": {
+        "width": 384,
+        "height": 384
+      },
+      "rowContract": [
+        {
+          "row": 0,
+          "name": "idle",
+          "semantic": "待機"
+        },
+        {
+          "row": 1,
+          "name": "walk",
+          "semantic": "走路"
+        },
+        {
+          "row": 2,
+          "name": "attack",
+          "semantic": "攻擊"
+        },
+        {
+          "row": 3,
+          "name": "defeat",
+          "semantic": "被吃"
+        }
+      ],
+      "fps": {
+        "idle": 4.17,
+        "walk": 7,
+        "attack": 5,
+        "defeat": 3.5
+      },
+      "renderScale": 1.38,
+      "anchors": {
+        "path": "character-assets/anchors/red-chariot-actions-v1.json",
+        "format": "frame-grid-v1",
+        "sourceKind": "generated"
+      },
+      "source": {
+        "kind": "derived_deterministic",
+        "script": "scripts/generate_full_roster_assets.py",
+        "baseAtlas": "red-commander-fullbody-actions-v4.png",
+        "baseAtlasSha256": "19323d31f902eed1a6bfaf6b770c46e0e1920d8335e4f8c79d6c3ba4a8973ab9",
+        "layerFamily": "connected-chibi-rig-v1/role-equipment-v1",
+        "frames": [
+          {
+            "row": 0,
+            "name": "idle",
+            "columns": 4,
+            "semantic": "待機",
+            "sourcePath": "red-commander-fullbody-actions-v4.png"
+          },
+          {
+            "row": 1,
+            "name": "walk",
+            "columns": 4,
+            "semantic": "走路",
+            "sourcePath": "red-commander-fullbody-actions-v4.png"
+          },
+          {
+            "row": 2,
+            "name": "attack",
+            "columns": 4,
+            "semantic": "攻擊",
+            "sourcePath": "red-commander-fullbody-actions-v4.png"
+          },
+          {
+            "row": 3,
+            "name": "defeat",
+            "columns": 4,
+            "semantic": "被吃",
+            "sourcePath": "red-commander-fullbody-actions-v4.png"
+          }
+        ]
+      },
+      "edgeContactAllowances": [],
+      "validation": {
+        "png": {
+          "colorType": 6,
+          "bitDepth": 8,
+          "interlace": 0
+        },
+        "alphaThreshold": 32,
+        "contactThreshold": 64,
+        "contactBandHeight": 10,
+        "cornerTransparentSize": 4,
+        "cornerAlphaMax": 0,
+        "minOpaquePixels": 1000,
+        "anchorTolerance": 0.75,
+        "safeBounds": {
+          "left": 4,
+          "top": 4,
+          "right": 380,
+          "bottom": 370
+        }
+      },
+      "runtimeDisplayScale": 1.534076,
+      "opticalSizeProfile": {
+        "registryPath": "character-assets/size-profiles/optical-size-profiles-v1.json",
+        "profileId": "red-chariot",
+        "algorithmVersion": "optical-normalizer-v1",
+        "registryDigest": "186f9d8f066a2221c45a6731ac858061c03e0b4df259ad05a07f2c0d166b41d6"
+      },
+      "nativeFacing": "front",
+      "directionalCapabilities": {
+        "supportedDirections": [
+          "down"
+        ],
+        "fallbackDirections": [
+          "up",
+          "left",
+          "right"
+        ],
+        "fullyDirectional": false,
+        "contract": "character-assets/contracts/direction-contract-v1.json"
+      },
+      "actionRows": [
+        "idle",
+        "walk",
+        "attack",
+        "defeat"
+      ]
+    },
+    {
+      "atlasId": "red-chariot-directional-walk-provisional-v1",
+      "kind": "directional_walk",
+      "path": "public/characters/red-chariot-fullbody-actions-v1.png",
+      "grid": {
+        "columns": 4,
+        "rows": 4
+      },
+      "cell": {
+        "width": 384,
+        "height": 384
+      },
+      "rowContract": [
+        {
+          "row": 0,
+          "name": "idle",
+          "semantic": "待機"
+        },
+        {
+          "row": 1,
+          "name": "walk",
+          "semantic": "走路"
+        },
+        {
+          "row": 2,
+          "name": "attack",
+          "semantic": "攻擊"
+        },
+        {
+          "row": 3,
+          "name": "defeat",
+          "semantic": "被吃"
+        }
+      ],
+      "fps": {
+        "idle": 4.17,
+        "walk": 7
+      },
+      "renderScale": 1.38,
+      "anchors": {
+        "path": "character-assets/anchors/red-chariot-directional-walk-provisional-v1.json",
+        "format": "frame-grid-v1",
+        "sourceKind": "generated"
+      },
+      "source": {
+        "kind": "derived_deterministic",
+        "script": "scripts/generate_full_roster_assets.py",
+        "baseAtlas": "red-commander-fullbody-actions-v4.png",
+        "baseAtlasSha256": "19323d31f902eed1a6bfaf6b770c46e0e1920d8335e4f8c79d6c3ba4a8973ab9",
+        "layerFamily": "connected-chibi-rig-v1/role-equipment-v1",
+        "frames": [
+          {
+            "row": 0,
+            "name": "idle",
+            "columns": 4,
+            "semantic": "待機",
+            "sourcePath": "red-commander-fullbody-actions-v4.png"
+          },
+          {
+            "row": 1,
+            "name": "walk",
+            "columns": 4,
+            "semantic": "走路",
+            "sourcePath": "red-commander-fullbody-actions-v4.png"
+          },
+          {
+            "row": 2,
+            "name": "attack",
+            "columns": 4,
+            "semantic": "攻擊",
+            "sourcePath": "red-commander-fullbody-actions-v4.png"
+          },
+          {
+            "row": 3,
+            "name": "defeat",
+            "columns": 4,
+            "semantic": "被吃",
+            "sourcePath": "red-commander-fullbody-actions-v4.png"
+          }
+        ]
+      },
+      "edgeContactAllowances": [],
+      "validation": {
+        "png": {
+          "colorType": 6,
+          "bitDepth": 8,
+          "interlace": 0
+        },
+        "alphaThreshold": 32,
+        "contactThreshold": 64,
+        "contactBandHeight": 10,
+        "cornerTransparentSize": 4,
+        "cornerAlphaMax": 0,
+        "minOpaquePixels": 1000,
+        "anchorTolerance": 0.75,
+        "safeBounds": {
+          "left": 4,
+          "top": 4,
+          "right": 380,
+          "bottom": 370
+        }
+      },
+      "orientationContract": {
+        "status": "provisional_front_facing_only",
+        "nativeFacing": "front",
+        "supportedDirections": [
+          "down"
+        ],
+        "fallbackDirections": [
+          "up",
+          "left",
+          "right"
+        ],
+        "fullyDirectional": false,
+        "notFourDirectionAtlas": true,
+        "verticalBehavior": "front-facing-action-row",
+        "resolverRule": "use-native-facing-down-for-unsupported-direction; never scenario-mirror"
+      },
+      "nativeFacing": "front",
+      "directionalCapabilities": {
+        "supportedDirections": [
+          "down"
+        ],
+        "fallbackDirections": [
+          "up",
+          "left",
+          "right"
+        ],
+        "fullyDirectional": false,
+        "contract": "character-assets/contracts/direction-contract-v1.json"
+      },
+      "actionRows": [
+        "idle",
+        "walk",
+        "attack",
+        "defeat"
+      ]
+    }
+  ],
+  "integrity": {
+    "atlasSha256": "b8d1cb601badb5505ab9772d534d5ff694ab30c846cb7d97de37715bf58d9e38",
+    "anchorSha256": "d76ff371de185c9383be5f6b22532c865ce71498e7989a5fae1637e7bbd319ab",
+    "acceptedInputs": [
+      {
+        "path": "red-commander-fullbody-actions-v4.png",
+        "sha256": "19323d31f902eed1a6bfaf6b770c46e0e1920d8335e4f8c79d6c3ba4a8973ab9"
+      }
+    ]
+  },
+  "validation": {
+    "contract": "rgba-atlas-v1",
+    "validator": "scripts/validate_full_roster.py",
+    "generator": "scripts/generate_full_roster_assets.py",
+    "runtimeBehavior": "manifest declares resolver capabilities; unsupported directions use the shared contract fallback"
+  }
+}

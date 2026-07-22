@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "1.0.0",
+  "atlasId": "black-cannon-actions-v1",
+  "source": {
+    "kind": "generated",
+    "path": "scripts/generate_full_roster_assets.py",
+    "method": "deterministic-derived-atlas-alpha-contact-band",
+    "evidence": "public/characters/red-cannon-fullbody-actions-v1.png -> public/characters/black-cannon-fullbody-actions-v1.png; contactThreshold=64; contactBandHeight=10"
+  },
+  "frames": {
+    "0": [
+      {
+        "x": 190.477,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 190.794,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 190.164,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 190.967,
+        "y": 369,
+        "semantic": "foot-contact"
+      }
+    ],
+    "1": [
+      {
+        "x": 190.279,
+        "y": 368,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 194.695,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 199.792,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 191.93,
+        "y": 368,
+        "semantic": "foot-contact"
+      }
+    ],
+    "2": [
+      {
+        "x": 181.058,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 181.518,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 189.144,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 190.898,
+        "y": 369,
+        "semantic": "foot-contact"
+      }
+    ],
+    "3": [
+      {
+        "x": 192.347,
+        "y": 368,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 192.689,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 190.607,
+        "y": 368,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 187.293,
+        "y": 368,
+        "semantic": "foot-contact"
+      }
+    ]
+  }
+}

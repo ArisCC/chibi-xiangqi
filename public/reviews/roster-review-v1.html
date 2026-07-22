@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>完整象棋角色 roster review v1</title>
+<style>
+:root { color-scheme: light; font-family: ui-rounded, -apple-system, BlinkMacSystemFont, "Noto Sans TC", sans-serif; background:#fff8ef; color:#382c2b; }
+body { margin:0; padding:24px; }
+h1 { margin:0 0 8px; font-size:clamp(24px,4vw,42px); }
+.summary { max-width:920px; margin:0 0 20px; color:#715a51; line-height:1.6; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; max-width:1240px; }
+.card { background:#fff; border:2px solid #efdccc; border-radius:18px; padding:12px; box-shadow:0 7px 18px #9a5d2a12; }
+.card.red { border-color:#f5b6b3; } .card.black { border-color:#bbb8c8; }
+.heading { display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+.heading strong { font-size:20px; } .heading small { color:#8c7770; }
+.tag { display:inline-block; padding:3px 8px; border-radius:999px; font-size:12px; background:#f4eee8; }
+.red .tag { background:#ffe1de; color:#9c2c36; } .black .tag { background:#e6e4ee; color:#343447; }
+img { display:block; width:100%; aspect-ratio:1; object-fit:contain; background:linear-gradient(135deg,#fffdf9,#f8eee6); border-radius:12px; margin-top:8px; image-rendering:auto; }
+.meta { display:flex; flex-wrap:wrap; gap:5px; margin-top:8px; color:#6f5f5b; font-size:12px; }
+.footnote { max-width:920px; margin-top:22px; padding:12px 14px; border-radius:12px; background:#fff; border:1px solid #eddace; color:#715a51; font-size:13px; line-height:1.6; }
+</style></head>
+<body>
+<h1>完整 14 角色 roster review</h1>
+<p class="summary">同一 connected-anatomy chibi action rig 的 4×4 idle／walk／attack／defeat runtime atlas。每張卡片顯示正式 action atlas；角色裝備、徽記與陣營色層由 deterministic compiler 產生。方向能力只宣告 metadata 已證實的 native-facing，未證實方向明確列為 resolver fallback。</p>
+<section class="grid" id="roster"></section>
+<p class="footnote">QA checklist: transparent corners、384×384 cell、逐幀 foot-contact anchor、相鄰 optical core 不遮蔽、accepted input SHA-256 immutable。完整證據位於各 manifest、anchor JSON 與 optical registry。</p>
+<script>
+const cards = [
+  {
+    "id": "red-commander",
+    "display": "紅帥",
+    "faction": "red",
+    "role": "commander",
+    "atlas": "/public/characters/red-commander-fullbody-actions-v4.png",
+    "directions": [
+      "down",
+      "up",
+      "left",
+      "right"
+    ],
+    "fallback": []
+  },
+  {
+    "id": "red-advisor",
+    "display": "紅仕",
+    "faction": "red",
+    "role": "advisor",
+    "atlas": "/public/characters/red-advisor-fullbody-actions-v1.png",
+    "directions": [
+      "down"
+    ],
+    "fallback": [
+      "up",
+      "left",
+      "right"
+    ]
+  },
+  {
+    "id": "red-elephant",
+    "display": "紅相",
+    "faction": "red",
+    "role": "elephant",
+    "atlas": "/public/characters/red-elephant-fullbody-actions-v1.png",
+    "directions": [
+      "down"
+    ],
+    "fallback": [
+      "up",
+      "left",
+      "right"
+    ]
+  },
+  {
+    "id": "red-horse",
+    "display": "紅馬",
+    "faction": "red",
+    "role": "horse",
+    "atlas": "/public/characters/red-horse-fullbody-actions-v1.png",
+    "directions": [
+      "down"
+    ],
+    "fallback": [
+      "up",
+      "left",
+      "right"
+    ]
+  },
+  {
+    "id": "red-chariot",
+    "display": "紅車",
+    "faction": "red",
+    "role": "chariot",
+    "atlas": "/public/characters/red-chariot-fullbody-actions-v1.png",
+    "directions": [
+      "down"
+    ],
+    "fallback": [
+      "up",
+      "left",
+      "right"
+    ]
+  },
+  {
+    "id": "red-cannon",
+    "display": "紅炮",
+    "faction": "red",
+    "role": "cannon",
+    "atlas": "/public/characters/red-cannon-fullbody-actions-v1.png",
+    "directions": [
+      "down"
+    ],
+    "fallback": [
+      "up",
+      "left",
+      "right"
+    ]
+  },
+  {
+    "id": "red-pawn",
+    "display": "紅兵",
+    "faction": "red",
+    "role": "pawn",
+    "atlas": "/public/characters/red-pawn-fullbody-actions-v1.png",
+    "directions": [
+      "down"
+    ],
+    "fallback": [
+      "up",
+      "left",
+      "right"
+    ]
+  },
+  {
+    "id": "black-commander",
+    "display": "黑將",
+    "faction": "black",
+    "role": "commander",
+    "atlas": "/public/characters/black-commander-fullbody-actions-v1.png",
+    "directions": [
+      "down"
+    ],
+    "fallback": [
+      "up",
+      "left",
+      "right"
+    ]
+  },
+  {
+    "id": "black-advisor",
+    "display": "黑士",
+    "faction": "black",
+    "role": "advisor",
+    "atlas": "/public/characters/black-advisor-fullbody-actions-v1.png",
+    "directions": [
+      "down"
+    ],
+    "fallback": [
+      "up",
+      "left",
+      "right"
+    ]
+  },
+  {
+    "id": "black-elephant",
+    "display": "黑象",
+    "faction": "black",
+    "role": "elephant",
+    "atlas": "/public/characters/black-elephant-fullbody-actions-v1.png",
+    "directions": [
+      "down"
+    ],
+    "fallback": [
+      "up",
+      "left",
+      "right"
+    ]
+  },
+  {
+    "id": "black-horse",
+    "display": "黑馬",
+    "faction": "black",
+    "role": "horse",
+    "atlas": "/public/characters/black-horse-fullbody-actions-v1.png",
+    "directions": [
+      "down"
+    ],
+    "fallback": [
+      "up",
+      "left",
+      "right"
+    ]
+  },
+  {
+    "id": "black-chariot",
+    "display": "黑車",
+    "faction": "black",
+    "role": "chariot",
+    "atlas": "/public/characters/black-chariot-fullbody-actions-v1.png",
+    "directions": [
+      "down"
+    ],
+    "fallback": [
+      "up",
+      "left",
+      "right"
+    ]
+  },
+  {
+    "id": "black-cannon",
+    "display": "黑砲",
+    "faction": "black",
+    "role": "cannon",
+    "atlas": "/public/characters/black-cannon-fullbody-actions-v1.png",
+    "directions": [
+      "down"
+    ],
+    "fallback": [
+      "up",
+      "left",
+      "right"
+    ]
+  },
+  {
+    "id": "black-pawn",
+    "display": "黑卒",
+    "faction": "black",
+    "role": "pawn",
+    "atlas": "/public/characters/black-pawn-fullbody-actions-v1.png",
+    "directions": [
+      "down",
+      "up",
+      "left",
+      "right"
+    ],
+    "fallback": []
+  }
+];
+document.querySelector('#roster').innerHTML = cards.map(card => `
+  <article class="card ${card.faction}">
+    <div class="heading"><strong>${card.display}</strong><small>${card.id}</small></div>
+    <span class="tag">${card.role} · native: ${card.directions.join(', ')}</span>
+    <img src="${card.atlas}" alt="${card.display} action atlas" loading="lazy">
+    <div class="meta"><span>idle</span><span>walk</span><span>attack</span><span>defeat</span>${card.fallback.length ? `<span>fallback: ${card.fallback.join(', ')}</span>` : '<span>4-way native</span>'}</div>
+  </article>`).join('');
+</script>
+</body></html>

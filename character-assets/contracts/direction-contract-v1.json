@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "1.0.0",
+  "contractId": "direction-contract-v1",
+  "coordinateSystem": {
+    "origin": "board-top-left",
+    "x": "right-positive",
+    "y": "down-positive"
+  },
+  "resolver": {
+    "input": "from/to board coordinates",
+    "derive": "dx=to.x-from.x; dy=to.y-from.y",
+    "orthogonal": "exactly one of dx/dy is non-zero",
+    "unsupportedFacing": "use manifest nativeFacing fallback; do not invent scenario-specific mirrors"
+  },
+  "directions": [
+    {
+      "id": "down",
+      "dx": 0,
+      "dy": 1,
+      "row": 0,
+      "axis": "column",
+      "mirrorX": false
+    },
+    {
+      "id": "up",
+      "dx": 0,
+      "dy": -1,
+      "row": 1,
+      "axis": "column",
+      "mirrorX": false
+    },
+    {
+      "id": "left",
+      "dx": -1,
+      "dy": 0,
+      "row": 2,
+      "axis": "row",
+      "mirrorX": false
+    },
+    {
+      "id": "right",
+      "dx": 1,
+      "dy": 0,
+      "row": 3,
+      "axis": "row",
+      "mirrorX": true
+    }
+  ],
+  "actionRows": {
+    "idle": 0,
+    "walk": 1,
+    "attack": 2,
+    "defeat": 3
+  },
+  "mirrorPolicy": "horizontal-only-after-resolver-direction; never character-specific scenario mirror"
+}

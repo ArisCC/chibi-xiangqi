@@ -3,34 +3,98 @@
   "atlasId": "black-pawn-directional-walk-v1",
   "source": {
     "kind": "generated_anchor_json",
-    "path": "work/imagegen/black-pawn-directional-walk-v1-anchors.json",
+    "path": "public/characters/black-pawn-directional-walk-v1.png",
     "method": "alpha-contact-band",
     "evidence": "build_directional_walk_atlases.py output"
   },
   "frames": {
     "0": [
-      { "x": 224.6, "y": 369 },
-      { "x": 201.5, "y": 369 },
-      { "x": 181.9, "y": 369 },
-      { "x": 191.4, "y": 369 }
+      {
+        "x": 224.6,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 201.5,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 181.9,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 191.4,
+        "y": 369,
+        "semantic": "foot-contact"
+      }
     ],
     "1": [
-      { "x": 169.1, "y": 369 },
-      { "x": 164.6, "y": 369 },
-      { "x": 147.8, "y": 369 },
-      { "x": 159.3, "y": 368 }
+      {
+        "x": 169.1,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 164.6,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 147.8,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 159.3,
+        "y": 368,
+        "semantic": "foot-contact"
+      }
     ],
     "2": [
-      { "x": 175.4, "y": 369 },
-      { "x": 160.5, "y": 369 },
-      { "x": 180.0, "y": 369 },
-      { "x": 155.2, "y": 369 }
+      {
+        "x": 175.4,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 160.5,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 180.0,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 155.2,
+        "y": 369,
+        "semantic": "foot-contact"
+      }
     ],
     "3": [
-      { "x": 179.8, "y": 369 },
-      { "x": 165.0, "y": 369 },
-      { "x": 166.4, "y": 368 },
-      { "x": 170.1, "y": 369 }
+      {
+        "x": 179.8,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 165.0,
+        "y": 369,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 166.4,
+        "y": 368,
+        "semantic": "foot-contact"
+      },
+      {
+        "x": 170.1,
+        "y": 369,
+        "semantic": "foot-contact"
+      }
     ]
   }
 }

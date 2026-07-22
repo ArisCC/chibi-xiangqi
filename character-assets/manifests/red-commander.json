@@ -108,7 +108,60 @@
         "registryPath": "character-assets/size-profiles/optical-size-profiles-v1.json",
         "profileId": "red-commander",
         "algorithmVersion": "optical-normalizer-v1",
-        "registryDigest": "75c13222511d64bf88260266bd7f2b9aad9bc091a47bdbc9adb8eb6f668d6a32"
+        "registryDigest": "186f9d8f066a2221c45a6731ac858061c03e0b4df259ad05a07f2c0d166b41d6"
+      },
+      "nativeFacing": "front",
+      "directionalCapabilities": {
+        "supportedDirections": [
+          "down",
+          "up",
+          "left",
+          "right"
+        ],
+        "fallbackDirections": [],
+        "fullyDirectional": true,
+        "contract": "character-assets/contracts/direction-contract-v1.json"
+      },
+      "actionRows": [
+        "idle",
+        "walk",
+        "attack",
+        "defeat"
+      ],
+      "source": {
+        "kind": "accepted_native",
+        "atlasPath": "public/characters/red-commander-fullbody-actions-v4.png",
+        "immutable": true,
+        "frames": [
+          {
+            "row": 0,
+            "name": "idle",
+            "columns": 4,
+            "semantic": "待機",
+            "sourcePath": "public/characters/red-commander-fullbody-actions-v4.png"
+          },
+          {
+            "row": 1,
+            "name": "walk",
+            "columns": 4,
+            "semantic": "走路",
+            "sourcePath": "public/characters/red-commander-fullbody-actions-v4.png"
+          },
+          {
+            "row": 2,
+            "name": "attack",
+            "columns": 4,
+            "semantic": "攻擊",
+            "sourcePath": "public/characters/red-commander-fullbody-actions-v4.png"
+          },
+          {
+            "row": 3,
+            "name": "defeat",
+            "columns": 4,
+            "semantic": "被吃",
+            "sourcePath": "public/characters/red-commander-fullbody-actions-v4.png"
+          }
+        ]
       }
     },
     {
@@ -175,6 +228,59 @@
           "right": 380,
           "bottom": 370
         }
+      },
+      "nativeFacing": "front",
+      "directionalCapabilities": {
+        "supportedDirections": [
+          "down",
+          "up",
+          "left",
+          "right"
+        ],
+        "fallbackDirections": [],
+        "fullyDirectional": true,
+        "contract": "character-assets/contracts/direction-contract-v1.json"
+      },
+      "actionRows": [
+        "idle",
+        "walk",
+        "attack",
+        "defeat"
+      ],
+      "source": {
+        "kind": "accepted_native",
+        "atlasPath": "public/characters/red-commander-directional-walk-v1.png",
+        "immutable": true,
+        "frames": [
+          {
+            "row": 0,
+            "name": "down",
+            "columns": 4,
+            "semantic": "畫面向下／正面",
+            "sourcePath": "public/characters/red-commander-directional-walk-v1.png"
+          },
+          {
+            "row": 1,
+            "name": "up",
+            "columns": 4,
+            "semantic": "畫面向上／背面",
+            "sourcePath": "public/characters/red-commander-directional-walk-v1.png"
+          },
+          {
+            "row": 2,
+            "name": "left",
+            "columns": 4,
+            "semantic": "畫面向左／左側面",
+            "sourcePath": "public/characters/red-commander-directional-walk-v1.png"
+          },
+          {
+            "row": 3,
+            "name": "right",
+            "columns": 4,
+            "semantic": "畫面向右／右側面",
+            "sourcePath": "public/characters/red-commander-directional-walk-v1.png"
+          }
+        ]
       }
     }
   ],
@@ -182,5 +288,42 @@
     "contract": "rgba-atlas-v1",
     "validator": "scripts/validate_character_assets.py",
     "runtimeBehavior": "manifest is descriptive in phase 1; existing runtime paths and anchor constants remain authoritative"
+  },
+  "roster": {
+    "side": "red",
+    "role": "commander",
+    "nativeFacing": "front",
+    "directionalCapabilities": {
+      "supportedDirections": [
+        "down",
+        "up",
+        "left",
+        "right"
+      ],
+      "fallbackDirections": [],
+      "fullyDirectional": true,
+      "contract": "character-assets/contracts/direction-contract-v1.json"
+    },
+    "actionRows": [
+      "idle",
+      "walk",
+      "attack",
+      "defeat"
+    ],
+    "rig": "connected-chibi-rig-v1",
+    "equipmentLayer": "accepted-native-equipment"
+  },
+  "sizeContract": {
+    "contract": "universal-optical-normalizer-v1",
+    "opticalSizeInput": {
+      "policyPath": "character-assets/size-profiles/optical-size-policy-v1.json",
+      "referenceCharacterId": "black-pawn",
+      "referenceAtlasId": "black-pawn-actions-v1",
+      "formula": "generated optical registry from anchor-centered core body"
+    }
+  },
+  "integrity": {
+    "acceptedAssetManifest": "character-assets/contracts/accepted-asset-hashes-v1.json",
+    "acceptedAssetStatus": "immutable-input-hashes-checked-by-validator"
   }
 }
