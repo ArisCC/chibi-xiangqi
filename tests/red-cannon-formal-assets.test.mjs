@@ -54,7 +54,7 @@ test("manifest preserves the existing action-row and frame-grid contract", () =>
     atlas.renderScale,
     deriveAtlasRenderScale(TARGET_BODY_HEIGHT_CELLS, CANONICAL_BODY_HEIGHT_PX, 384),
   );
-  assert.equal(atlas.runtimeDisplayScale, 1.24);
+  assert.equal(atlas.runtimeDisplayScale, 1.28);
   assert.ok(atlas.runtimeDisplayScale < atlas.renderScale, "runtime optical calibration must not inflate the measured atlas");
 });
 
