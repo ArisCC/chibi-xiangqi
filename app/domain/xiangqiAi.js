@@ -1,0 +1,206 @@
+/**
+ * Deterministic, browser-safe Xiangqi AI.
+ *
+ * Search consumes the engine's public legal Action seam and applies actions
+ * through the same public transition seam. It has a hard node budget in
+ * addition to a small bounded depth, so a caller never waits on an unbounded
+ * search or timer.
+ */
+
+import {
+  applyAction,
+  getGameStatus,
+  getLegalActions,
+} from "./xiangqiEngine.js";
+
+export const AI_DIFFICULTIES = Object.freeze({
+  easy: Object.freeze({ depth: 1, maxNodes: 96 }),
+  normal: Object.freeze({ depth: 2, maxNodes: 512 }),
+});
+
+const MATERIAL = Object.freeze({
+  general: 100000,
+  rook: 900,
+  cannon: 450,
+  horse: 400,
+  elephant: 200,
+  advisor: 200,
+  soldier: 100,
+});
+
+const MATE_SCORE = 1_000_000;
+const MAX_DEPTH = 8;
+const MAX_NODES = 100_000;
+
+function assertSide(side) {
+  if (side !== "red" && side !== "black") throw new TypeError(`Unknown AI side: ${side}`);
+}
+
+function signFor(side) {
+  return side === "red" ? 1 : -1;
+}
+
+function clampInteger(value, minimum, maximum, label) {
+  if (!Number.isInteger(value)) throw new TypeError(`${label} must be an integer`);
+  return Math.min(maximum, Math.max(minimum, value));
+}
+
+function compareSearchActions(first, second) {
+  const firstCapture = first.type === "capture" ? 0 : 1;
+  const secondCapture = second.type === "capture" ? 0 : 1;
+  return firstCapture - secondCapture
+    || first.from.y - second.from.y
+    || first.from.x - second.from.x
+    || first.to.y - second.to.y
+    || first.to.x - second.to.x
+    || first.actorId.localeCompare(second.actorId)
+    || (first.targetId ?? "").localeCompare(second.targetId ?? "");
+}
+
+function positionalValue(piece) {
+  const advance = piece.side === "red" ? 9 - piece.position.y : piece.position.y;
+  const centrality = 4 - Math.abs(piece.position.x - 4);
+  switch (piece.type) {
+    case "soldier":
+      return advance * 6 + (advance >= 5 ? 12 : 0) + centrality * 2;
+    case "horse":
+      return centrality * 5 + (piece.position.y >= 2 && piece.position.y <= 7 ? 4 : 0);
+    case "cannon":
+      return centrality * 3;
+    case "rook":
+      return centrality * 2;
+    case "advisor":
+    case "elephant":
+      return centrality;
+    case "general":
+      return centrality * 2;
+    default:
+      return 0;
+  }
+}
+
+/** A deterministic material-plus-positional score from the requested side's perspective. */
+export function evaluatePosition(position, perspective = position.sideToMove) {
+  assertSide(perspective);
+  const status = getGameStatus(position);
+  if (status.kind === "checkmate") return status.winner === perspective ? MATE_SCORE : -MATE_SCORE;
+  if (status.kind === "stalemate" || status.kind.startsWith("draw-")) return 0;
+
+  let redScore = 0;
+  for (const piece of position.pieces) {
+    const value = MATERIAL[piece.type] + positionalValue(piece);
+    redScore += piece.side === "red" ? value : -value;
+  }
+  return redScore * signFor(perspective);
+}
+
+function terminalScore(position, perspective, plyFromRoot) {
+  const status = getGameStatus(position);
+  if (status.kind === "checkmate") {
+    const mate = status.winner === perspective ? MATE_SCORE - plyFromRoot : -MATE_SCORE + plyFromRoot;
+    return mate;
+  }
+  if (status.isTerminal) return 0;
+  return null;
+}
+
+function searchConfig(options = {}) {
+  const difficulty = options.difficulty ?? "easy";
+  const defaults = AI_DIFFICULTIES[difficulty];
+  if (!defaults) throw new TypeError(`Unknown AI difficulty: ${difficulty}`);
+  const depth = clampInteger(options.depth ?? defaults.depth, 1, MAX_DEPTH, "AI depth");
+  const maxNodes = clampInteger(options.maxNodes ?? defaults.maxNodes, 1, MAX_NODES, "AI maxNodes");
+  return { difficulty, depth, maxNodes };
+}
+
+function minimax(position, depth, alpha, beta, perspective, context, plyFromRoot) {
+  if (context.nodes >= context.maxNodes) {
+    context.completed = false;
+    return evaluatePosition(position, perspective);
+  }
+  context.nodes += 1;
+
+  const terminal = terminalScore(position, perspective, plyFromRoot);
+  if (terminal !== null || depth === 0) {
+    return terminal ?? evaluatePosition(position, perspective);
+  }
+
+  const actions = getLegalActions(position).sort(compareSearchActions);
+  if (actions.length === 0) return evaluatePosition(position, perspective);
+  const maximizing = position.sideToMove === perspective;
+  let best = maximizing ? -Infinity : Infinity;
+  let explored = 0;
+
+  for (const action of actions) {
+    if (context.nodes >= context.maxNodes) {
+      context.completed = false;
+      break;
+    }
+    explored += 1;
+    const child = applyAction(position, action).position;
+    const score = minimax(child, depth - 1, alpha, beta, perspective, context, plyFromRoot + 1);
+    if (maximizing) {
+      best = Math.max(best, score);
+      alpha = Math.max(alpha, best);
+    } else {
+      best = Math.min(best, score);
+      beta = Math.min(beta, best);
+    }
+    if (beta <= alpha) break;
+  }
+  return explored === 0 ? evaluatePosition(position, perspective) : best;
+}
+
+/**
+ * Returns bounded diagnostics plus a legal best Action. The UI-facing
+ * `chooseAction` below intentionally strips diagnostics and returns only the
+ * Action seam.
+ */
+export function searchBestAction(position, options = {}) {
+  const config = searchConfig(options);
+  const perspective = options.perspective ?? position.sideToMove;
+  assertSide(perspective);
+  const actions = getLegalActions(position).sort(compareSearchActions);
+  if (actions.length === 0) {
+    return {
+      action: null,
+      score: evaluatePosition(position, perspective),
+      nodes: 0,
+      depth: config.depth,
+      completed: true,
+    };
+  }
+
+  const context = { maxNodes: config.maxNodes, nodes: 0, completed: true };
+  const maximizing = position.sideToMove === perspective;
+  let bestAction = actions[0];
+  let bestScore = maximizing ? -Infinity : Infinity;
+
+  for (const action of actions) {
+    if (context.nodes >= context.maxNodes) {
+      context.completed = false;
+      break;
+    }
+    const child = applyAction(position, action).position;
+    const score = minimax(child, config.depth - 1, -Infinity, Infinity, perspective, context, 1);
+    const isBetter = maximizing ? score > bestScore : score < bestScore;
+    if (isBetter) {
+      bestAction = action;
+      bestScore = score;
+    }
+    if (!context.completed) break;
+  }
+
+  return {
+    action: bestAction,
+    score: bestScore,
+    nodes: context.nodes,
+    depth: config.depth,
+    completed: context.completed,
+  };
+}
+
+/** Returns only a legal Action or null when the Position is terminal. */
+export function chooseAction(position, options = {}) {
+  return searchBestAction(position, options).action;
+}
