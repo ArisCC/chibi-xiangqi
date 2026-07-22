@@ -30,6 +30,10 @@
     "status": "observed",
     "note": "面向觀者的既有素材中，手持炮口位於畫面左側；此欄只記錄視覺觀察，不延伸為角色設定。"
   },
+  "orientationContract": {
+    "action": { "nativeFacing": "left", "horizontalMirror": "anchor-centered", "verticalRepresentation": "unsupported", "rearEffectVector": "opposite-target" },
+    "walk": { "nativeFacing": "left", "horizontalMirror": "anchor-centered", "verticalRepresentation": "front-facing", "rearEffectVector": "opposite-target" }
+  },
   "sizeContract": {
     "contract": "character-body-height-v1",
     "canonicalBodyHeightPx": 343,

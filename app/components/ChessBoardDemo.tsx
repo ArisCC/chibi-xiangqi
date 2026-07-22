@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import redCommanderManifest from "../../character-assets/manifests/red-commander.json" with { type: "json" };
+import blackPawnManifest from "../../character-assets/manifests/black-pawn.json" with { type: "json" };
+import { resolveDirectionRender } from "../domain/directionRenderContract.js";
 import {
   BLACK_PAWN_OPTICAL_PROFILE,
   getOpticalAtlasUrl,
@@ -198,16 +201,18 @@ function drawCommander(
   row: number,
   board: ReturnType<typeof drawBoard>,
   alpha = 1,
+  transform: { mirrorX: boolean; rotationRad: number } = { mirrorX: false, rotationRad: 0 },
 ) {
   const center = board.pointToCanvas(point);
   const size = board.cell * RED_COMMANDER_OPTICAL_PROFILE.recommendedRuntimeDisplayScale;
   const anchor = ATLAS_CONTACT_ANCHORS[row]?.[frame] ?? { x: CELL_SIZE / 2, y: ATLAS_BASELINE_Y };
-  const destinationX = center.x - (anchor.x / CELL_SIZE) * size;
-  const destinationY = center.y - (anchor.y / CELL_SIZE) * size;
   ctx.save();
   ctx.globalAlpha = alpha;
+  ctx.translate(center.x, center.y);
+  ctx.rotate(transform.rotationRad);
+  ctx.scale(transform.mirrorX ? -1 : 1, 1);
   if (image && image.complete && image.naturalWidth > 0) {
-    ctx.drawImage(image, frame * CELL_SIZE, row * CELL_SIZE, CELL_SIZE, CELL_SIZE, destinationX, destinationY, size, size);
+    ctx.drawImage(image, frame * CELL_SIZE, row * CELL_SIZE, CELL_SIZE, CELL_SIZE, -(anchor.x / CELL_SIZE) * size, -(anchor.y / CELL_SIZE) * size, size, size);
   } else {
     ctx.fillStyle = "#df4f62";
     ctx.strokeStyle = "#fff4dc";
@@ -234,16 +239,18 @@ function drawBlackCommander(
   board: ReturnType<typeof drawBoard>,
   alpha = 1,
   scale = 1,
+  transform: { mirrorX: boolean; rotationRad: number } = { mirrorX: false, rotationRad: 0 },
 ) {
   const center = board.pointToCanvas(point);
   const size = board.cell * BLACK_PAWN_OPTICAL_PROFILE.recommendedRuntimeDisplayScale * scale;
   const anchor = BLACK_CONTACT_ANCHORS[row]?.[frame] ?? { x: CELL_SIZE / 2, y: ATLAS_BASELINE_Y };
-  const destinationX = center.x - (anchor.x / CELL_SIZE) * size;
-  const destinationY = center.y - (anchor.y / CELL_SIZE) * size;
   ctx.save();
   ctx.globalAlpha = alpha;
+  ctx.translate(center.x, center.y);
+  ctx.rotate(transform.rotationRad);
+  ctx.scale(transform.mirrorX ? -1 : 1, 1);
   if (image && image.complete && image.naturalWidth > 0) {
-    ctx.drawImage(image, frame * CELL_SIZE, row * CELL_SIZE, CELL_SIZE, CELL_SIZE, destinationX, destinationY, size, size);
+    ctx.drawImage(image, frame * CELL_SIZE, row * CELL_SIZE, CELL_SIZE, CELL_SIZE, -(anchor.x / CELL_SIZE) * size, -(anchor.y / CELL_SIZE) * size, size, size);
   } else {
     // Keep the error state honest without reviving the old circular token.
     ctx.fillStyle = "#34405d";
@@ -402,11 +409,15 @@ export function ChessBoardDemo() {
         }
       }
 
+      const animationTransform = animation ? resolveDirectionRender(animation, redCommanderManifest.orientationContract.action) : null;
       if (boardRef.current.black) {
-        drawBlackCommander(ctx, blackImageRef.current, boardRef.current.black, blackFrame, blackRow, board, blackAlpha, blackScale);
+        const targetTransform = animation?.kind === "attack"
+          ? resolveDirectionRender(animation, blackPawnManifest.orientationContract.action)
+          : { mirrorX: false, rotationRad: 0 };
+        drawBlackCommander(ctx, blackImageRef.current, boardRef.current.black, blackFrame, blackRow, board, blackAlpha, blackScale, targetTransform);
       }
       if (movingPoint) {
-        drawCommander(ctx, imageRef.current, movingPoint, movingFrame, movingRow, board);
+        drawCommander(ctx, imageRef.current, movingPoint, movingFrame, movingRow, board, 1, animationTransform ?? undefined);
       } else if (statusRef.current !== "complete") {
         drawCommander(ctx, imageRef.current, boardRef.current.red, 0, 0, board);
       }

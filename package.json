@@ -16,12 +16,14 @@
     "test:red-cannon-assets": "node --test tests/red-cannon-formal-assets.test.mjs",
     "test:rocket-cannon": "node --test tests/rocket-cannon-rules.test.mjs",
     "test:character-optical": "node --test tests/character-optical-normalizer.test.mjs",
+    "test:direction-render": "node --test tests/direction-render-contract.test.mjs",
     "generate:red-cannon-atlas": "node scripts/generate_red_cannon_atlas.mjs",
     "generate:character-optical-sizes": "node scripts/generate_character_optical_sizes.mjs --write",
     "check:character-optical-sizes": "node scripts/generate_character_optical_sizes.mjs --check",
+    "check:direction-render": "node scripts/check_direction_render_contract.mjs",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
     "db:generate": "drizzle-kit generate",
-    "validate:character-assets": "python3 scripts/validate_character_assets.py && node scripts/generate_character_optical_sizes.mjs --check"
+    "validate:character-assets": "python3 scripts/validate_character_assets.py && node scripts/generate_character_optical_sizes.mjs --check && node scripts/check_direction_render_contract.mjs"
   },
   "dependencies": {
     "drizzle-orm": "0.45.2",

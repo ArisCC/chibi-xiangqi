@@ -89,6 +89,9 @@ actions tied to the current ChatGPT user. Leave public content anonymous.
 - `npm run build`: verify the vinext build output
 - `npm run test:commander-game`: verify red-palace, commander capture, black-pawn defeat, forged/stale rejection
 - `npm run test:commander-assets`: verify formal commander atlas, semantic foot anchors, and generated optical registry
+- `npm run test:direction-render`: verify manifest-driven facing, anchor-centered mirror, vertical representation, and opposite rear vector
+- `npm run check:direction-render`: fail-closed predeploy gate for every formal character manifest
+- `XiangqiGameShell` / `XiangqiBoardRenderer`: integration seam for the complete 32-piece game, single-player AI, and owner-only room modes
 - `npm run check:character-optical-sizes`: verify the generated roster scale registry and public projection
 - `npm test`: build the starter and verify its rendered loading skeleton
 - `npm run db:generate`: generate Drizzle migrations after schema changes

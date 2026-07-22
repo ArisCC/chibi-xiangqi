@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import blackPawnManifest from "../../character-assets/manifests/black-pawn.json" with { type: "json" };
+import redCommanderManifest from "../../character-assets/manifests/red-commander.json" with { type: "json" };
+import { resolveDirectionRender } from "../domain/directionRenderContract.js";
 import {
   BLACK_PAWN_OPTICAL_PROFILE,
   getOpticalAtlasUrl,
@@ -32,7 +35,6 @@ const VECTOR: Record<Direction, Point> = {
   left: { x: -1, y: 0 },
   right: { x: 1, y: 0 },
 };
-const DIRECTION_ROW: Record<Direction, number> = { down: 0, up: 1, left: 2, right: 3 };
 const DIRECTION_LABEL: Record<Piece, Record<Direction, string>> = {
   red: {
     up: "↑ 畫面向上 · 直走",
@@ -298,13 +300,15 @@ export function DirectionRulesDemo() {
       let frame = reducedMotionRef.current ? 0 : Math.floor(now / 260) % 4;
       if (animationRef.current) {
         const animation = animationRef.current;
+        const orientation = activePiece === "red" ? redCommanderManifest.orientationContract.walk : blackPawnManifest.orientationContract.walk;
+        const renderTransform = resolveDirectionRender(animation, orientation);
         const progress = Math.min(1, (now - animation.startedAt) / animation.duration);
         const eased = easeInOut(progress);
         drawPoint = {
           x: animation.from.x + (animation.to.x - animation.from.x) * eased,
           y: animation.from.y + (animation.to.y - animation.from.y) * eased,
         };
-        row = DIRECTION_ROW[animation.direction];
+        row = renderTransform.row ?? 0;
         frame = Math.min(3, Math.floor(progress * 4));
         if (progress >= 1) {
           animationRef.current = null;

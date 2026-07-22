@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import redCannonManifest from "../../character-assets/manifests/red-cannon.json" with { type: "json" };
 import { applyAction, getLegalActions } from "../domain/cannonGameEngine.js";
+import { resolveDirectionRender } from "../domain/directionRenderContract.js";
 import {
   BLACK_PAWN_OPTICAL_PROFILE,
   getOpticalAtlasUrl,
@@ -64,6 +66,8 @@ const BOARD_ROWS = 10;
 const RED_CANNON_SRC = getOpticalAtlasUrl(RED_CANNON_OPTICAL_PROFILE);
 const BLACK_PAWN_SRC = getOpticalAtlasUrl(BLACK_PAWN_OPTICAL_PROFILE);
 const BLACK_PAWN_FRAME = getOpticalFrame(BLACK_PAWN_OPTICAL_PROFILE, 0, 0);
+const RED_CANNON_ACTION_ORIENTATION = redCannonManifest.orientationContract.action;
+const RED_CANNON_WALK_ORIENTATION = redCannonManifest.orientationContract.walk;
 
 const INITIAL_POSITION: Position = {
   board: { width: 9, height: 10 },
@@ -252,7 +256,7 @@ function drawRedCannonFrame(
   point: Point,
   board: ReturnType<typeof getBoardGeometry>,
   frame: { row: number; column: number },
-  mirrorX = false,
+  transform: { mirrorX: boolean; rotationRad: number } = { mirrorX: false, rotationRad: 0 },
   alpha = 1,
 ) {
   const center = board.pointToCanvas(point);
@@ -262,7 +266,8 @@ function drawRedCannonFrame(
   ctx.save();
   ctx.globalAlpha = alpha;
   ctx.translate(center.x, center.y);
-  ctx.scale(mirrorX ? -1 : 1, 1);
+  ctx.rotate(transform.rotationRad);
+  ctx.scale(transform.mirrorX ? -1 : 1, 1);
   if (image?.complete && image.naturalWidth > 0) {
     ctx.drawImage(
       image,
@@ -436,23 +441,25 @@ export function CannonPlayground() {
       if (currentAnimation?.command.type === "rocket-capture") {
         const capturePhase = getCapturePhase(progress);
         const command = currentAnimation.command;
-        const facing = getRedCannonFacing(command.direction);
+          const facing = resolveDirectionRender(command, RED_CANNON_ACTION_ORIENTATION);
+          getRedCannonFacing(command.direction);
         const attackFrame = getRedCannonActionFrame("attack", (capturePhase.pose + 0.1) / 4);
         if (capturePhase.phase === "rocket-flight") {
           const flightPoint = getRocketArcPoint(command.from, command.to, capturePhase.localProgress);
           // The accepted attack strip already encodes a left-facing body and
           // flame. Keep the feet horizontal during the arc; AnimationCommand
           // still owns the path and the sole source-space mirror decision.
-          drawRedCannonFrame(ctx, redCannonImageRef.current, flightPoint, board, attackFrame, facing.mirrorX);
+          drawRedCannonFrame(ctx, redCannonImageRef.current, flightPoint, board, attackFrame, facing, 1);
         } else if (capturePhase.phase === "landing") {
-          drawRedCannonFrame(ctx, redCannonImageRef.current, command.to, board, attackFrame, facing.mirrorX);
+          drawRedCannonFrame(ctx, redCannonImageRef.current, command.to, board, attackFrame, facing, 1);
         } else {
-          drawRedCannonFrame(ctx, redCannonImageRef.current, command.from, board, attackFrame, facing.mirrorX);
+          drawRedCannonFrame(ctx, redCannonImageRef.current, command.from, board, attackFrame, facing, 1);
           if (capturePhase.phase === "aim/fire") drawActionMarker(ctx, currentAnimation.action, board, true, now, reducedMotionRef.current);
         }
       } else if (currentAnimation?.command.type === "move") {
         const command = currentAnimation.command;
-        const facing = getRedCannonFacing(command.direction);
+        const facing = resolveDirectionRender(command, RED_CANNON_WALK_ORIENTATION);
+        getRedCannonFacing(command.direction);
         const walkFrame = getRedCannonActionFrame("walk", progress);
         drawRedCannonFrame(
           ctx,
@@ -460,7 +467,8 @@ export function CannonPlayground() {
           getLinearTravelPoint(command.from, command.to, progress),
           board,
           walkFrame,
-          facing.mirrorX,
+          facing,
+          1,
         );
       } else {
         const cannon = currentPosition.pieces.find((piece) => piece.type === "cannon");

@@ -31,6 +31,10 @@
     "status": "observed",
     "note": "面向觀者的既有素材中，長槍位於畫面左側；此欄只記錄視覺觀察，不延伸為角色設定。"
   },
+  "orientationContract": {
+    "action": { "nativeFacing": "left", "horizontalMirror": "anchor-centered", "verticalRepresentation": "rotate-native-facing", "rearEffectVector": "opposite-target" },
+    "walk": { "nativeFacing": "directional-rows", "horizontalMirror": "anchor-centered", "directionalRows": { "down": 0, "up": 1, "left": 2, "right": 3 }, "verticalRepresentation": "directional-row", "rearEffectVector": "opposite-target" }
+  },
   "atlases": [
     {
       "atlasId": "black-pawn-actions-v1",

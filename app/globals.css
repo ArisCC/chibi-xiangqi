@@ -736,6 +736,50 @@ button {
   }
 }
 
+/* Full-game integration shell: engine/AI/room lanes provide serializable props. */
+.xiangqi-game-shell {
+  min-height: 100svh;
+  padding: clamp(16px, 3vw, 36px);
+  color: var(--ink, #392e2c);
+  background: radial-gradient(circle at 8% 0%, #fff4e6 0, transparent 32rem), #fbf7f1;
+}
+.xiangqi-game-header { max-width: 1240px; margin: 0 auto 18px; display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; }
+.xiangqi-eyebrow { color: #b96d5c; font-size: 10px; letter-spacing: .16em; font-weight: 800; }
+.xiangqi-game-header h1 { margin: 5px 0 3px; font-size: clamp(28px, 4vw, 46px); line-height: 1; }
+.xiangqi-game-header p { margin: 0; color: #806e68; font-size: 13px; }
+.xiangqi-header-status { white-space: nowrap; display: inline-flex; gap: 8px; align-items: center; padding: 9px 12px; border-radius: 999px; background: #fff; border: 1px solid #ebddd2; font-size: 12px; }
+.xiangqi-status-dot { width: 8px; height: 8px; border-radius: 50%; background: #3da29b; box-shadow: 0 0 0 4px rgba(61,162,155,.12); }
+.xiangqi-mode-selector { max-width: 1240px; margin: 0 auto 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.xiangqi-mode-selector button { border: 1px solid #eadbd1; border-radius: 14px; background: rgba(255,255,255,.72); padding: 13px 16px; text-align: left; color: #5e4e4a; cursor: pointer; }
+.xiangqi-mode-selector button.is-active { border-color: #d55c67; background: #fff0e8; color: #a83d4b; box-shadow: 0 8px 24px rgba(172,89,76,.1); }
+.xiangqi-mode-selector small { display: block; margin-top: 3px; color: #897873; font-size: 11px; }
+.xiangqi-game-layout { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(280px, .55fr); gap: 18px; align-items: start; }
+.xiangqi-board-card, .xiangqi-game-panel { border: 1px solid #eadbd1; border-radius: 22px; background: rgba(255,255,255,.84); box-shadow: 0 16px 42px rgba(103,70,52,.08); }
+.xiangqi-board-card { padding: 15px; }
+.xiangqi-board-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 2px 6px 12px; }
+.xiangqi-board-heading span { color: #b96d5c; font-size: 10px; letter-spacing: .14em; font-weight: 800; }
+.xiangqi-board-heading h2 { margin: 5px 0 0; font-size: clamp(20px, 2.6vw, 30px); }
+.xiangqi-board-heading strong { color: #a83d4b; font-size: 13px; }
+.xiangqi-board-renderer { width: 100%; aspect-ratio: 8 / 9; min-height: 360px; overflow: hidden; border-radius: 16px; background: #f9d39a; }
+.xiangqi-board-renderer canvas { display: block; width: 100%; height: 100%; cursor: pointer; touch-action: manipulation; }
+.xiangqi-board-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; padding: 11px 6px 0; color: #806e68; font-size: 11px; }
+.xiangqi-game-panel { padding: 16px; }
+.xiangqi-room-card { display: grid; gap: 4px; padding: 13px; border-radius: 15px; background: #f6f1eb; border: 1px solid #e9ddd4; }
+.xiangqi-room-card span { color: #b96d5c; font-size: 10px; letter-spacing: .12em; font-weight: 800; }
+.xiangqi-room-card strong { font-size: 17px; }
+.xiangqi-room-card small { color: #806e68; }
+.xiangqi-action-row { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; margin-top: 12px; }
+.xiangqi-action-row button { min-height: 42px; border: 1px solid #e4d6cc; border-radius: 11px; background: #fff; color: #66534d; cursor: pointer; }
+.xiangqi-action-row button:disabled { cursor: default; opacity: .55; }
+@media (max-width: 760px) {
+  .xiangqi-game-shell { padding: 13px; }
+  .xiangqi-game-header { display: block; }
+  .xiangqi-header-status { margin-top: 12px; }
+  .xiangqi-game-layout { grid-template-columns: minmax(0,1fr); }
+  .xiangqi-board-renderer { min-height: 0; }
+  .xiangqi-board-footer { justify-content: flex-start; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

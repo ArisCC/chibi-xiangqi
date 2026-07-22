@@ -2,7 +2,10 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import redCommanderWalkAnchors from "../../character-assets/anchors/red-commander-directional-walk-v1.json";
+import blackPawnManifest from "../../character-assets/manifests/black-pawn.json" with { type: "json" };
+import redCommanderManifest from "../../character-assets/manifests/red-commander.json" with { type: "json" };
 import { applyAction, explainAction, getLegalActions } from "../domain/commanderGameEngine.js";
+import { resolveDirectionRender } from "../domain/directionRenderContract.js";
 import {
   BLACK_PAWN_OPTICAL_PROFILE,
   getOpticalAtlasUrl,
@@ -44,6 +47,9 @@ const RED_COMMANDER_WALK_SRC = "/characters/red-commander-directional-walk-v1.pn
 const RED_CANNON_SRC = getOpticalAtlasUrl(RED_CANNON_OPTICAL_PROFILE);
 const BLACK_PAWN_SRC = getOpticalAtlasUrl(BLACK_PAWN_OPTICAL_PROFILE);
 const WALK_DIRECTION_ROW = { down: 0, up: 1, left: 2, right: 3 } as const;
+const RED_COMMANDER_ACTION_ORIENTATION = redCommanderManifest.orientationContract.action;
+const RED_COMMANDER_WALK_ORIENTATION = redCommanderManifest.orientationContract.walk;
+const BLACK_PAWN_ACTION_ORIENTATION = blackPawnManifest.orientationContract.action;
 
 const SCENARIOS: ReadonlyArray<{
   id: ScenarioId;
@@ -253,6 +259,7 @@ function drawAtlasSprite(
   mirrorX: boolean,
   fallback: string,
   anchorOverride?: Point,
+  rotationRad = 0,
 ) {
   const center = board.pointToCanvas(point);
   const frame = getOpticalFrame(profile, row, column);
@@ -261,6 +268,7 @@ function drawAtlasSprite(
   ctx.save();
   ctx.globalAlpha = alpha;
   ctx.translate(center.x, center.y);
+  ctx.rotate(rotationRad);
   ctx.scale(mirrorX ? -1 : 1, 1);
   if (image?.complete && image.naturalWidth > 0) {
     ctx.drawImage(image, column * CELL_SIZE, row * CELL_SIZE, CELL_SIZE, CELL_SIZE, -(anchor.x / CELL_SIZE) * size, -(anchor.y / CELL_SIZE) * size, size, size);
@@ -284,22 +292,23 @@ function drawCommander(
   alpha: number,
   useDirectionalWalk: boolean,
   facing: "left" | "right" | "up" | "down" = "down",
+  renderTransform: { mirrorX: boolean; rotationRad: number; row?: number } = { mirrorX, rotationRad: 0 },
 ) {
   if (useDirectionalWalk) {
-    const walkRow = WALK_DIRECTION_ROW[facing];
+    const walkRow = renderTransform.row ?? WALK_DIRECTION_ROW[facing];
     const anchor = redCommanderWalkAnchors.frames[String(walkRow)][column];
-    drawAtlasSprite(ctx, walkImage, point, board, RED_COMMANDER_OPTICAL_PROFILE, 1, column, alpha, false, "帥", anchor);
+    drawAtlasSprite(ctx, walkImage, point, board, RED_COMMANDER_OPTICAL_PROFILE, 1, column, alpha, renderTransform.mirrorX, "帥", anchor, renderTransform.rotationRad);
     return;
   }
-  drawAtlasSprite(ctx, image, point, board, RED_COMMANDER_OPTICAL_PROFILE, row, column, alpha, mirrorX, "帥");
+  drawAtlasSprite(ctx, image, point, board, RED_COMMANDER_OPTICAL_PROFILE, row, column, alpha, renderTransform.mirrorX, "帥", undefined, renderTransform.rotationRad);
 }
 
 function drawCannon(ctx: CanvasRenderingContext2D, image: HTMLImageElement | null, point: Point, board: ReturnType<typeof getBoardGeometry>, column: number, alpha = 1) {
   drawAtlasSprite(ctx, image, point, board, RED_CANNON_OPTICAL_PROFILE, 0, column, alpha, false, "炮");
 }
 
-function drawPawn(ctx: CanvasRenderingContext2D, image: HTMLImageElement | null, point: Point, board: ReturnType<typeof getBoardGeometry>, row: number, column: number, mirrorX = false, alpha = 1) {
-  drawAtlasSprite(ctx, image, point, board, BLACK_PAWN_OPTICAL_PROFILE, row, column, alpha, mirrorX, "卒");
+function drawPawn(ctx: CanvasRenderingContext2D, image: HTMLImageElement | null, point: Point, board: ReturnType<typeof getBoardGeometry>, row: number, column: number, mirrorX = false, alpha = 1, rotationRad = 0) {
+  drawAtlasSprite(ctx, image, point, board, BLACK_PAWN_OPTICAL_PROFILE, row, column, alpha, mirrorX, "卒", undefined, rotationRad);
 }
 
 function drawStaticPiece(ctx: CanvasRenderingContext2D, piece: Piece, images: Record<string, HTMLImageElement | null>, board: ReturnType<typeof getBoardGeometry>, now: number) {
@@ -411,8 +420,9 @@ export function CommanderPlayground() {
           const defeatProgress = Math.max(0, (progress - 0.48) / 0.52);
           const defeatFrame = Math.min(3, Math.floor(defeatProgress * 4));
           const fade = progress < 0.82 ? 1 : 1 - easeInOut((progress - 0.82) / 0.18);
-          if (piece.type === "commander") drawCommander(ctx, imagesRef.current.commander, imagesRef.current.commanderWalk, piece.position, board, 3, defeatFrame, active.command.direction.mirrorX, fade, false);
-          else if (piece.type === "pawn") drawPawn(ctx, imagesRef.current.pawn, piece.position, board, 3, defeatFrame, active.command.direction.mirrorX, fade);
+          const targetTransform = resolveDirectionRender(active.command, piece.type === "commander" ? RED_COMMANDER_ACTION_ORIENTATION : BLACK_PAWN_ACTION_ORIENTATION);
+          if (piece.type === "commander") drawCommander(ctx, imagesRef.current.commander, imagesRef.current.commanderWalk, piece.position, board, 3, defeatFrame, targetTransform.mirrorX, fade, false, "down", targetTransform);
+          else if (piece.type === "pawn") drawPawn(ctx, imagesRef.current.pawn, piece.position, board, 3, defeatFrame, targetTransform.mirrorX, fade, targetTransform.rotationRad);
           else drawStaticPiece(ctx, piece, imagesRef.current, board, now);
         } else drawStaticPiece(ctx, piece, imagesRef.current, board, now);
       }
@@ -424,10 +434,12 @@ export function CommanderPlayground() {
           const actorPoint = lerpPoint(active.command.from, active.command.to, actorProgress);
           const column = Math.min(3, Math.floor(progress * 4));
           if (actor.type === "commander") {
-            if (active.command.type === "move") drawCommander(ctx, imagesRef.current.commander, imagesRef.current.commanderWalk, actorPoint, board, 1, column, false, 1, true, active.command.direction.facing);
-            else drawCommander(ctx, imagesRef.current.commander, imagesRef.current.commanderWalk, actorPoint, board, 2, column, active.command.direction.mirrorX, 1, false);
+            const transform = resolveDirectionRender(active.command, active.command.type === "move" ? RED_COMMANDER_WALK_ORIENTATION : RED_COMMANDER_ACTION_ORIENTATION);
+            if (active.command.type === "move") drawCommander(ctx, imagesRef.current.commander, imagesRef.current.commanderWalk, actorPoint, board, 1, column, transform.mirrorX, 1, true, transform.facing, transform);
+            else drawCommander(ctx, imagesRef.current.commander, imagesRef.current.commanderWalk, actorPoint, board, 2, column, transform.mirrorX, 1, false, transform.facing, transform);
           } else if (actor.type === "pawn") {
-            drawPawn(ctx, imagesRef.current.pawn, actorPoint, board, active.command.type === "move" ? 1 : 2, column, active.command.direction.mirrorX);
+            const transform = resolveDirectionRender(active.command, BLACK_PAWN_ACTION_ORIENTATION);
+            drawPawn(ctx, imagesRef.current.pawn, actorPoint, board, active.command.type === "move" ? 1 : 2, column, transform.mirrorX, 1, transform.rotationRad);
           } else drawCannon(ctx, imagesRef.current.cannon, actorPoint, board, 0);
         }
       }

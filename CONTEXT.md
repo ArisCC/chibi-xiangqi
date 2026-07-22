@@ -37,3 +37,11 @@
 **CommanderFootContact**：正式紅帥 action atlas 的 16 幀皆由 `character-assets/anchors/red-commander-actions-v4.json` 提供 `foot-contact` semantic anchor，renderer 使用 generated optical registry 的單一角色 scale 對齊交叉點；禁止 CSS translate、逐幀手調或角色特例縮放。
 
 **CommanderScenarios**：首頁預設的紅帥實戰頁共用同一棋盤與 renderer，提供三角色相鄰待機、紅帥移動、紅帥吃黑卒、黑卒吃紅帥四個可重設情境；commit 後 actor 回 clean idle、target 移除且不保留 persistent VFX。
+
+## 全角色方向與遊戲 UI 整合契約
+
+**DirectionRenderContract**：`app/domain/directionRenderContract.js` 是唯一由 `AnimationCommand.from/to` 與 manifest `orientationContract` 推導 facing、anchor-centered mirror、垂直表示、rotation 與 opposite rear vector 的純 resolver；renderer 不讀 endpoint-specific boolean。
+
+**OrientationManifestGate**：每個正式角色 manifest 必須宣告 action／walk 的 `nativeFacing`、`horizontalMirror`、`verticalRepresentation` 與 `rearEffectVector`；`npm run check:direction-render` 會以四正交方向矩陣 fail closed。
+
+**GameShellIntegration**：`XiangqiGameShell`／`XiangqiBoardRenderer` 是完整規則、AI、連線 lane 共用的 UI seam；domain 只傳 serializable pieces/actions/AnimationCommand，shell 管 mode selector、status、room panel 與 9×10 board surface。
