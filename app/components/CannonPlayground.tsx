@@ -60,6 +60,7 @@ type RedCannonAtlasManifest = {
   atlases: Array<{
     atlasId: string;
     renderScale: number;
+    runtimeDisplayScale?: number;
     cell: { width: number; height: number };
   }>;
 };
@@ -265,7 +266,7 @@ function drawRedCannonFrame(
 ) {
   const center = board.pointToCanvas(point);
   const anchor = RED_CANNON_ANCHORS[String(frame.row)][frame.column];
-  const size = board.cell * RED_CANNON_ATLAS.renderScale;
+  const size = board.cell * (RED_CANNON_ATLAS.runtimeDisplayScale ?? RED_CANNON_ATLAS.renderScale);
   ctx.save();
   ctx.globalAlpha = alpha;
   ctx.translate(center.x, center.y);

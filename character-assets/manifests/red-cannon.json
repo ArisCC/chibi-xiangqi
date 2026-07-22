@@ -85,6 +85,8 @@
         "defeat": 3.5
       },
       "renderScale": 1.3770262390670553,
+      "runtimeDisplayScale": 1.24,
+      "runtimeDisplayScaleReason": "optical peer calibration against the accepted black-pawn runtime scale; keeps the red cannon's hat and cannon equipment from reading oversized while preserving the measured body-height contract",
       "anchors": {
         "path": "character-assets/anchors/red-cannon-actions-v1.json",
         "format": "frame-grid-v1",

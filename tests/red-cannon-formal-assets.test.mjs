@@ -54,6 +54,8 @@ test("manifest preserves the existing action-row and frame-grid contract", () =>
     atlas.renderScale,
     deriveAtlasRenderScale(TARGET_BODY_HEIGHT_CELLS, CANONICAL_BODY_HEIGHT_PX, 384),
   );
+  assert.equal(atlas.runtimeDisplayScale, 1.24);
+  assert.ok(atlas.runtimeDisplayScale < atlas.renderScale, "runtime optical calibration must not inflate the measured atlas");
 });
 
 test("generated anchors contain four measured foot-contact anchors per action row", () => {
@@ -162,4 +164,5 @@ test("CannonPlayground uses formal red cannon action atlas and never prototype c
   assert.doesNotMatch(source, /rocket-cannon-(poses|settled)-v1\.png/);
   assert.match(source, /getRedCannonFacing\(.*command\.direction/s);
   assert.match(source, /getRedCannonActionFrame\("attack"/);
+  assert.match(source, /runtimeDisplayScale \?\? RED_CANNON_ATLAS\.renderScale/);
 });
