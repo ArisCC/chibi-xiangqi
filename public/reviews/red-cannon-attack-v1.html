@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>紅炮攻擊動畫 v1</title>
+    <style>
+      :root { color-scheme: light; font-family: ui-rounded, "Noto Sans TC", system-ui, sans-serif; }
+      * { box-sizing: border-box; }
+      body {
+        min-height: 100svh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        color: #4c271d;
+        background: radial-gradient(circle at top, #fff7df, #efd29a);
+      }
+      main { width: min(820px, 100%); text-align: center; }
+      h1 { margin: 0 0 8px; font-size: clamp(24px, 6vw, 38px); }
+      p { margin: 0 0 18px; color: #795142; }
+      .stage {
+        overflow: hidden;
+        border: 5px solid #9a5b3b;
+        border-radius: 28px;
+        background: #f8d79f;
+        box-shadow: 0 18px 48px rgb(101 55 28 / 18%);
+      }
+      canvas { display: block; width: 100%; height: auto; }
+      .legend {
+        display: flex;
+        justify-content: center;
+        gap: 18px;
+        flex-wrap: wrap;
+        margin-top: 15px;
+        font-size: 14px;
+        color: #795142;
+      }
+      .dot { display: inline-block; width: 10px; height: 10px; margin-right: 5px; border-radius: 50%; }
+      .red { background: #ce3c28; }
+      .black { background: #35312d; }
+      @media (max-width: 520px) { body { padding: 12px; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>紅炮・火箭攻擊 v1</h1>
+      <p>向左越過正中間一枚卒，吃掉後方目標；落地後不殘留特效</p>
+      <div class="stage" aria-label="紅炮隔一枚卒向左吃掉另一枚卒">
+        <canvas width="820" height="560" role="img" aria-label="紅炮向左飛過中間卒，吃掉左側黑卒並落在交叉點"></canvas>
+      </div>
+      <div class="legend">
+        <span><i class="dot red"></i>紅炮：攻擊者</span>
+        <span><i class="dot black"></i>中間卒：保留</span>
+        <span><i class="dot black"></i>左側卒：被吃</span>
+      </div>
+    </main>
+    <script>
+      const canvas = document.querySelector("canvas");
+      const ctx = canvas.getContext("2d");
+      const cannon = new Image();
+      const pawn = new Image();
+      const frameBounds = [0, 496, 992, 1487, 1983];
+      const anchors = [
+        { x: 314.361, y: 615 },
+        { x: 247.375, y: 617 },
+        { x: 242.242, y: 547 },
+        { x: 201.429, y: 629 },
+      ];
+      const attacker = { x: 680, y: 400 };
+      const screen = { x: 410, y: 400 };
+      const target = { x: 140, y: 400 };
+      const targetVisibleHeight = 307.5;
+      const cannonScale = targetVisibleHeight / 431;
+      const pawnScale = targetVisibleHeight / 343;
+      const cycleMs = 4700;
+      const aimMs = 700;
+      const igniteMs = 450;
+      const flightMs = 1250;
+      const landingMs = 1500;
+      const resetMs = 800;
+      let animationStart = 0;
+
+      function smoothstep(value) {
+        return value * value * (3 - 2 * value);
+      }
+
+      function drawBoard() {
+        ctx.fillStyle = "#f8d79f";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.strokeStyle = "#9c5d3f";
+        ctx.lineWidth = 3;
+        for (const y of [130, 265, 400, 535]) {
+          ctx.beginPath();
+          ctx.moveTo(72, y);
+          ctx.lineTo(748, y);
+          ctx.stroke();
+        }
+        for (const x of [140, 275, 410, 545, 680]) {
+          ctx.beginPath();
+          ctx.moveTo(x, 80);
+          ctx.lineTo(x, 535);
+          ctx.stroke();
+        }
+        ctx.fillStyle = "#8c4c32";
+        for (const point of [attacker, screen, target]) {
+          ctx.beginPath();
+          ctx.arc(point.x, point.y, 6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function drawPawn(point, alpha = 1) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.drawImage(
+          pawn,
+          0,
+          0,
+          384,
+          384,
+          point.x - 223.5 * pawnScale,
+          point.y - 369 * pawnScale,
+          384 * pawnScale,
+          384 * pawnScale,
+        );
+        ctx.restore();
+      }
+
+      function drawCannon(frame, point) {
+        const sourceLeft = frameBounds[frame];
+        const sourceWidth = frameBounds[frame + 1] - sourceLeft;
+        const anchor = anchors[frame];
+        ctx.drawImage(
+          cannon,
+          sourceLeft,
+          0,
+          sourceWidth,
+          cannon.height,
+          point.x - anchor.x * cannonScale,
+          point.y - anchor.y * cannonScale,
+          sourceWidth * cannonScale,
+          cannon.height * cannonScale,
+        );
+      }
+
+      function drawScene(frame, point, targetAlpha) {
+        drawBoard();
+        drawPawn(screen);
+        if (targetAlpha > 0) drawPawn(target, targetAlpha);
+        drawCannon(frame, point);
+      }
+
+      function animate(timestamp) {
+        if (!animationStart) animationStart = timestamp;
+        const elapsed = (timestamp - animationStart) % cycleMs;
+        let frame = 0;
+        let point = attacker;
+        let targetAlpha = 1;
+
+        if (elapsed < aimMs) {
+          frame = 0;
+        } else if (elapsed < aimMs + igniteMs) {
+          frame = 1;
+        } else if (elapsed < aimMs + igniteMs + flightMs) {
+          frame = 2;
+          const rawProgress = (elapsed - aimMs - igniteMs) / flightMs;
+          const progress = smoothstep(rawProgress);
+          point = {
+            x: attacker.x + (target.x - attacker.x) * progress,
+            y: attacker.y - Math.sin(Math.PI * progress) * 205,
+          };
+          targetAlpha = rawProgress < 0.72 ? 1 : Math.max(0, 1 - (rawProgress - 0.72) / 0.2);
+        } else if (elapsed < aimMs + igniteMs + flightMs + landingMs) {
+          frame = 3;
+          point = target;
+          targetAlpha = 0;
+        } else {
+          frame = 3;
+          point = target;
+          targetAlpha = 0;
+        }
+
+        drawScene(frame, point, targetAlpha);
+        requestAnimationFrame(animate);
+      }
+
+      Promise.all([
+        new Promise((resolve) => cannon.addEventListener("load", resolve, { once: true })),
+        new Promise((resolve) => pawn.addEventListener("load", resolve, { once: true })),
+      ]).then(() => {
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) drawScene(3, target, 0);
+        else requestAnimationFrame(animate);
+      });
+
+      cannon.src = "./red-cannon-attack-row-v1.png";
+      pawn.src = "../characters/black-pawn-fullbody-actions-v1.png";
+    </script>
+  </body>
+</html>
