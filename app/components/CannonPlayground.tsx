@@ -1,9 +1,13 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import redCannonAnchorDocument from "../../character-assets/anchors/red-cannon-actions-v1.json";
-import redCannonManifest from "../../character-assets/manifests/red-cannon.json";
 import { applyAction, getLegalActions } from "../domain/cannonGameEngine.js";
+import {
+  BLACK_PAWN_OPTICAL_PROFILE,
+  getOpticalAtlasUrl,
+  getOpticalFrame,
+  RED_CANNON_OPTICAL_PROFILE,
+} from "./opticalCharacterProfiles.js";
 import {
   getRedCannonActionFrame,
   getRedCannonFacing,
@@ -55,24 +59,11 @@ type AnimationState = {
 type AssetState = "loading" | "ready" | "error";
 type CapturePhase = "aim/fire" | "rotate/ignite" | "rocket-flight" | "landing";
 
-type RedCannonAnchor = { x: number; y: number; semantic: "foot-contact" };
-type RedCannonAtlasManifest = {
-  atlases: Array<{
-    atlasId: string;
-    renderScale: number;
-    runtimeDisplayScale?: number;
-    cell: { width: number; height: number };
-  }>;
-};
-
 const BOARD_COLUMNS = 9;
 const BOARD_ROWS = 10;
-const RED_CANNON_SRC = "/characters/red-cannon-fullbody-actions-v1.png";
-const BLACK_PAWN_SRC = "/characters/black-pawn-fullbody-actions-v1.png";
-const BLACK_ANCHOR = { x: 223.5, y: 369 };
-const RED_CANNON_ATLAS = (redCannonManifest as RedCannonAtlasManifest).atlases.find((atlas) => atlas.atlasId === "red-cannon-actions-v1");
-if (!RED_CANNON_ATLAS) throw new Error("red-cannon-actions-v1 manifest entry is required");
-const RED_CANNON_ANCHORS = redCannonAnchorDocument.frames as Record<string, RedCannonAnchor[]>;
+const RED_CANNON_SRC = getOpticalAtlasUrl(RED_CANNON_OPTICAL_PROFILE);
+const BLACK_PAWN_SRC = getOpticalAtlasUrl(BLACK_PAWN_OPTICAL_PROFILE);
+const BLACK_PAWN_FRAME = getOpticalFrame(BLACK_PAWN_OPTICAL_PROFILE, 0, 0);
 
 const INITIAL_POSITION: Position = {
   board: { width: 9, height: 10 },
@@ -223,13 +214,13 @@ function drawActionMarker(ctx: CanvasRenderingContext2D, action: Action, board: 
 
 function drawBlackPawn(ctx: CanvasRenderingContext2D, image: HTMLImageElement | null, point: Point, board: ReturnType<typeof getBoardGeometry>, alpha = 1) {
   const center = board.pointToCanvas(point);
-  const size = board.cell * 1.34;
-  const x = center.x - (BLACK_ANCHOR.x / 384) * size;
-  const y = center.y - (BLACK_ANCHOR.y / 384) * size;
+  const size = board.cell * BLACK_PAWN_OPTICAL_PROFILE.recommendedRuntimeDisplayScale;
+  const x = center.x - (BLACK_PAWN_FRAME.anchor.x / BLACK_PAWN_OPTICAL_PROFILE.cell.width) * size;
+  const y = center.y - (BLACK_PAWN_FRAME.anchor.y / BLACK_PAWN_OPTICAL_PROFILE.cell.height) * size;
   ctx.save();
   ctx.globalAlpha = alpha;
   if (image?.complete && image.naturalWidth > 0) {
-    ctx.drawImage(image, 0, 0, 384, 384, x, y, size, size);
+    ctx.drawImage(image, 0, 0, BLACK_PAWN_OPTICAL_PROFILE.cell.width, BLACK_PAWN_OPTICAL_PROFILE.cell.height, x, y, size, size);
   } else {
     ctx.fillStyle = "#34405d";
     ctx.font = `900 ${Math.max(15, board.cell * 0.44)}px Arial, 'PingFang TC', sans-serif`;
@@ -265,8 +256,9 @@ function drawRedCannonFrame(
   alpha = 1,
 ) {
   const center = board.pointToCanvas(point);
-  const anchor = RED_CANNON_ANCHORS[String(frame.row)][frame.column];
-  const size = board.cell * (RED_CANNON_ATLAS.runtimeDisplayScale ?? RED_CANNON_ATLAS.renderScale);
+  const opticalFrame = getOpticalFrame(RED_CANNON_OPTICAL_PROFILE, frame.row, frame.column);
+  const anchor = opticalFrame.anchor;
+  const size = board.cell * RED_CANNON_OPTICAL_PROFILE.recommendedRuntimeDisplayScale;
   ctx.save();
   ctx.globalAlpha = alpha;
   ctx.translate(center.x, center.y);
@@ -274,12 +266,12 @@ function drawRedCannonFrame(
   if (image?.complete && image.naturalWidth > 0) {
     ctx.drawImage(
       image,
-      frame.column * RED_CANNON_ATLAS.cell.width,
-      frame.row * RED_CANNON_ATLAS.cell.height,
-      RED_CANNON_ATLAS.cell.width,
-      RED_CANNON_ATLAS.cell.height,
-      -(anchor.x / RED_CANNON_ATLAS.cell.width) * size,
-      -(anchor.y / RED_CANNON_ATLAS.cell.height) * size,
+      frame.column * RED_CANNON_OPTICAL_PROFILE.cell.width,
+      frame.row * RED_CANNON_OPTICAL_PROFILE.cell.height,
+      RED_CANNON_OPTICAL_PROFILE.cell.width,
+      RED_CANNON_OPTICAL_PROFILE.cell.height,
+      -(anchor.x / RED_CANNON_OPTICAL_PROFILE.cell.width) * size,
+      -(anchor.y / RED_CANNON_OPTICAL_PROFILE.cell.height) * size,
       size,
       size,
     );

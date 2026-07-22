@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="../favicon.svg" />
+  <title>角色光學尺寸標準化器 v1</title>
+  <style>
+    :root{color-scheme:light;font-family:Arial,"PingFang TC","Microsoft JhengHei",sans-serif;--ink:#493148;--muted:#7d6577;--paper:#fffaf3;--coral:#e45862;--teal:#318985;--gold:#d7972e;--line:rgba(73,49,72,.14)}
+    *{box-sizing:border-box}body{min-width:320px;margin:0;color:var(--ink);background:radial-gradient(circle at 90% -10%,rgba(255,206,122,.4),transparent 26rem),radial-gradient(circle at 0% 100%,rgba(111,206,192,.2),transparent 28rem),var(--paper)}
+    main{width:min(1160px,100%);margin:0 auto;padding:28px clamp(14px,4vw,54px) 42px}header{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:22px}h1{margin:5px 0 8px;font-size:clamp(28px,5vw,52px);letter-spacing:-.08em;line-height:1.08}h2{margin:0;font-size:20px;letter-spacing:-.05em}h3{margin:0}p{color:var(--muted);line-height:1.7}.eyebrow{margin:0;color:var(--coral);font-size:11px;font-weight:900;letter-spacing:.14em}.summary{max-width:720px;margin:0;font-size:14px}.policy{padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:#ffffffb8;color:var(--teal);font-size:12px;font-weight:900}.surface{overflow:hidden;border:1px solid var(--line);border-radius:26px;background:#ffffffb8;box-shadow:0 20px 55px #7c4a361a}.surface-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 22px 12px}.surface-heading p{margin:5px 0 0;font-size:12px}.status-badge{padding:6px 10px;border-radius:999px;font-size:11px;font-weight:900;white-space:nowrap}.is-pass{color:#267d72;background:#d9f1e9}.is-pending{color:#946b20;background:#fff0c9}.is-fail{color:#a6384e;background:#ffe0e4}.board-wrap{padding:0 18px 18px}canvas{display:block;width:100%;height:auto;border-radius:18px;background:#f8cf91}.board-caption{margin:10px 4px 0;color:var(--muted);font-size:11px}.roster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0 18px 20px}.profile{min-width:0;padding:15px;border:1px solid var(--line);border-radius:17px;background:#ffffffc7}.profile-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}.profile-name{font-size:17px}.profile-id{margin:3px 0 0;color:var(--muted);font:10px ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}dl{display:grid;grid-template-columns:1fr auto;gap:7px 10px;margin:0;font-size:11px}dt{color:var(--muted)}dd{margin:0;font-weight:900;text-align:right}.metric-pass{color:var(--teal)}.metric-fail{color:var(--coral)}.method,.error{margin:18px 22px 22px;padding:14px 16px;border-radius:0 12px 12px 0;color:var(--muted);font-size:12px}.method{border-left:3px solid var(--teal);background:#d9f1e973}.error{border-radius:12px;color:#a6384e;background:#ffe0e4;font-weight:800}@media(max-width:760px){header{display:block}.policy{display:inline-block;margin-top:12px}.roster{grid-template-columns:1fr}.surface-heading{align-items:flex-start}}@media(max-width:430px){main{padding:18px 10px 28px}.surface-heading{padding:16px 14px 10px}.board-wrap{padding:0 10px 12px}.roster{padding:0 10px 12px}.method{margin:12px 14px 16px}h1{font-size:32px}}
+  </style>
+</head>
+<body>
+  <main>
+    <header><div><p class="eyebrow">CHARACTER ASSET QA · OPTICAL NORMALIZER V1</p><h1>一次驗整個角色家族</h1><p class="summary">同一個 canonical idle frame 量測腳底到頭頂、anchor-centered core width 與 alpha area；整個 action atlas 共用一個 computed runtime scale。這個 surface 讓人工只需看一次整個 roster。</p></div><div class="policy" id="policy-label">載入 generated policy…</div></header>
+    <section class="surface" aria-labelledby="board-title">
+      <div class="surface-heading"><div><h2 id="board-title">相鄰交叉點比較</h2><p>canonical 黑卒、紅炮、紅帥依 registry 相鄰排列；腳底 anchor 對齊同一條棋盤線。</p></div><span class="status-badge is-pending" id="roster-status">讀取中</span></div>
+      <div class="board-wrap"><canvas id="roster-board" width="1080" height="560" role="img" aria-label="整個正式角色 roster 在相鄰棋盤交叉點的尺寸比較"></canvas><p class="board-caption">棋盤內顯示 idle row 0 / column 0；每個角色的 walk、attack、defeat 仍沿用同一 computed scale。</p></div>
+      <div class="roster" id="roster" aria-live="polite"></div>
+      <p class="method">Universal policy、輸入 digest 與 frame QA 會從 generated registry 讀取；registry 過期、anchor 不符或 manifest 被手改時，CLI gate 會 fail closed。</p>
+    </section>
+    <div class="error" id="error" hidden></div>
+  </main>
+  <script>
+    const registryUrl="../character-assets/size-profiles/optical-size-profiles-v1.json?v=optical-normalizer-v1";
+    const canvas=document.querySelector("#roster-board"),ctx=canvas.getContext("2d"),rosterElement=document.querySelector("#roster"),errorElement=document.querySelector("#error"),statusElement=document.querySelector("#roster-status"),policyElement=document.querySelector("#policy-label");
+    const formatScale=(value)=>value.toFixed(3),formatRatio=(value)=>(value*100).toFixed(0)+"%";
+    function statusFor(profile){if(profile.qa.status==="fail")return{label:"fail",className:"is-fail"};if(profile.approval.status==="pending_visual_review")return{label:"pending",className:"is-pending"};return{label:"pass",className:"is-pass"}}
+    function setStatus(element,status){element.textContent=status.label;element.className="status-badge "+status.className}
+    function drawBoard(profiles){
+      const width=canvas.width,pointY=405;ctx.clearRect(0,0,width,canvas.height);ctx.fillStyle="#f8cf91";ctx.fillRect(0,0,width,canvas.height);
+      const spacing=Math.min(270,Math.max(170,760/Math.max(1,profiles.length-1))),startX=width/2-((profiles.length-1)*spacing)/2;
+      ctx.strokeStyle="rgba(125,70,47,.78)";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(90,pointY);ctx.lineTo(width-90,pointY);ctx.stroke();
+      profiles.forEach((profile,index)=>{const x=startX+index*spacing;ctx.beginPath();ctx.arc(x,pointY,7,0,Math.PI*2);ctx.fillStyle="#8c4c32";ctx.fill();ctx.beginPath();ctx.moveTo(x,70);ctx.lineTo(x,pointY+50);ctx.stroke()});
+      const images=profiles.map((profile)=>{const image=new Image();image.src="../"+profile.atlasPath.slice("public/".length);return{profile,image}});
+      const drawCharacters=()=>images.forEach((item,index)=>{const profile=item.profile,image=item.image;if(!image.complete||image.naturalWidth===0)return;const frame=profile.frames.find((candidate)=>candidate.row===0&&candidate.column===0),x=startX+index*spacing,size=220*profile.recommendedRuntimeDisplayScale,sourceScale=size/profile.cell.width;ctx.drawImage(image,0,0,profile.cell.width,profile.cell.height,x-frame.anchor.x*sourceScale,pointY-frame.anchor.y*sourceScale,size,size);ctx.fillStyle="rgba(73,49,72,.78)";ctx.font="900 17px Arial, 'PingFang TC', sans-serif";ctx.textAlign="center";ctx.fillText(profile.displayName+" · "+formatScale(profile.recommendedRuntimeDisplayScale),x,50)});
+      images.forEach(({image})=>image.addEventListener("load",drawCharacters,{once:true}));drawCharacters();
+    }
+    function renderProfile(profile){
+      const card=document.createElement("article");card.className="profile";card.dataset.characterId=profile.characterId;const top=document.createElement("div");top.className="profile-top";const heading=document.createElement("div"),name=document.createElement("h3");name.className="profile-name";name.textContent=profile.displayName;const id=document.createElement("p");id.className="profile-id";id.textContent=profile.characterId;heading.append(name,id);const badge=document.createElement("span");setStatus(badge,statusFor(profile));top.append(heading,badge);card.append(top);
+      const metrics=document.createElement("dl"),rows=[["computed scale",formatScale(profile.recommendedRuntimeDisplayScale)],["core height ratio",formatRatio(profile.normalizedRatios.height)],["core width ratio",formatRatio(profile.normalizedRatios.width)],["core area ratio",formatRatio(profile.normalizedRatios.area)],["16 frames / one scale",profile.qa.allActionFramesUseSharedScale?"pass":"fail"],["foot anchor / adjacent core",profile.qa.footAnchorAligned&&!profile.qa.adjacentCoreOverlap?"pass":"fail"]];
+      rows.forEach(([label,value])=>{const dt=document.createElement("dt");dt.textContent=label;const dd=document.createElement("dd");dd.textContent=value;dd.className=value==="pass"?"metric-pass":value==="fail"?"metric-fail":"";metrics.append(dt,dd)});card.append(metrics);return card
+    }
+    async function load(){
+      try{const response=await fetch(registryUrl,{cache:"no-store"});if(!response.ok)throw new Error("registry HTTP "+response.status);const registry=await response.json(),profiles=registry.characters;policyElement.textContent=registry.algorithmVersion+" · "+profiles.length+" formal characters";const rosterPass=registry.rosterStatus==="pass";statusElement.textContent=rosterPass?"roster pass":"roster fail";statusElement.className="status-badge "+(rosterPass?"is-pass":"is-fail");profiles.forEach((profile)=>rosterElement.append(renderProfile(profile)));drawBoard(profiles)}
+      catch(error){errorElement.hidden=false;errorElement.textContent="無法載入 generated optical registry："+error.message;statusElement.textContent="fail";statusElement.className="status-badge is-fail"}
+    }
+    load();
+  </script>
+</body>
+</html>

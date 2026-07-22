@@ -36,15 +36,42 @@
       "atlasId": "black-pawn-actions-v1",
       "kind": "action",
       "path": "public/characters/black-pawn-fullbody-actions-v1.png",
-      "grid": { "columns": 4, "rows": 4 },
-      "cell": { "width": 384, "height": 384 },
+      "grid": {
+        "columns": 4,
+        "rows": 4
+      },
+      "cell": {
+        "width": 384,
+        "height": 384
+      },
       "rowContract": [
-        { "row": 0, "name": "idle", "semantic": "待機" },
-        { "row": 1, "name": "walk", "semantic": "走路" },
-        { "row": 2, "name": "attack", "semantic": "攻擊" },
-        { "row": 3, "name": "defeat", "semantic": "被吃" }
+        {
+          "row": 0,
+          "name": "idle",
+          "semantic": "待機"
+        },
+        {
+          "row": 1,
+          "name": "walk",
+          "semantic": "走路"
+        },
+        {
+          "row": 2,
+          "name": "attack",
+          "semantic": "攻擊"
+        },
+        {
+          "row": 3,
+          "name": "defeat",
+          "semantic": "被吃"
+        }
       ],
-      "fps": { "idle": 4.17, "walk": 4.17, "attack": 4.17, "defeat": 4.17 },
+      "fps": {
+        "idle": 4.17,
+        "walk": 4.17,
+        "attack": 4.17,
+        "defeat": 4.17
+      },
       "renderScale": 1.38,
       "anchors": {
         "path": "character-assets/anchors/black-pawn-actions-v1.json",
@@ -55,12 +82,19 @@
         {
           "row": 2,
           "column": 1,
-          "sides": ["left", "right"],
+          "sides": [
+            "left",
+            "right"
+          ],
           "reason": "既有攻擊特效觸及該 cell 左右邊界，但仍在 384×384 cell 內；以逐格明列方式保留已驗收 PNG。"
         }
       ],
       "validation": {
-        "png": { "colorType": 6, "bitDepth": 8, "interlace": 0 },
+        "png": {
+          "colorType": 6,
+          "bitDepth": 8,
+          "interlace": 0
+        },
         "alphaThreshold": 32,
         "contactThreshold": 64,
         "contactBandHeight": 10,
@@ -68,22 +102,59 @@
         "cornerAlphaMax": 0,
         "minOpaquePixels": 1000,
         "anchorTolerance": 0.11,
-        "safeBounds": { "left": 4, "top": 4, "right": 380, "bottom": 370 }
+        "safeBounds": {
+          "left": 4,
+          "top": 4,
+          "right": 380,
+          "bottom": 370
+        }
+      },
+      "runtimeDisplayScale": 1.34,
+      "opticalSizeProfile": {
+        "registryPath": "character-assets/size-profiles/optical-size-profiles-v1.json",
+        "profileId": "black-pawn",
+        "algorithmVersion": "optical-normalizer-v1",
+        "registryDigest": "99b702464e0e30a40a3f4dc1e96791437e4adb28fb643b8c5c967bfaaf338258"
       }
     },
     {
       "atlasId": "black-pawn-directional-walk-v1",
       "kind": "directional_walk",
       "path": "public/characters/black-pawn-directional-walk-v1.png",
-      "grid": { "columns": 4, "rows": 4 },
-      "cell": { "width": 384, "height": 384 },
+      "grid": {
+        "columns": 4,
+        "rows": 4
+      },
+      "cell": {
+        "width": 384,
+        "height": 384
+      },
       "rowContract": [
-        { "row": 0, "name": "down", "semantic": "畫面向下／正面" },
-        { "row": 1, "name": "up", "semantic": "畫面向上／背面" },
-        { "row": 2, "name": "left", "semantic": "畫面向左／左側面" },
-        { "row": 3, "name": "right", "semantic": "畫面向右／右側面" }
+        {
+          "row": 0,
+          "name": "down",
+          "semantic": "畫面向下／正面"
+        },
+        {
+          "row": 1,
+          "name": "up",
+          "semantic": "畫面向上／背面"
+        },
+        {
+          "row": 2,
+          "name": "left",
+          "semantic": "畫面向左／左側面"
+        },
+        {
+          "row": 3,
+          "name": "right",
+          "semantic": "畫面向右／右側面"
+        }
       ],
-      "fps": { "idle": 4.17, "walk": 9.52 },
+      "fps": {
+        "idle": 4.17,
+        "walk": 9.52
+      },
       "renderScale": 1.34,
       "anchors": {
         "path": "character-assets/anchors/black-pawn-directional-walk-v1.json",
@@ -92,7 +163,11 @@
       },
       "edgeContactAllowances": [],
       "validation": {
-        "png": { "colorType": 6, "bitDepth": 8, "interlace": 0 },
+        "png": {
+          "colorType": 6,
+          "bitDepth": 8,
+          "interlace": 0
+        },
         "alphaThreshold": 32,
         "contactThreshold": 64,
         "contactBandHeight": 10,
@@ -100,7 +175,12 @@
         "cornerAlphaMax": 0,
         "minOpaquePixels": 1000,
         "anchorTolerance": 0.11,
-        "safeBounds": { "left": 4, "top": 4, "right": 380, "bottom": 370 }
+        "safeBounds": {
+          "left": 4,
+          "top": 4,
+          "right": 380,
+          "bottom": 370
+        }
       }
     }
   ],

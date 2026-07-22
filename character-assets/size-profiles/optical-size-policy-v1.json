@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0.0",
+  "algorithmVersion": "optical-normalizer-v1",
+  "reference": {
+    "characterId": "black-pawn",
+    "atlasId": "black-pawn-actions-v1",
+    "runtimeDisplayScale": 1.34
+  },
+  "measurement": {
+    "alphaThreshold": 32,
+    "contactThreshold": 64,
+    "contactBandHeight": 10,
+    "coreWindowHalfWidthCell": 0.1875,
+    "trimFraction": 0.1,
+    "weights": {
+      "footToTopHeight": 0.25,
+      "anchorCenteredCoreWidth": 0.2,
+      "anchorCenteredCoreArea": 0.55
+    }
+  },
+  "tolerance": {
+    "normalizedHeight": 0.22,
+    "normalizedWidth": 0.25,
+    "normalizedArea": 0.35,
+    "anchorPx": 0.75,
+    "coreOverlapPx": 0
+  }
+}

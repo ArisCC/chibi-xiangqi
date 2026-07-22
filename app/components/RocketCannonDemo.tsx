@@ -15,6 +15,11 @@ import {
   getRocketPoseRotation,
   getRocketTravelDirection,
 } from "./rocketCannonTrajectory.js";
+import {
+  BLACK_PAWN_OPTICAL_PROFILE,
+  getOpticalAtlasUrl,
+  getOpticalFrame,
+} from "./opticalCharacterProfiles.js";
 
 type Point = { x: number; y: number };
 type ScenarioId = "legal" | "no-screen" | "double-screen";
@@ -29,7 +34,7 @@ const BOARD_COLUMNS = 9;
 const BOARD_ROWS = 10;
 const ROCKET_SRC = "/prototypes/rocket-cannon-v1/rocket-cannon-poses-v1.png";
 const ROCKET_SETTLED_SRC = "/prototypes/rocket-cannon-v1/rocket-cannon-settled-v1.png";
-const BLACK_PAWN_SRC = "/characters/black-pawn-fullbody-actions-v1.png";
+const BLACK_PAWN_SRC = getOpticalAtlasUrl(BLACK_PAWN_OPTICAL_PROFILE);
 const TARGET = { x: 1, y: 7 } as const;
 const ATTACKER = { x: 4, y: 7 } as const;
 const FRONT_PAWN = { x: 3, y: 7 } as const;
@@ -91,7 +96,7 @@ const POSE_ANCHORS = [
   { x: 238, y: 455 },
   { x: 234, y: 700 },
 ] as const;
-const BLACK_ANCHOR = { x: 223.5, y: 369 };
+const BLACK_PAWN_FRAME = getOpticalFrame(BLACK_PAWN_OPTICAL_PROFILE, 0, 0);
 
 function easeInOut(value: number) {
   const t = Math.max(0, Math.min(1, value));
@@ -205,13 +210,13 @@ function drawPointHighlight(ctx: CanvasRenderingContext2D, point: Point, board: 
 
 function drawBlackPawn(ctx: CanvasRenderingContext2D, image: HTMLImageElement | null, point: Point, board: ReturnType<typeof drawBoard>, alpha: number, scale: number) {
   const center = board.pointToCanvas(point);
-  const size = board.cell * 1.34 * scale;
-  const x = center.x - (BLACK_ANCHOR.x / 384) * size;
-  const y = center.y - (BLACK_ANCHOR.y / 384) * size;
+  const size = board.cell * BLACK_PAWN_OPTICAL_PROFILE.recommendedRuntimeDisplayScale * scale;
+  const x = center.x - (BLACK_PAWN_FRAME.anchor.x / BLACK_PAWN_OPTICAL_PROFILE.cell.width) * size;
+  const y = center.y - (BLACK_PAWN_FRAME.anchor.y / BLACK_PAWN_OPTICAL_PROFILE.cell.height) * size;
   ctx.save();
   ctx.globalAlpha = alpha;
   if (image?.complete && image.naturalWidth > 0) {
-    ctx.drawImage(image, 0, 0, 384, 384, x, y, size, size);
+    ctx.drawImage(image, 0, 0, BLACK_PAWN_OPTICAL_PROFILE.cell.width, BLACK_PAWN_OPTICAL_PROFILE.cell.height, x, y, size, size);
   } else {
     ctx.fillStyle = "#34405d";
     ctx.font = `900 ${Math.max(15, board.cell * 0.44)}px Arial, 'PingFang TC', sans-serif`;

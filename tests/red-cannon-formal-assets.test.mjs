@@ -18,6 +18,7 @@ import {
 const atlasPath = "public/characters/red-cannon-fullbody-actions-v1.png";
 const manifestPath = "character-assets/manifests/red-cannon.json";
 const anchorsPath = "character-assets/anchors/red-cannon-actions-v1.json";
+const opticalRegistryPath = "character-assets/size-profiles/optical-size-profiles-v1.json";
 
 function readJson(path) {
   return JSON.parse(fs.readFileSync(path, "utf8"));
@@ -54,7 +55,12 @@ test("manifest preserves the existing action-row and frame-grid contract", () =>
     atlas.renderScale,
     deriveAtlasRenderScale(TARGET_BODY_HEIGHT_CELLS, CANONICAL_BODY_HEIGHT_PX, 384),
   );
-  assert.equal(atlas.runtimeDisplayScale, 1.28);
+  const registry = readJson(opticalRegistryPath);
+  const profile = registry.characters.find((candidate) => candidate.characterId === "red-cannon");
+  assert.ok(profile, "red cannon must have a generated optical profile");
+  assert.equal(atlas.runtimeDisplayScale, profile.recommendedRuntimeDisplayScale);
+  assert.ok(Math.abs(profile.recommendedRuntimeDisplayScale - 1.28) <= 0.015);
+  assert.equal(atlas.opticalSizeProfile.profileId, profile.characterId);
   assert.ok(atlas.runtimeDisplayScale < atlas.renderScale, "runtime optical calibration must not inflate the measured atlas");
 });
 
@@ -160,9 +166,11 @@ test("source-facing-left red cannon mirror is derived from AnimationCommand dire
 
 test("CannonPlayground uses formal red cannon action atlas and never prototype cannon assets", () => {
   const source = fs.readFileSync("app/components/CannonPlayground.tsx", "utf8");
-  assert.match(source, /red-cannon-fullbody-actions-v1\.png/);
+  assert.match(source, /RED_CANNON_OPTICAL_PROFILE/);
+  assert.match(source, /getOpticalAtlasUrl\(RED_CANNON_OPTICAL_PROFILE\)/);
   assert.doesNotMatch(source, /rocket-cannon-(poses|settled)-v1\.png/);
   assert.match(source, /getRedCannonFacing\(.*command\.direction/s);
   assert.match(source, /getRedCannonActionFrame\("attack"/);
-  assert.match(source, /runtimeDisplayScale \?\? RED_CANNON_ATLAS\.renderScale/);
+  assert.match(source, /RED_CANNON_OPTICAL_PROFILE\.recommendedRuntimeDisplayScale/);
+  assert.match(source, /BLACK_PAWN_OPTICAL_PROFILE\.recommendedRuntimeDisplayScale/);
 });

@@ -36,15 +36,42 @@
       "atlasId": "red-commander-actions-v4",
       "kind": "action",
       "path": "public/characters/red-commander-fullbody-actions-v4.png",
-      "grid": { "columns": 4, "rows": 4 },
-      "cell": { "width": 384, "height": 384 },
+      "grid": {
+        "columns": 4,
+        "rows": 4
+      },
+      "cell": {
+        "width": 384,
+        "height": 384
+      },
       "rowContract": [
-        { "row": 0, "name": "idle", "semantic": "待機" },
-        { "row": 1, "name": "walk", "semantic": "走路" },
-        { "row": 2, "name": "attack", "semantic": "攻擊" },
-        { "row": 3, "name": "defeat", "semantic": "被吃" }
+        {
+          "row": 0,
+          "name": "idle",
+          "semantic": "待機"
+        },
+        {
+          "row": 1,
+          "name": "walk",
+          "semantic": "走路"
+        },
+        {
+          "row": 2,
+          "name": "attack",
+          "semantic": "攻擊"
+        },
+        {
+          "row": 3,
+          "name": "defeat",
+          "semantic": "被吃"
+        }
       ],
-      "fps": { "idle": 4, "walk": 7, "attack": 5, "defeat": 3.5 },
+      "fps": {
+        "idle": 4,
+        "walk": 7,
+        "attack": 5,
+        "defeat": 3.5
+      },
       "renderScale": 1.56,
       "anchors": {
         "path": "character-assets/anchors/red-commander-actions-v4.json",
@@ -53,7 +80,11 @@
       },
       "edgeContactAllowances": [],
       "validation": {
-        "png": { "colorType": 6, "bitDepth": 8, "interlace": 0 },
+        "png": {
+          "colorType": 6,
+          "bitDepth": 8,
+          "interlace": 0
+        },
         "alphaThreshold": 32,
         "contactThreshold": 64,
         "contactBandHeight": 10,
@@ -61,22 +92,59 @@
         "cornerAlphaMax": 0,
         "minOpaquePixels": 1000,
         "anchorTolerance": 0.11,
-        "safeBounds": { "left": 4, "top": 4, "right": 380, "bottom": 370 }
+        "safeBounds": {
+          "left": 4,
+          "top": 4,
+          "right": 380,
+          "bottom": 370
+        }
+      },
+      "runtimeDisplayScale": 1.55109,
+      "opticalSizeProfile": {
+        "registryPath": "character-assets/size-profiles/optical-size-profiles-v1.json",
+        "profileId": "red-commander",
+        "algorithmVersion": "optical-normalizer-v1",
+        "registryDigest": "99b702464e0e30a40a3f4dc1e96791437e4adb28fb643b8c5c967bfaaf338258"
       }
     },
     {
       "atlasId": "red-commander-directional-walk-v1",
       "kind": "directional_walk",
       "path": "public/characters/red-commander-directional-walk-v1.png",
-      "grid": { "columns": 4, "rows": 4 },
-      "cell": { "width": 384, "height": 384 },
+      "grid": {
+        "columns": 4,
+        "rows": 4
+      },
+      "cell": {
+        "width": 384,
+        "height": 384
+      },
       "rowContract": [
-        { "row": 0, "name": "down", "semantic": "畫面向下／正面" },
-        { "row": 1, "name": "up", "semantic": "畫面向上／背面" },
-        { "row": 2, "name": "left", "semantic": "畫面向左／左側面" },
-        { "row": 3, "name": "right", "semantic": "畫面向右／右側面" }
+        {
+          "row": 0,
+          "name": "down",
+          "semantic": "畫面向下／正面"
+        },
+        {
+          "row": 1,
+          "name": "up",
+          "semantic": "畫面向上／背面"
+        },
+        {
+          "row": 2,
+          "name": "left",
+          "semantic": "畫面向左／左側面"
+        },
+        {
+          "row": 3,
+          "name": "right",
+          "semantic": "畫面向右／右側面"
+        }
       ],
-      "fps": { "idle": 3.85, "walk": 9.52 },
+      "fps": {
+        "idle": 3.85,
+        "walk": 9.52
+      },
       "renderScale": 1.5,
       "anchors": {
         "path": "character-assets/anchors/red-commander-directional-walk-v1.json",
@@ -85,7 +153,11 @@
       },
       "edgeContactAllowances": [],
       "validation": {
-        "png": { "colorType": 6, "bitDepth": 8, "interlace": 0 },
+        "png": {
+          "colorType": 6,
+          "bitDepth": 8,
+          "interlace": 0
+        },
         "alphaThreshold": 32,
         "contactThreshold": 64,
         "contactBandHeight": 10,
@@ -93,7 +165,12 @@
         "cornerAlphaMax": 0,
         "minOpaquePixels": 1000,
         "anchorTolerance": 0.11,
-        "safeBounds": { "left": 4, "top": 4, "right": 380, "bottom": 370 }
+        "safeBounds": {
+          "left": 4,
+          "top": 4,
+          "right": 380,
+          "bottom": 370
+        }
       }
     }
   ],

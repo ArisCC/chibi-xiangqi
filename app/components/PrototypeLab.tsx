@@ -21,6 +21,7 @@ export function PrototypeLab() {
           <button type="button" className={view === "rocket" ? "is-active" : ""} aria-pressed={view === "rocket"} onClick={() => setView("rocket")}>火箭炮吃子</button>
           <button type="button" className={view === "playable" ? "is-active" : ""} aria-pressed={view === "playable"} onClick={() => setView("playable")}>可玩炮局</button>
         </div>
+        <a className="prototype-review-link" href="/reviews/character-size-normalizer-v1.html?v=optical-normalizer-v1">角色尺寸標準化 review</a>
       </nav>
       {view === "playable" ? <CannonPlayground /> : view === "direction" ? <DirectionRulesDemo /> : view === "capture" ? <ChessBoardDemo /> : <RocketCannonDemo />}
     </div>

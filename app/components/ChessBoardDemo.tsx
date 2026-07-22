@@ -1,6 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import {
+  BLACK_PAWN_OPTICAL_PROFILE,
+  getOpticalAtlasUrl,
+  getOpticalFrame,
+  RED_COMMANDER_OPTICAL_PROFILE,
+} from "./opticalCharacterProfiles.js";
 
 type Point = { x: number; y: number };
 type DemoStatus = "awaitMove" | "moving" | "awaitCapture" | "attacking" | "complete";
@@ -13,68 +19,24 @@ type Animation = {
   to: Point;
 };
 
-const FULLBODY_SRC = "/characters/red-commander-fullbody-actions-v4.png";
-const BLACK_PAWN_SRC = "/characters/black-pawn-fullbody-actions-v1.png";
+const FULLBODY_SRC = getOpticalAtlasUrl(RED_COMMANDER_OPTICAL_PROFILE);
+const BLACK_PAWN_SRC = getOpticalAtlasUrl(BLACK_PAWN_OPTICAL_PROFILE);
 const CELL_SIZE = 384;
 const ATLAS_BASELINE_Y = 370;
 const BOARD_COLUMNS = 9;
 const BOARD_ROWS = 10;
 
-// 每格人物的 alpha 腳底支撐點不完全相同；這些座標由 v4 圖集的最底
-// 10px contact band 實測取得，必須以各幀支撐點而非共同中心對齊交點。
-const ATLAS_CONTACT_ANCHORS: Record<number, ReadonlyArray<Point>> = {
-  0: [
-    { x: 246.1, y: 368 },
-    { x: 233.8, y: 368 },
-    { x: 205.1, y: 369 },
-    { x: 169.3, y: 369 },
-  ],
-  1: [
-    { x: 222.8, y: 365 },
-    { x: 185.5, y: 366 },
-    { x: 176.0, y: 369 },
-    { x: 148.9, y: 367 },
-  ],
-  2: [
-    { x: 231.8, y: 364 },
-    { x: 202.3, y: 362 },
-    { x: 172.9, y: 367 },
-    { x: 187.7, y: 369 },
-  ],
-  3: [
-    { x: 226.1, y: 348 },
-    { x: 186.7, y: 349 },
-    { x: 124.5, y: 369 },
-    { x: 192.4, y: 358 },
-  ],
-};
+function getAnchorGrid(profile: { grid: { rows: number; columns: number } }) {
+  return Object.fromEntries(
+    Array.from({ length: profile.grid.rows }, (_, row) => [
+      row,
+      Array.from({ length: profile.grid.columns }, (_, column) => getOpticalFrame(profile, row, column).anchor),
+    ]),
+  ) as Record<number, ReadonlyArray<Point>>;
+}
 
-const BLACK_CONTACT_ANCHORS: Record<number, ReadonlyArray<Point>> = {
-  0: [
-    { x: 223.5, y: 369 },
-    { x: 223.6, y: 369 },
-    { x: 224.7, y: 369 },
-    { x: 221.2, y: 369 },
-  ],
-  1: [
-    { x: 175.0, y: 369 },
-    { x: 184.2, y: 369 },
-    { x: 176.8, y: 369 },
-    { x: 191.5, y: 369 },
-  ],
-  2: [
-    { x: 171.9, y: 369 },
-    { x: 185.4, y: 368 },
-    { x: 240.8, y: 369 },
-    { x: 223.1, y: 369 },
-  ],
-  3: [
-    { x: 196.4, y: 369 },
-    { x: 195.4, y: 369 },
-    { x: 185.5, y: 369 },
-    { x: 245.4, y: 368 },
-  ],
-};
+const ATLAS_CONTACT_ANCHORS = getAnchorGrid(RED_COMMANDER_OPTICAL_PROFILE);
+const BLACK_CONTACT_ANCHORS = getAnchorGrid(BLACK_PAWN_OPTICAL_PROFILE);
 
 const STATUS_LABELS: Record<DemoStatus, string> = {
   awaitMove: "等待第一步",
@@ -238,7 +200,7 @@ function drawCommander(
   alpha = 1,
 ) {
   const center = board.pointToCanvas(point);
-  const size = board.cell * 1.56;
+  const size = board.cell * RED_COMMANDER_OPTICAL_PROFILE.recommendedRuntimeDisplayScale;
   const anchor = ATLAS_CONTACT_ANCHORS[row]?.[frame] ?? { x: CELL_SIZE / 2, y: ATLAS_BASELINE_Y };
   const destinationX = center.x - (anchor.x / CELL_SIZE) * size;
   const destinationY = center.y - (anchor.y / CELL_SIZE) * size;
@@ -274,7 +236,7 @@ function drawBlackCommander(
   scale = 1,
 ) {
   const center = board.pointToCanvas(point);
-  const size = board.cell * 1.38 * scale;
+  const size = board.cell * BLACK_PAWN_OPTICAL_PROFILE.recommendedRuntimeDisplayScale * scale;
   const anchor = BLACK_CONTACT_ANCHORS[row]?.[frame] ?? { x: CELL_SIZE / 2, y: ATLAS_BASELINE_Y };
   const destinationX = center.x - (anchor.x / CELL_SIZE) * size;
   const destinationY = center.y - (anchor.y / CELL_SIZE) * size;

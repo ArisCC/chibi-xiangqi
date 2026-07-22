@@ -1,6 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import {
+  BLACK_PAWN_OPTICAL_PROFILE,
+  getOpticalAtlasUrl,
+  getOpticalFrame,
+  RED_COMMANDER_OPTICAL_PROFILE,
+} from "./opticalCharacterProfiles.js";
 
 type Point = { x: number; y: number };
 type Piece = "red" | "black";
@@ -14,8 +20,8 @@ const CELL_SIZE = 384;
 const ATLAS_BASELINE_Y = 370;
 const BOARD_COLUMNS = 9;
 const BOARD_ROWS = 10;
-const RED_ACTION_SRC = "/characters/red-commander-fullbody-actions-v4.png";
-const BLACK_ACTION_SRC = "/characters/black-pawn-fullbody-actions-v1.png";
+const RED_ACTION_SRC = getOpticalAtlasUrl(RED_COMMANDER_OPTICAL_PROFILE);
+const BLACK_ACTION_SRC = getOpticalAtlasUrl(BLACK_PAWN_OPTICAL_PROFILE);
 const RED_DIRECTION_SRC = "/characters/red-commander-directional-walk-v1.png";
 const BLACK_DIRECTION_SRC = "/characters/black-pawn-directional-walk-v1.png";
 
@@ -43,10 +49,10 @@ const DIRECTION_LABEL: Record<Piece, Record<Direction, string>> = {
 };
 
 const RED_ACTION_ANCHORS: Record<number, ReadonlyArray<Point>> = {
-  0: [{ x: 246.1, y: 368 }, { x: 233.8, y: 368 }, { x: 205.1, y: 369 }, { x: 169.3, y: 369 }],
+  0: Array.from({ length: 4 }, (_, column) => getOpticalFrame(RED_COMMANDER_OPTICAL_PROFILE, 0, column).anchor),
 };
 const BLACK_ACTION_ANCHORS: Record<number, ReadonlyArray<Point>> = {
-  0: [{ x: 223.5, y: 369 }, { x: 223.6, y: 369 }, { x: 224.7, y: 369 }, { x: 221.2, y: 369 }],
+  0: Array.from({ length: 4 }, (_, column) => getOpticalFrame(BLACK_PAWN_OPTICAL_PROFILE, 0, column).anchor),
 };
 const RED_DIRECTION_ANCHORS: Record<number, ReadonlyArray<Point>> = {
   0: [{ x: 170.5, y: 368 }, { x: 162.2, y: 369 }, { x: 173.4, y: 369 }, { x: 169.6, y: 369 }],
@@ -319,7 +325,17 @@ export function DirectionRulesDemo() {
       const anchors = animationRef.current
         ? activePiece === "red" ? RED_DIRECTION_ANCHORS : BLACK_DIRECTION_ANCHORS
         : activePiece === "red" ? RED_ACTION_ANCHORS : BLACK_ACTION_ANCHORS;
-      drawAtlasSprite(ctx, image, drawPoint, frame, row, board, anchors, activePiece === "red" ? 1.5 : 1.34, activePiece === "red" ? "帥" : "卒");
+      drawAtlasSprite(
+        ctx,
+        image,
+        drawPoint,
+        frame,
+        row,
+        board,
+        anchors,
+        activePiece === "red" ? RED_COMMANDER_OPTICAL_PROFILE.recommendedRuntimeDisplayScale : BLACK_PAWN_OPTICAL_PROFILE.recommendedRuntimeDisplayScale,
+        activePiece === "red" ? "帥" : "卒",
+      );
     };
     renderRef.current = render;
     render(performance.now());
