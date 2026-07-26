@@ -22,7 +22,7 @@ This starter does not use `wrangler.jsonc`.
 - `app/domain/xiangqiAi.js`: deterministic bounded alpha-beta/minimax.
 - `app/components/XiangqiGame.tsx`: single-player, online room UI, legal-target controls and animation lifecycle.
 - `app/onlineRoom/`: versioned polling room service, reconnect auth, D1 store and full-engine adapter.
-- `.openai/hosting.json`: existing project plus D1 logical binding `DB`; apply `drizzle/0000_online_room.sql` before production room use.
+- `.openai/hosting.json`: existing project plus D1 logical binding `DB`; apply all ordered migrations in `drizzle/` before production room use.
 - `character-assets/manifests/`, `character-assets/anchors/`, `character-assets/size-profiles/`: 14-role formal roster contract.
 - `app/domain/directionRenderContract.js`: one `AnimationCommand.from/to` direction resolver; horizontal mirror is anchor-centered and rear effects oppose the target.
 

@@ -1,5 +1,5 @@
 export type RoomSide = "red" | "black";
-export type RoomStatus = "waiting" | "active" | "finished";
+export type RoomStatus = "waiting" | "rolling" | "active" | "finished";
 
 export type OnlineRoomSnapshot<State = unknown, Action = unknown> = {
   code: string;
@@ -8,8 +8,16 @@ export type OnlineRoomSnapshot<State = unknown, Action = unknown> = {
   version: number;
   currentTurn: RoomSide;
   state: State;
-  players: Array<{ side: RoomSide; joinedAt: string }>;
-  you: { side: RoomSide } | null;
+  players: Array<{ side: RoomSide | null; joinedAt: string }>;
+  you: { side: RoomSide | null } | null;
+  openingRoll: {
+    round: number;
+    yourRoll: number | null;
+    opponentRoll: number | null;
+    tied: boolean;
+    red: number | null;
+    black: number | null;
+  } | null;
   rematch: { red: boolean; black: boolean };
   actions: Array<{
     version: number;
@@ -24,7 +32,7 @@ export type OnlineRoomSnapshot<State = unknown, Action = unknown> = {
 
 export type RoomResponse<State = unknown, Action = unknown> = {
   room: OnlineRoomSnapshot<State, Action>;
-  player?: { side: RoomSide; reconnectToken: string };
+  player?: { side: RoomSide | null; reconnectToken: string };
   duplicate?: boolean;
   started?: boolean;
   changed?: boolean;
@@ -102,6 +110,11 @@ export class OnlineRoomClient<State = unknown, Action = unknown> {
       method: "POST",
       body: JSON.stringify({ expectedVersion, actionId, action }),
     });
+    return (await response.json()) as RoomResponse<State, Action>;
+  }
+
+  async rollOpeningDie(code: string): Promise<RoomResponse<State, Action>> {
+    const response = await this.request(`/${encodeURIComponent(code)}/roll`, { method: "POST" });
     return (await response.json()) as RoomResponse<State, Action>;
   }
 

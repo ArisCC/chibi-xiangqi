@@ -8,6 +8,13 @@
       "when": 1784728800000,
       "tag": "0000_online_room",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1785067200000,
+      "tag": "0001_opening_roll",
+      "breakpoints": true
     }
   ]
 }

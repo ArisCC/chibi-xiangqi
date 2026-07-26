@@ -56,6 +56,6 @@
 
 **HotseatMode**：`hotseat` 模式由同一裝置上的紅黑雙方輪流操作，完全共用 engine legal Action／apply／AnimationCommand；不啟動 AI，終局以「紅方勝／黑方勝」共享裝置視角呈現。
 
-**OnlineRoom**：`online` 模式使用 `app/onlineRoom/engineAdapter.js` 的 full-engine adapter；D1 使用 `.openai/hosting.json` 的 `DB` binding、`drizzle/0000_online_room.sql` schema。邀請 URL 只允許 `room` code，reconnect credential 只由 request header 傳輸並保存在各分頁 `sessionStorage`，server 仍只保存 token hash。snapshot controller 拒絕版本倒退／重播，單一 unseen move 保留 target 至動畫 commit；rematch 必須紅黑雙方同意。Vinext local 沒有 D1 時只用 module-local MemoryRoomStore 供隔離 browser context QA；production 仍只走 D1。Sites access 維持 owner-only。
+**OnlineRoom**：`online` 模式使用 `app/onlineRoom/engineAdapter.js` 的 full-engine adapter；D1 使用 `.openai/hosting.json` 的 `DB` binding 與 `drizzle/` migrations。第二位玩家加入後，房間先進入 `rolling`：兩個 reconnect identity 必須各自呼叫一次 server-authoritative 擲骰 endpoint，雙方都擲完且不同點才將高點玩家原子性指派為紅方；平手會開下一輪並要求雙方各自再按一次。後續 rematch 必須紅黑雙方同意，reset transaction 同時交換兩個 player side，新的紅方先手。邀請 URL 只允許 `room` code，reconnect credential 只由 request header 傳輸並保存在各分頁 `sessionStorage`，server 仍只保存 token hash。snapshot controller 拒絕版本倒退／重播，單一 unseen move保留 target 至動畫 commit。Vinext local 沒有 D1 時只用 module-local MemoryRoomStore 供隔離 browser context QA；production 仍只走 D1。Sites access 維持 owner-only。
 
 **PredeployGate**：`npm run validate:character-assets` 會跑完整 14/14 roster validator、optical registry check、direction matrix gate；`npm run test:direction-render` 另外 table-drive walk/action 四正交方向，防止新增角色把 backward-facing attack 帶回 production。

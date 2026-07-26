@@ -54,13 +54,14 @@ result without advancing the version twice.
 
 ## Routes
 
-- `POST /api/rooms` — create a six-character room; creator receives red.
-- `POST /api/rooms/:code/join` — join as black, or reconnect with the same token.
+- `POST /api/rooms` — create a six-character room; no side is assigned until both players roll.
+- `POST /api/rooms/:code/join` — join the opening-roll stage, or reconnect with the same token.
+- `POST /api/rooms/:code/roll` — authenticated player rolls once for the current opening round; the server assigns red to the higher roller after both rolls, and ties require both players to roll again.
 - `GET /api/rooms/:code` — authenticated snapshot and events after
   `?afterVersion=n`; `/state` is an equivalent explicit polling endpoint.
 - `POST /api/rooms/:code/move` — `{ expectedVersion, actionId, action }`.
 - `POST /api/rooms/:code/rematch` — each side requests; reset starts only
-  after both sides request.
+  after both sides request and atomically swaps their red/black assignments.
 
 Send the reconnect token in `x-room-reconnect-token` (or an Authorization
 Bearer header). The server returns it only at create/join and stores only a
@@ -69,8 +70,8 @@ SHA-256 hash. It never writes the plaintext token to D1, action JSON, or logs.
 ## D1 and access policy
 
 `.openai/hosting.json` declares the logical `DB` binding. The generated
-`drizzle/` migration creates `online_rooms`, `online_room_players`, and
-`online_room_actions`; apply that migration to the Sites D1 database before
+The ordered `drizzle/` migrations create the room tables and opening-roll state;
+apply every migration to the Sites D1 database before
 using the API. No secret or credential is persisted.
 
 Deployment remains owner-only/private until Aris explicitly approves a public

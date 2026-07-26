@@ -14,6 +14,15 @@ function randomId(prefix) {
   return `${prefix}_${generateReconnectToken().slice(0, 24)}`;
 }
 
+function secureDieRoll() {
+  if (!globalThis.crypto?.getRandomValues) {
+    throw new OnlineRoomError("RANDOM_UNAVAILABLE", "Secure randomness is required for the opening roll.", 503);
+  }
+  const bytes = new Uint8Array(1);
+  do globalThis.crypto.getRandomValues(bytes); while (bytes[0] >= 252);
+  return (bytes[0] % 6) + 1;
+}
+
 function copy(value) {
   return value === undefined ? undefined : JSON.parse(JSON.stringify(value));
 }
@@ -77,8 +86,8 @@ function normalizeApplyResult(result) {
   return { state: copy(result.state), nextTurn: result.nextTurn, status };
 }
 
-function playerView(player) {
-  return { side: player.side, joinedAt: player.createdAt };
+function playerView(player, revealSide) {
+  return { side: revealSide ? player.side : null, joinedAt: player.createdAt };
 }
 
 function actionView(action) {
@@ -92,7 +101,34 @@ function actionView(action) {
   };
 }
 
-function roomView(room, players, actions, selfSide) {
+function parseOpeningRoll(room) {
+  if (!room.openingRollJson) return null;
+  const value = fromJson(room.openingRollJson, "opening_roll_json");
+  if (!value || typeof value !== "object" || !Number.isInteger(value.round) || !value.rolls || typeof value.rolls !== "object") {
+    throw new OnlineRoomError("CORRUPT_ROOM_STATE", "opening_roll_json is invalid.", 500);
+  }
+  return value;
+}
+
+function openingRollView(room, players, selfPlayer) {
+  const roll = parseOpeningRoll(room);
+  if (!roll || !selfPlayer) return null;
+  const opponent = players.find((candidate) => candidate.id !== selfPlayer.id) ?? null;
+  const resolved = room.status === "active" || room.status === "finished";
+  const redPlayer = resolved ? players.find((candidate) => candidate.side === "red") : null;
+  const blackPlayer = resolved ? players.find((candidate) => candidate.side === "black") : null;
+  return {
+    round: roll.round,
+    yourRoll: roll.rolls[selfPlayer.id] ?? null,
+    opponentRoll: opponent ? roll.rolls[opponent.id] ?? null : null,
+    tied: Boolean(roll.tied),
+    red: redPlayer ? roll.rolls[redPlayer.id] ?? null : null,
+    black: blackPlayer ? roll.rolls[blackPlayer.id] ?? null : null,
+  };
+}
+
+function roomView(room, players, actions, selfPlayer) {
+  const revealSide = room.status === "active" || room.status === "finished";
   return {
     code: room.code,
     status: room.status,
@@ -100,8 +136,9 @@ function roomView(room, players, actions, selfSide) {
     version: room.version,
     currentTurn: room.currentTurn,
     state: fromJson(room.stateJson, "state_json"),
-    players: players.map(playerView),
-    you: selfSide ? { side: selfSide } : null,
+    players: players.map((player) => playerView(player, revealSide)),
+    you: selfPlayer ? { side: revealSide ? selfPlayer.side : null } : null,
+    openingRoll: openingRollView(room, players, selfPlayer),
     rematch: {
       red: Boolean(room.rematchRed),
       black: Boolean(room.rematchBlack),
@@ -111,10 +148,10 @@ function roomView(room, players, actions, selfSide) {
   };
 }
 
-function duplicateResult(room, players, action, selfSide) {
+function duplicateResult(room, players, action, selfPlayer) {
   return {
     duplicate: true,
-    room: roomView(room, players, [action], selfSide),
+    room: roomView(room, players, [action], selfPlayer),
     acceptedAction: actionView(action),
   };
 }
@@ -131,6 +168,7 @@ export function createOnlineRoomService({
   generateCode = generateRoomCode,
   generateToken = generateReconnectToken,
   id = randomId,
+  rollDie = secureDieRoll,
 }) {
   if (!store) throw new TypeError("A room store is required.");
 
@@ -180,14 +218,15 @@ export function createOnlineRoomService({
       stateJson,
       rematchRed: false,
       rematchBlack: false,
+      openingRollJson: null,
       createdAt,
       updatedAt: createdAt,
     };
     const player = { id: id("player"), roomId, side: "red", tokenHash, createdAt };
     await store.createRoom(room, player);
     return {
-      room: roomView(room, [player], [], "red"),
-      player: { side: "red", reconnectToken },
+      room: roomView(room, [player], [], player),
+      player: { side: null, reconnectToken },
     };
   }
 
@@ -198,8 +237,8 @@ export function createOnlineRoomService({
       const players = await store.listPlayers(room.id);
       const actions = await store.listActionsAfter(room.id, -1);
       return {
-        room: roomView(room, players, actions, existingPlayer.side),
-        player: { side: existingPlayer.side, reconnectToken },
+        room: roomView(room, players, actions, existingPlayer),
+        player: { side: room.status === "active" || room.status === "finished" ? existingPlayer.side : null, reconnectToken },
         reconnected: true,
       };
     }
@@ -211,7 +250,8 @@ export function createOnlineRoomService({
     const token = generateToken();
     const tokenHash = await hashReconnectToken(token);
     const player = { id: id("player"), roomId: room.id, side: "black", tokenHash, createdAt: now() };
-    const updatedRoom = await store.addPlayer(room.id, player);
+    const openingRollJson = toJson({ round: 1, rolls: {}, tied: false }, "Opening roll state");
+    const updatedRoom = await store.addPlayer(room.id, player, openingRollJson);
     if (!updatedRoom) {
       const latestRoom = await store.getRoomById(room.id);
       const latestBlack = latestRoom ? await store.getPlayerBySide(room.id, "black") : null;
@@ -221,8 +261,8 @@ export function createOnlineRoomService({
     const players = await store.listPlayers(room.id);
     const actions = await store.listActionsAfter(room.id, -1);
     return {
-      room: roomView(updatedRoom, players, actions, "black"),
-      player: { side: "black", reconnectToken: token },
+      room: roomView(updatedRoom, players, actions, player),
+      player: { side: null, reconnectToken: token },
       reconnected: false,
     };
   }
@@ -236,7 +276,7 @@ export function createOnlineRoomService({
     const players = await store.listPlayers(room.id);
     const actions = await store.listActionsAfter(room.id, afterVersion);
     return {
-      room: roomView(room, players, actions, player.side),
+      room: roomView(room, players, actions, player),
       changed: room.version > afterVersion,
     };
   }
@@ -259,9 +299,12 @@ export function createOnlineRoomService({
         throw new OnlineRoomError("ACTION_ID_REUSED", "actionId is already bound to another action.", 409);
       }
       const players = await store.listPlayers(room.id);
-      return duplicateResult(room, players, existing, player.side);
+      return duplicateResult(room, players, existing, player);
     }
     if (room.status !== "active") {
+      if (room.status === "rolling") {
+        throw new OnlineRoomError("ROLL_REQUIRED", "Both players must finish the opening roll before moving.", 409);
+      }
       throw new OnlineRoomError(
         room.status === "waiting" ? "ROOM_WAITING" : "ROOM_FINISHED",
         room.status === "waiting" ? "Waiting for the second player to join." : "The game is finished; request a rematch.",
@@ -336,9 +379,68 @@ export function createOnlineRoomService({
     const players = await store.listPlayers(room.id);
     return {
       duplicate: false,
-      room: roomView(committed, players, [actionRecord], player.side),
+      room: roomView(committed, players, [actionRecord], player),
       acceptedAction: actionView(actionRecord),
     };
+  }
+
+  async function rollOpeningDie({ code, reconnectToken }) {
+    for (let attempt = 0; attempt < 4; attempt += 1) {
+      const room = await findRoom(code);
+      const player = await authenticate(room, reconnectToken);
+      if (room.status === "waiting") {
+        throw new OnlineRoomError("ROLL_WAITING", "Wait for the second player before rolling.", 409);
+      }
+      if (room.status === "active" || room.status === "finished") {
+        const players = await store.listPlayers(room.id);
+        return { duplicate: true, room: roomView(room, players, [], player) };
+      }
+      if (room.status !== "rolling") {
+        throw new OnlineRoomError("ROLL_NOT_READY", "The opening roll is not ready.", 409);
+      }
+      const players = await store.listPlayers(room.id);
+      let opening = parseOpeningRoll(room);
+      if (!opening) throw new OnlineRoomError("CORRUPT_ROOM_STATE", "The opening roll is missing.", 500);
+      if (opening.tied) opening = { round: opening.round + 1, rolls: {}, tied: false };
+      if (opening.rolls[player.id] !== undefined) {
+        return { duplicate: true, room: roomView(room, players, [], player) };
+      }
+      const value = Number(rollDie());
+      if (!Number.isInteger(value) || value < 1 || value > 6) {
+        throw new OnlineRoomError("INVALID_DIE_ROLL", "The die roll must be an integer from 1 to 6.", 500);
+      }
+      const nextOpening = {
+        round: opening.round,
+        rolls: { ...opening.rolls, [player.id]: value },
+        tied: false,
+      };
+      const rolledPlayers = players.filter((candidate) => nextOpening.rolls[candidate.id] !== undefined);
+      if (rolledPlayers.length < 2) {
+        const updated = await store.updateOpeningRoll(room.id, room.openingRollJson, toJson(nextOpening, "Opening roll state"));
+        if (!updated) continue;
+        return { duplicate: false, room: roomView(updated, players, [], player) };
+      }
+      const [first, second] = players;
+      if (nextOpening.rolls[first.id] === nextOpening.rolls[second.id]) {
+        nextOpening.tied = true;
+        const updated = await store.updateOpeningRoll(room.id, room.openingRollJson, toJson(nextOpening, "Opening roll state"));
+        if (!updated) continue;
+        return { duplicate: false, room: roomView(updated, players, [], player) };
+      }
+      const redPlayerId = nextOpening.rolls[first.id] > nextOpening.rolls[second.id] ? first.id : second.id;
+      const finalized = await store.finishOpeningRoll({
+        roomId: room.id,
+        expectedOpeningRollJson: room.openingRollJson,
+        openingRollJson: toJson(nextOpening, "Opening roll state"),
+        redPlayerId,
+        updatedAt: now(),
+      });
+      if (!finalized) continue;
+      const finalizedPlayers = await store.listPlayers(room.id);
+      const finalizedSelf = finalizedPlayers.find((candidate) => candidate.id === player.id);
+      return { duplicate: false, room: roomView(finalized, finalizedPlayers, [], finalizedSelf) };
+    }
+    throw new OnlineRoomError("ROLL_RACE", "The opening roll changed; try again.", 409);
   }
 
   async function requestRematch({ code, reconnectToken }) {
@@ -353,7 +455,7 @@ export function createOnlineRoomService({
       const players = await store.listPlayers(room.id);
       return {
         started: false,
-        room: roomView(requestedRoom, players, [], player.side),
+        room: roomView(requestedRoom, players, [], player),
       };
     }
     const gameId = id("game");
@@ -387,16 +489,18 @@ export function createOnlineRoomService({
       const current = await store.getRoomById(room.id);
       if (current?.status === "active" && current.version >= nextVersion) {
         const players = await store.listPlayers(room.id);
-        return { started: true, room: roomView(current, players, [], player.side) };
+        const currentSelf = players.find((candidate) => candidate.id === player.id);
+        return { started: true, room: roomView(current, players, [], currentSelf) };
       }
       throw new OnlineRoomError("REMATCH_RACE", "The rematch changed while it was starting; refresh the room.", 409);
     }
     const players = await store.listPlayers(room.id);
+    const currentSelf = players.find((candidate) => candidate.id === player.id);
     return {
       started: true,
-      room: roomView(committed, players, [resetAction], player.side),
+      room: roomView(committed, players, [resetAction], currentSelf),
     };
   }
 
-  return Object.freeze({ createRoom, joinRoom, getState, move, requestRematch });
+  return Object.freeze({ createRoom, joinRoom, getState, move, rollOpeningDie, requestRematch });
 }

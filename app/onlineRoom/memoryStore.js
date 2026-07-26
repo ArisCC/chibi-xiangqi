@@ -57,15 +57,39 @@ export class MemoryRoomStore {
     return null;
   }
 
-  async addPlayer(roomId, player) {
+  async addPlayer(roomId, player, openingRollJson) {
     const room = this.rooms.get(roomId);
     const hasBlack = [...this.players.values()].some(
       (candidate) => candidate.roomId === roomId && candidate.side === "black",
     );
     if (!room || room.status !== "waiting" || hasBlack) return null;
     this.players.set(player.id, { ...player, roomId });
-    room.status = "active";
+    room.status = "rolling";
+    room.openingRollJson = openingRollJson;
     room.updatedAt = new Date().toISOString();
+    return cloneRoom(room);
+  }
+
+  async updateOpeningRoll(roomId, expectedOpeningRollJson, openingRollJson) {
+    const room = this.rooms.get(roomId);
+    if (!room || room.status !== "rolling" || room.openingRollJson !== expectedOpeningRollJson) return null;
+    room.openingRollJson = openingRollJson;
+    room.updatedAt = new Date().toISOString();
+    return cloneRoom(room);
+  }
+
+  async finishOpeningRoll({ roomId, expectedOpeningRollJson, openingRollJson, redPlayerId, updatedAt }) {
+    const room = this.rooms.get(roomId);
+    if (!room || room.status !== "rolling" || room.openingRollJson !== expectedOpeningRollJson) return null;
+    const players = [...this.players.values()].filter((player) => player.roomId === roomId);
+    const redPlayer = players.find((player) => player.id === redPlayerId);
+    const otherPlayer = players.find((player) => player.id !== redPlayerId);
+    if (!redPlayer || !otherPlayer) return null;
+    redPlayer.side = "red";
+    otherPlayer.side = "black";
+    room.status = "active";
+    room.openingRollJson = openingRollJson;
+    room.updatedAt = updatedAt;
     return cloneRoom(room);
   }
 
@@ -118,6 +142,9 @@ export class MemoryRoomStore {
     ) {
       return null;
     }
+    const players = [...this.players.values()].filter((player) => player.roomId === roomId);
+    if (players.length !== 2) return null;
+    for (const player of players) player.side = player.side === "red" ? "black" : "red";
     this.rooms.set(roomId, { ...room });
     this.actions.set(`${roomId}:${action.version}`, cloneAction(action));
     return cloneRoom(room);

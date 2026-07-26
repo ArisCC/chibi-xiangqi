@@ -1,5 +1,5 @@
 type RoomSide = "red" | "black";
-type RoomStatus = "waiting" | "active" | "finished";
+type RoomStatus = "waiting" | "rolling" | "active" | "finished";
 
 export type StoredRoom = {
   id: string;
@@ -11,6 +11,7 @@ export type StoredRoom = {
   stateJson: string;
   rematchRed: boolean;
   rematchBlack: boolean;
+  openingRollJson: string | null;
   createdAt: string;
   updatedAt: string;
 };
@@ -46,6 +47,7 @@ type RoomRow = {
   state_json: string;
   rematch_red: number;
   rematch_black: number;
+  opening_roll_json: string | null;
   created_at: string;
   updated_at: string;
 };
@@ -88,6 +90,7 @@ function mapRoom(row: RoomRow | null): StoredRoom | null {
     stateJson: row.state_json,
     rematchRed: row.rematch_red === 1,
     rematchBlack: row.rematch_black === 1,
+    openingRollJson: row.opening_roll_json,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };
@@ -139,7 +142,9 @@ export function createD1RoomStore(database: D1Database): {
   listPlayers(roomId: string): Promise<StoredPlayer[]>;
   getPlayerByTokenHash(roomId: string, tokenHash: string): Promise<StoredPlayer | null>;
   getPlayerBySide(roomId: string, side: RoomSide): Promise<StoredPlayer | null>;
-  addPlayer(roomId: string, player: StoredPlayer): Promise<StoredRoom | null>;
+  addPlayer(roomId: string, player: StoredPlayer, openingRollJson: string): Promise<StoredRoom | null>;
+  updateOpeningRoll(roomId: string, expectedOpeningRollJson: string, openingRollJson: string): Promise<StoredRoom | null>;
+  finishOpeningRoll(input: { roomId: string; expectedOpeningRollJson: string; openingRollJson: string; redPlayerId: string; updatedAt: string }): Promise<StoredRoom | null>;
   getActionById(roomId: string, actionId: string): Promise<StoredAction | null>;
   listActionsAfter(roomId: string, version: number): Promise<StoredAction[]>;
   commitMove(input: { roomId: string; expectedVersion: number; expectedTurn: RoomSide; room: StoredRoom; action: StoredAction }): Promise<StoredRoom | null>;
@@ -151,8 +156,8 @@ export function createD1RoomStore(database: D1Database): {
       database
         .prepare(
           `INSERT INTO online_rooms
-            (id, code, status, game_id, current_turn, version, state_json, rematch_red, rematch_black, created_at, updated_at)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            (id, code, status, game_id, current_turn, version, state_json, rematch_red, rematch_black, opening_roll_json, created_at, updated_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         )
         .bind(
           room.id,
@@ -164,6 +169,7 @@ export function createD1RoomStore(database: D1Database): {
           room.stateJson,
           room.rematchRed ? 1 : 0,
           room.rematchBlack ? 1 : 0,
+          room.openingRollJson,
           room.createdAt,
           room.updatedAt,
         ),
@@ -218,7 +224,7 @@ export function createD1RoomStore(database: D1Database): {
     return mapPlayer(row);
   }
 
-  async function addPlayer(roomId: string, player: StoredPlayer) {
+  async function addPlayer(roomId: string, player: StoredPlayer, openingRollJson: string) {
     const result = await database.batch([
       database
         .prepare(
@@ -236,13 +242,70 @@ export function createD1RoomStore(database: D1Database): {
       database
         .prepare(
           `UPDATE online_rooms
-           SET status = 'active', updated_at = ?
+           SET status = 'rolling', opening_roll_json = ?, updated_at = ?
            WHERE id = ? AND status = 'waiting'
              AND EXISTS (SELECT 1 FROM online_room_players WHERE id = ?)`,
         )
-        .bind(player.createdAt, roomId, player.id),
+        .bind(openingRollJson, player.createdAt, roomId, player.id),
     ]);
     if (changes(result[0]) !== 1 || changes(result[1]) !== 1) return null;
+    return getRoomById(roomId);
+  }
+
+  async function updateOpeningRoll(roomId: string, expectedOpeningRollJson: string, openingRollJson: string) {
+    const result = await database
+      .prepare(
+        `UPDATE online_rooms
+         SET opening_roll_json = ?, updated_at = CURRENT_TIMESTAMP
+         WHERE id = ? AND status = 'rolling' AND opening_roll_json = ?`,
+      )
+      .bind(openingRollJson, roomId, expectedOpeningRollJson)
+      .run();
+    if (changes(result) !== 1) return null;
+    return getRoomById(roomId);
+  }
+
+  async function finishOpeningRoll({ roomId, expectedOpeningRollJson, openingRollJson, redPlayerId, updatedAt }: {
+    roomId: string;
+    expectedOpeningRollJson: string;
+    openingRollJson: string;
+    redPlayerId: string;
+    updatedAt: string;
+  }) {
+    const redPlayer = await database
+      .prepare("SELECT * FROM online_room_players WHERE room_id = ? AND side = 'red' LIMIT 1")
+      .bind(roomId)
+      .first<PlayerRow>();
+    if (!redPlayer) return null;
+    const needsSwap = redPlayer.id !== redPlayerId;
+    const temporarySide = `opening-roll:${redPlayerId}`;
+    const statements = [];
+    if (needsSwap) {
+      statements.push(
+        database.prepare(
+          `UPDATE online_room_players SET side = ?
+           WHERE room_id = ? AND side = 'red'
+             AND EXISTS (SELECT 1 FROM online_rooms WHERE id = ? AND status = 'rolling' AND opening_roll_json = ?)`,
+        ).bind(temporarySide, roomId, roomId, expectedOpeningRollJson),
+        database.prepare(
+          `UPDATE online_room_players SET side = 'red'
+           WHERE room_id = ? AND id = ?
+             AND EXISTS (SELECT 1 FROM online_room_players WHERE room_id = ? AND side = ?)`,
+        ).bind(roomId, redPlayerId, roomId, temporarySide),
+        database.prepare(
+          `UPDATE online_room_players SET side = 'black' WHERE room_id = ? AND side = ?`,
+        ).bind(roomId, temporarySide),
+      );
+    }
+    statements.push(
+      database.prepare(
+        `UPDATE online_rooms
+         SET status = 'active', opening_roll_json = ?, updated_at = ?
+         WHERE id = ? AND status = 'rolling' AND opening_roll_json = ?`,
+      ).bind(openingRollJson, updatedAt, roomId, expectedOpeningRollJson),
+    );
+    const result = await database.batch(statements);
+    if (result.some((entry) => changes(entry) !== 1)) return null;
     return getRoomById(roomId);
   }
 
@@ -339,7 +402,25 @@ export function createD1RoomStore(database: D1Database): {
   }
 
   async function resetAfterRematch({ roomId, room, action }: { roomId: string; room: StoredRoom; action: StoredAction }) {
+    const temporarySide = `rematch:${room.gameId}`;
     const result = await database.batch([
+      database
+        .prepare(
+          `UPDATE online_room_players SET side = ?
+           WHERE room_id = ? AND side = 'red'
+             AND EXISTS (SELECT 1 FROM online_rooms WHERE id = ? AND status = 'finished' AND rematch_red = 1 AND rematch_black = 1)`,
+        )
+        .bind(temporarySide, roomId, roomId),
+      database
+        .prepare(
+          `UPDATE online_room_players SET side = 'red'
+           WHERE room_id = ? AND side = 'black'
+             AND EXISTS (SELECT 1 FROM online_room_players WHERE room_id = ? AND side = ?)`,
+        )
+        .bind(roomId, roomId, temporarySide),
+      database
+        .prepare("UPDATE online_room_players SET side = 'black' WHERE room_id = ? AND side = ?")
+        .bind(roomId, temporarySide),
       database
         .prepare(
           `UPDATE online_rooms
@@ -362,6 +443,9 @@ export function createD1RoomStore(database: D1Database): {
            SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
            WHERE EXISTS (
              SELECT 1 FROM online_rooms WHERE id = ? AND status = 'active' AND version = ? AND game_id = ?
+           )
+           AND NOT EXISTS (
+             SELECT 1 FROM online_room_actions WHERE room_id = ? AND version = ?
            )`,
         )
         .bind(
@@ -378,9 +462,11 @@ export function createD1RoomStore(database: D1Database): {
           roomId,
           room.version,
           room.gameId,
+          roomId,
+          room.version,
         ),
     ]);
-    if (changes(result[0]) !== 1 || changes(result[1]) !== 1) return null;
+    if (result.some((entry) => changes(entry) !== 1)) return null;
     return room;
   }
 
@@ -392,6 +478,8 @@ export function createD1RoomStore(database: D1Database): {
     getPlayerByTokenHash,
     getPlayerBySide,
     addPlayer,
+    updateOpeningRoll,
+    finishOpeningRoll,
     getActionById,
     listActionsAfter,
     commitMove,

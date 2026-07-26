@@ -27,6 +27,8 @@ import type { BoardAction, BoardAnimation, BoardPiece, BoardPieceDrawer } from "
 import { roleForPiece } from "./rosterRuntime";
 import { formatXiangqiStatus } from "./xiangqiStatusText.js";
 import { resolveRuntimeRender } from "../domain/runtimeRenderContract.js";
+import { getCheckPresentation } from "../domain/xiangqiCheckPresentation.js";
+import { XiangqiOpeningRoll } from "./XiangqiOpeningRoll";
 
 type Mode = "computer" | "hotseat" | "online";
 type Position = ReturnType<typeof newGame>;
@@ -36,10 +38,11 @@ type XiangqiGameProps = { initialPosition?: Position };
 type RoomSnapshot = {
   code: string;
   version: number;
-  status: "waiting" | "active" | "finished";
+  status: "waiting" | "rolling" | "active" | "finished";
   currentTurn: "red" | "black";
   state: string;
-  you: { side: "red" | "black" } | null;
+  you: { side: "red" | "black" | null } | null;
+  openingRoll: { round: number; yourRoll: number | null; opponentRoll: number | null; tied: boolean; red: number | null; black: number | null } | null;
   rematch: { red: boolean; black: boolean };
   actions: Array<{ version: number; type: "move" | "rematch"; action: EngineAction | { type: "rematch" } }>;
 };
@@ -86,13 +89,16 @@ export function XiangqiGame({ initialPosition = newGame() }: XiangqiGameProps = 
   const [roomCode, setRoomCode] = useState("");
   const [joinCode, setJoinCode] = useState("");
   const [roomSide, setRoomSide] = useState<"red" | "black" | null>(null);
-  const [roomStatus, setRoomStatus] = useState<"waiting" | "active" | "finished" | null>(null);
+  const [roomStatus, setRoomStatus] = useState<"waiting" | "rolling" | "active" | "finished" | null>(null);
   const [roomVersion, setRoomVersion] = useState(-1);
   const [roomRematch, setRoomRematch] = useState({ red: false, black: false });
   const [roomMessage, setRoomMessage] = useState("");
   const [assetRevision, setAssetRevision] = useState(0);
   const [viewedTerminalKey, setViewedTerminalKey] = useState<string | null>(null);
   const [rematchPending, setRematchPending] = useState(false);
+  const [openingRoll, setOpeningRoll] = useState<RoomSnapshot["openingRoll"]>(null);
+  const [diceAnimating, setDiceAnimating] = useState(false);
+  const [checkNotice, setCheckNotice] = useState<ReturnType<typeof getCheckPresentation>>(null);
   const imageCache = useRef(new Map<string, HTMLImageElement>());
   const animationRef = useRef<BoardAnimation | null>(null);
   const roomClientRef = useRef<OnlineRoomClient<string, EngineAction> | null>(null);
@@ -100,6 +106,7 @@ export function XiangqiGame({ initialPosition = newGame() }: XiangqiGameProps = 
   const positionRef = useRef(position);
   const roomVersionRef = useRef(-1);
   const pendingRoomPositionRef = useRef<Position | null>(null);
+  const checkNoticeTimerRef = useRef<number | null>(null);
 
   const gameStatus = getGameStatus(position);
   const terminalPresentation = gameStatus.isTerminal
@@ -109,6 +116,17 @@ export function XiangqiGame({ initialPosition = newGame() }: XiangqiGameProps = 
     ? `${position.ply}:${gameStatus.kind}:${gameStatus.winner ?? "draw"}`
     : null;
   const terminalDialogOpen = terminalKey !== null && viewedTerminalKey !== terminalKey && !animation;
+
+  const announceCheck = useCallback((nextPosition: Position) => {
+    const presentation = getCheckPresentation(getGameStatus(nextPosition));
+    if (!presentation) return;
+    if (checkNoticeTimerRef.current !== null) window.clearTimeout(checkNoticeTimerRef.current);
+    setCheckNotice(presentation);
+    checkNoticeTimerRef.current = window.setTimeout(() => {
+      setCheckNotice(null);
+      checkNoticeTimerRef.current = null;
+    }, 1650);
+  }, []);
   const modePolicy = getModePolicy({
     mode,
     sideToMove: position.sideToMove,
@@ -162,7 +180,8 @@ export function XiangqiGame({ initialPosition = newGame() }: XiangqiGameProps = 
     setPosition(settled);
     setAnimation(null);
     animationRef.current = null;
-  }, []);
+    announceCheck(settled);
+  }, [announceCheck]);
 
   const animateApplied = useCallback((before: Position, applied: { position: Position; animationCommand: AnimationCommand }) => {
     const command = applied.animationCommand;
@@ -210,7 +229,11 @@ export function XiangqiGame({ initialPosition = newGame() }: XiangqiGameProps = 
     setRoomStatus(snapshot.status);
     setRoomSide(snapshot.you?.side ?? null);
     setRoomRematch(snapshot.rematch ?? { red: false, black: false });
+    setOpeningRoll(snapshot.openingRoll ?? null);
     if (snapshot.status === "active") setRoomMessage("");
+    else if (snapshot.status === "rolling" && snapshot.openingRoll) {
+      setRoomMessage(snapshot.openingRoll.tied ? "平手，雙方再擲一次" : snapshot.openingRoll.yourRoll ? "已擲出，等待對手" : "請擲骰決定紅方");
+    }
     if (transition.kind === "metadata") return true;
 
     const nextPosition = deserializePosition(snapshot.state);
@@ -234,6 +257,7 @@ export function XiangqiGame({ initialPosition = newGame() }: XiangqiGameProps = 
     } else {
       positionRef.current = nextPosition;
       setPosition(nextPosition);
+      announceCheck(nextPosition);
     }
     if (transition.resetTerminal) {
       setViewedTerminalKey(null);
@@ -243,7 +267,7 @@ export function XiangqiGame({ initialPosition = newGame() }: XiangqiGameProps = 
       setRoomMessage("");
     }
     return true;
-  }, [animateApplied]);
+  }, [animateApplied, announceCheck]);
 
   const rememberRoomSession = useCallback((response: RoomResponse, client: OnlineRoomClient<string, EngineAction>) => {
     const reconnectToken = response.player?.reconnectToken ?? client.getReconnectToken();
@@ -318,7 +342,7 @@ export function XiangqiGame({ initialPosition = newGame() }: XiangqiGameProps = 
       if (response) {
         rememberRoomSession(response as RoomResponse, client);
         acceptRoom(response as RoomResponse);
-        setRoomMessage(response.room.status === "active" ? "已加入房間" : "等待對手加入");
+        setRoomMessage(response.room.status === "rolling" ? "雙方請擲骰決定紅方" : response.room.status === "active" ? "已加入房間" : "等待對手加入");
       }
     } catch (error) { setRoomMessage(roomErrorText(error, "加入房間失敗")); }
   };
@@ -354,6 +378,24 @@ export function XiangqiGame({ initialPosition = newGame() }: XiangqiGameProps = 
       setRoomMessage(roomErrorText(error, "目前還不能再來一局"));
     } finally {
       setRematchPending(false);
+    }
+  };
+
+  const rollOpeningDie = async () => {
+    if (!roomCode || roomStatus !== "rolling" || diceAnimating) return;
+    setDiceAnimating(true);
+    try {
+      const client = roomClientRef.current ?? (roomClientRef.current = new OnlineRoomClient<string, EngineAction>());
+      const [response] = await Promise.all([
+        client.rollOpeningDie(roomCode),
+        new Promise((resolve) => window.setTimeout(resolve, 850)),
+      ]);
+      acceptRoom(response as RoomResponse);
+      setRoomMessage(response.room.status === "active" ? `擲骰完成，你是${SIDE_NAME[response.room.you?.side ?? "red"]}` : response.room.openingRoll?.tied ? "平手，雙方再擲一次" : "已擲出，等待對手");
+    } catch (error) {
+      setRoomMessage(roomErrorText(error, "擲骰失敗，請再試一次"));
+    } finally {
+      setDiceAnimating(false);
     }
   };
 
@@ -399,6 +441,11 @@ export function XiangqiGame({ initialPosition = newGame() }: XiangqiGameProps = 
     setRoomStatus(resetState.roomStatus);
     setRoomVersion(resetState.roomVersion);
     setRoomRematch({ red: false, black: false });
+    setOpeningRoll(null);
+    setDiceAnimating(false);
+    setCheckNotice(null);
+    if (checkNoticeTimerRef.current !== null) window.clearTimeout(checkNoticeTimerRef.current);
+    checkNoticeTimerRef.current = null;
     setRoomMessage(resetState.roomMessage);
   };
   const reset = () => applyResetState(mode);
@@ -418,6 +465,8 @@ export function XiangqiGame({ initialPosition = newGame() }: XiangqiGameProps = 
     ? ""
     : roomStatus === "waiting"
       ? "等待對手加入"
+      : roomStatus === "rolling"
+        ? openingRoll?.tied ? "平手，請雙方再擲一次" : openingRoll?.yourRoll ? "等待對手擲骰" : "請擲骰決定紅方"
       : roomStatus === "active"
         ? position.sideToMove === roomSide ? "輪到你" : "等待對手"
         : roomSide && roomRematch[roomSide]
@@ -427,15 +476,20 @@ export function XiangqiGame({ initialPosition = newGame() }: XiangqiGameProps = 
     {mode === "computer" && <label className="xiangqi-control-label">難度<select aria-label="電腦難度" value={difficulty} onChange={(event) => setDifficulty(event.target.value as "easy" | "normal")}><option value="easy">簡單</option><option value="normal">普通</option></select></label>}
     {mode === "online" && !roomCode && <div className="xiangqi-online-controls"><button type="button" onClick={() => void createRoom()}>建立房間</button><div className="xiangqi-join-row"><input value={joinCode} onChange={(event) => setJoinCode(event.target.value.toUpperCase())} placeholder="六位房間碼" aria-label="六位房間碼" maxLength={6} autoCapitalize="characters" /><button type="button" onClick={() => void joinRoom()} disabled={joinCode.trim().length !== 6}>加入</button></div></div>}
     {mode === "online" && roomCode && <div className="xiangqi-online-session"><div className="xiangqi-room-code"><span>房間碼</span><strong>{roomCode}</strong></div><p aria-live="polite">{onlinePhaseMessage}</p><div className="xiangqi-online-actions"><button type="button" onClick={() => void copyInviteLink()}>複製邀請連結</button><button type="button" onClick={leaveRoom}>離開房間</button></div></div>}
+    {mode === "online" && openingRoll && (roomStatus === "rolling" || roomVersion === 0) && <XiangqiOpeningRoll roll={openingRoll} active={roomStatus === "active"} rolling={diceAnimating} onRoll={() => void rollOpeningDie()} />}
     {selectablePieces.length > 0 && <label className="xiangqi-control-label">選擇棋子<select aria-label="選擇棋子" value={selectedPieceId ?? ""} onChange={(event) => { const piece = position.pieces.find((candidate) => candidate.id === event.target.value); if (piece) selectPoint(piece.position); }}><option value="">請選擇</option>{selectablePieces.map((piece) => <option key={piece.id} value={piece.id}>{`${piece.side === "red" ? "紅" : "黑"}${TYPE_NAME[piece.type]}（${piece.position.x + 1},${piece.position.y + 1}）`}</option>)}</select></label>}
     {selectedPiece && <div className="xiangqi-selection" aria-live="polite"><strong>{selectedName}</strong></div>}
     {roomMessage && <p className="xiangqi-feedback" role="status">{roomMessage}</p>}
     {selectedPiece && legalActions.length > 0 && <div className="xiangqi-legal-list" aria-label="合法目標"><span className="xiangqi-visually-hidden">合法目標</span>{legalActions.map((action) => <button type="button" key={`${action.actorId}-${pointKey(action.to)}`} onClick={() => mode === "online" ? void sendOnlineAction(action) : applyLocalAction(action)}>{actionLabel(action, position)}</button>)}</div>}
   </div>;
   const statusLabel = animation ? "動作進行中" : thinking ? "電腦思考中" : formatXiangqiStatus(gameStatus);
-  const roomLabel = mode === "computer" ? "電腦對戰" : mode === "hotseat" ? "同機雙人" : roomCode ? `${roomCode} · ${roomSide ? SIDE_NAME[roomSide] : "等待加入"}` : "尚未進入房間";
-  const turnLabel = gameStatus.isTerminal ? statusLabel : `${SIDE_NAME[position.sideToMove]}回合`;
+  const roomLabel = mode === "computer" ? "電腦對戰" : mode === "hotseat" ? "同機雙人" : roomCode ? `${roomCode} · ${roomSide ? SIDE_NAME[roomSide] : roomStatus === "rolling" ? "等待擲骰" : "等待加入"}` : "尚未進入房間";
+  const turnLabel = mode === "online" && roomStatus === "waiting"
+    ? "等待玩家加入"
+    : mode === "online" && roomStatus === "rolling"
+      ? "等待擲骰"
+      : gameStatus.isTerminal ? statusLabel : `${SIDE_NAME[position.sideToMove]}回合`;
   const canStartLocalGame = mode === "computer" || mode === "hotseat";
   const waitingForRematch = mode === "online" && roomSide !== null && roomRematch[roomSide];
-  return <XiangqiGameShell mode={mode} onModeChange={changeMode} pieces={pieces} selectedPieceId={selectedPieceId} legalActions={legalActions as BoardAction[]} animation={animation} onPointSelect={selectPoint} drawPiece={drawPiece} assetRevision={assetRevision} turnLabel={turnLabel} statusLabel={statusLabel} roomLabel={roomLabel} onReset={canStartLocalGame ? reset : undefined} onNewGame={canStartLocalGame ? reset : undefined} terminalPresentation={terminalDialogOpen ? terminalPresentation : null} onStatusClick={terminalPresentation ? () => setViewedTerminalKey(null) : undefined} onTerminalRematch={requestRematch} onTerminalViewBoard={() => { if (terminalKey) setViewedTerminalKey(terminalKey); }} rematchPending={rematchPending || waitingForRematch} controls={controls} />;
+  return <XiangqiGameShell mode={mode} onModeChange={changeMode} pieces={pieces} selectedPieceId={selectedPieceId} legalActions={legalActions as BoardAction[]} animation={animation} onPointSelect={selectPoint} drawPiece={drawPiece} assetRevision={assetRevision} turnLabel={turnLabel} statusLabel={statusLabel} roomLabel={roomLabel} onReset={canStartLocalGame ? reset : undefined} onNewGame={canStartLocalGame ? reset : undefined} terminalPresentation={terminalDialogOpen ? terminalPresentation : null} checkPresentation={checkNotice} onStatusClick={terminalPresentation ? () => setViewedTerminalKey(null) : undefined} onTerminalRematch={requestRematch} onTerminalViewBoard={() => { if (terminalKey) setViewedTerminalKey(terminalKey); }} rematchPending={rematchPending || waitingForRematch} controls={controls} />;
 }

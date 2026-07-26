@@ -37,7 +37,7 @@ function createFakeEngine() {
   };
 }
 
-function createHarness() {
+function createHarness({ dieRolls = [6, 2] } = {}) {
   const store = new MemoryRoomStore();
   let nextId = 0;
   const ids = (prefix) => `${prefix}-${++nextId}`;
@@ -48,6 +48,7 @@ function createHarness() {
     generateCode: () => "A2B3C4",
     generateToken: () => tokens.shift(),
     id: ids,
+    rollDie: () => dieRolls.shift(),
   });
   return { service, store };
 }
@@ -66,15 +67,44 @@ test("two clients create, join, sync, reject stale/wrong-side/invalid moves, rec
   const created = await service.createRoom();
   assert.match(created.room.code, /^[A-Z2-9]{6}$/);
   assert.equal(created.room.status, "waiting");
-  assert.equal(created.room.you.side, "red");
+  assert.equal(created.room.you.side, null);
   assert.equal(created.player.reconnectToken, RED_TOKEN);
 
   const joined = await service.joinRoom({ code: created.room.code });
-  assert.equal(joined.room.status, "active");
-  assert.equal(joined.room.you.side, "black");
+  assert.equal(joined.room.status, "rolling");
+  assert.equal(joined.room.you.side, null);
   assert.equal(joined.player.reconnectToken, BLACK_TOKEN);
   assert.notEqual(created.player.reconnectToken, joined.player.reconnectToken);
   assert.equal(joined.room.players.length, 2);
+
+  const creatorRoll = await service.rollOpeningDie({
+    code: created.room.code,
+    reconnectToken: created.player.reconnectToken,
+  });
+  assert.equal(creatorRoll.room.status, "rolling");
+  assert.deepEqual(creatorRoll.room.openingRoll, {
+    round: 1,
+    yourRoll: 6,
+    opponentRoll: null,
+    tied: false,
+    red: null,
+    black: null,
+  });
+
+  const joinedRoll = await service.rollOpeningDie({
+    code: created.room.code,
+    reconnectToken: joined.player.reconnectToken,
+  });
+  assert.equal(joinedRoll.room.status, "active");
+  assert.equal(joinedRoll.room.you.side, "black");
+  assert.deepEqual(joinedRoll.room.openingRoll, {
+    round: 1,
+    yourRoll: 2,
+    opponentRoll: 6,
+    tied: false,
+    red: 6,
+    black: 2,
+  });
   const refreshedBlack = await service.joinRoom({
     code: created.room.code,
     reconnectToken: joined.player.reconnectToken,
@@ -201,6 +231,14 @@ test("two clients create, join, sync, reject stale/wrong-side/invalid moves, rec
   assert.equal(restarted.room.currentTurn, "red");
   assert.equal(restarted.room.gameId, "game-7");
   assert.deepEqual(restarted.room.state.moves, []);
+  assert.equal(restarted.room.you.side, "red");
+
+  const creatorAfterRematch = await service.getState({
+    code: created.room.code,
+    reconnectToken: created.player.reconnectToken,
+    afterVersion: 2,
+  });
+  assert.equal(creatorAfterRematch.room.you.side, "black");
 
   await expectRoomError(
     service.move({
@@ -221,6 +259,70 @@ test("two clients create, join, sync, reject stale/wrong-side/invalid moves, rec
   });
   assert.deepEqual(events.room.actions.map((action) => action.type), ["move", "move", "rematch"]);
   assert.deepEqual(events.room.actions.map((action) => action.version), [1, 2, 3]);
+});
+
+test("each player rolls once and the higher roller receives red across reconnects", async () => {
+  const { service } = createHarness({ dieRolls: [1, 5] });
+  const created = await service.createRoom();
+  const joined = await service.joinRoom({ code: created.room.code });
+
+  await service.rollOpeningDie({
+    code: created.room.code,
+    reconnectToken: created.player.reconnectToken,
+  });
+  const resolved = await service.rollOpeningDie({
+    code: created.room.code,
+    reconnectToken: joined.player.reconnectToken,
+  });
+
+  assert.deepEqual(resolved.room.openingRoll, {
+    round: 1,
+    yourRoll: 5,
+    opponentRoll: 1,
+    tied: false,
+    red: 5,
+    black: 1,
+  });
+  assert.equal(resolved.room.you.side, "red");
+
+  const creator = await service.getState({
+    code: created.room.code,
+    reconnectToken: created.player.reconnectToken,
+    afterVersion: -1,
+  });
+  assert.equal(creator.room.you.side, "black");
+
+  const reconnectedJoiner = await service.joinRoom({
+    code: created.room.code,
+    reconnectToken: joined.player.reconnectToken,
+  });
+  assert.equal(reconnectedJoiner.room.you.side, "red");
+});
+
+test("a tied opening roll requires both players to click and roll again", async () => {
+  const { service } = createHarness({ dieRolls: [3, 3, 4, 2] });
+  const created = await service.createRoom();
+  const joined = await service.joinRoom({ code: created.room.code });
+
+  await service.rollOpeningDie({ code: created.room.code, reconnectToken: created.player.reconnectToken });
+  const tie = await service.rollOpeningDie({ code: created.room.code, reconnectToken: joined.player.reconnectToken });
+  assert.equal(tie.room.status, "rolling");
+  assert.equal(tie.room.openingRoll.tied, true);
+
+  const creatorReroll = await service.rollOpeningDie({ code: created.room.code, reconnectToken: created.player.reconnectToken });
+  assert.deepEqual(creatorReroll.room.openingRoll, {
+    round: 2,
+    yourRoll: 4,
+    opponentRoll: null,
+    tied: false,
+    red: null,
+    black: null,
+  });
+  const resolved = await service.rollOpeningDie({ code: created.room.code, reconnectToken: joined.player.reconnectToken });
+  assert.equal(resolved.room.status, "active");
+  assert.equal(resolved.room.you.side, "black");
+  assert.equal(resolved.room.openingRoll.red, 4);
+  assert.equal(resolved.room.openingRoll.black, 2);
 });
 
 test("invalid and missing reconnect tokens never expose room state", async () => {
