@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { getXiangqiBoardGeometry } from "./xiangqiBoardGeometry.js";
+import { xiangqiBattlefieldImageCache } from "./xiangqiBattlefieldImage.js";
 
 export type BoardPoint = { x: number; y: number };
 export type BoardPiece = { id: string; side: "red" | "black"; type: string; position: BoardPoint };
@@ -96,8 +97,7 @@ export function XiangqiBoardRenderer({ pieces, selectedPieceId, legalActions = [
     const canvas = canvasRef.current; const stage = stageRef.current; if (!canvas || !stage) return undefined;
     const ctx = canvas.getContext("2d"); if (!ctx) return undefined;
     let width = 1; let height = 1; let dpr = 1;
-    const battlefield = new Image();
-    battlefield.src = "/reviews/generated/battlefield-board-v1.png";
+    const battlefield = xiangqiBattlefieldImageCache.get();
     const startedAt = animation ? performance.now() : 0;
     const render = () => {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, width, height);
@@ -124,9 +124,9 @@ export function XiangqiBoardRenderer({ pieces, selectedPieceId, legalActions = [
       else frameRef.current = null;
     };
     const resize = () => { const rect = stage.getBoundingClientRect(); width = Math.max(1, rect.width); height = Math.max(1, rect.height); dpr = Math.min(window.devicePixelRatio || 1, 2); canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr); canvas.style.width = `${width}px`; canvas.style.height = `${height}px`; render(); };
-    battlefield.onload = render;
+    battlefield.addEventListener("load", render);
     const observer = new ResizeObserver(resize); observer.observe(stage); resize();
-    return () => { battlefield.onload = null; observer.disconnect(); if (frameRef.current !== null) window.cancelAnimationFrame(frameRef.current); };
+    return () => { battlefield.removeEventListener("load", render); observer.disconnect(); if (frameRef.current !== null) window.cancelAnimationFrame(frameRef.current); };
   }, [animation, assetRevision, legalActions, pieces, selectedPieceId]);
 
   const click = (event: React.MouseEvent<HTMLCanvasElement>) => {

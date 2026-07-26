@@ -15,7 +15,7 @@
     "test:xiangqi-engine": "node --test tests/xiangqi-engine.test.mjs",
     "test:xiangqi-ai": "node --test tests/xiangqi-ai.test.mjs",
     "test:xiangqi-legacy": "node --test tests/xiangqi-legacy-adapters.test.mjs",
-    "test:xiangqi": "node --test tests/xiangqi-engine.test.mjs tests/xiangqi-ai.test.mjs tests/xiangqi-legacy-adapters.test.mjs tests/xiangqi-status-text.test.mjs tests/xiangqi-terminal-presentation.test.mjs tests/xiangqi-check-presentation.test.mjs tests/xiangqi-mode-controller.test.mjs tests/xiangqi-audio.test.mjs",
+    "test:xiangqi": "node --test tests/xiangqi-engine.test.mjs tests/xiangqi-ai.test.mjs tests/xiangqi-legacy-adapters.test.mjs tests/xiangqi-status-text.test.mjs tests/xiangqi-terminal-presentation.test.mjs tests/xiangqi-check-presentation.test.mjs tests/xiangqi-mode-controller.test.mjs tests/xiangqi-audio.test.mjs tests/xiangqi-battlefield-image.test.mjs",
     "test:commander-assets": "node --test tests/commander-assets.test.mjs",
     "test:online-room": "node --test tests/online-room.integration.test.mjs tests/online-room.xiangqi-adapter.test.mjs tests/online-room-browser-session.test.mjs tests/online-room-reconnect-credential.test.mjs tests/online-room-snapshot-controller.test.mjs",
     "test:game-modes": "node --test tests/xiangqi-mode-controller.test.mjs tests/xiangqi-terminal-presentation.test.mjs",
