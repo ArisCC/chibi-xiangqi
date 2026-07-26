@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { getXiangqiBoardGeometry } from "./xiangqiBoardGeometry.js";
 
 export type BoardPoint = { x: number; y: number };
 export type BoardPiece = { id: string; side: "red" | "black"; type: string; position: BoardPoint };
@@ -30,16 +31,13 @@ const LABELS: Record<string, { red: string; black: string }> = {
   pawn: { red: "兵", black: "卒" },
 };
 
-function geometry(width: number, height: number) {
-  const boardWidth = Math.min(width * 0.9, height * 0.82 * (8 / 9));
-  const cell = boardWidth / 8;
-  const originX = (width - boardWidth) / 2;
-  const originY = Math.max(20, (height - cell * 9) / 2 + 4);
-  return { cell, originX, originY, pointToCanvas: (point: BoardPoint) => ({ x: originX + point.x * cell, y: originY + point.y * cell }) };
-}
-
-function drawBoard(ctx: CanvasRenderingContext2D, width: number, height: number) {
-  const board = geometry(width, height);
+function drawBoard(ctx: CanvasRenderingContext2D, width: number, height: number, battlefield: HTMLImageElement | null) {
+  const board = getXiangqiBoardGeometry(width, height);
+  if (battlefield?.complete && battlefield.naturalWidth > 0) {
+    const image = board.imageRect;
+    ctx.drawImage(battlefield, image.x, image.y, image.width, image.height);
+    return board;
+  }
   const { cell, originX, originY } = board;
   const px = (x: number) => originX + x * cell;
   const py = (y: number) => originY + y * cell;
@@ -98,10 +96,12 @@ export function XiangqiBoardRenderer({ pieces, selectedPieceId, legalActions = [
     const canvas = canvasRef.current; const stage = stageRef.current; if (!canvas || !stage) return undefined;
     const ctx = canvas.getContext("2d"); if (!ctx) return undefined;
     let width = 1; let height = 1; let dpr = 1;
+    const battlefield = new Image();
+    battlefield.src = "/reviews/generated/battlefield-board-v1.png";
     const startedAt = animation ? performance.now() : 0;
     const render = () => {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, width, height);
-      const board = drawBoard(ctx, width, height);
+      const board = drawBoard(ctx, width, height, battlefield);
       for (const action of legalActions) {
         const target = board.pointToCanvas(action.to); ctx.save(); ctx.fillStyle = action.type === "capture" ? "rgba(213,79,91,.28)" : "rgba(47,145,143,.24)"; ctx.strokeStyle = action.type === "capture" ? "#d54f5b" : "#2f918f"; ctx.lineWidth = Math.max(2, board.cell * .055); ctx.beginPath();
         if (action.type === "capture") ctx.arc(target.x, target.y, board.cell * .27, 0, Math.PI * 2); else ctx.rect(target.x - board.cell * .2, target.y - board.cell * .2, board.cell * .4, board.cell * .4);
@@ -124,12 +124,13 @@ export function XiangqiBoardRenderer({ pieces, selectedPieceId, legalActions = [
       else frameRef.current = null;
     };
     const resize = () => { const rect = stage.getBoundingClientRect(); width = Math.max(1, rect.width); height = Math.max(1, rect.height); dpr = Math.min(window.devicePixelRatio || 1, 2); canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr); canvas.style.width = `${width}px`; canvas.style.height = `${height}px`; render(); };
+    battlefield.onload = render;
     const observer = new ResizeObserver(resize); observer.observe(stage); resize();
-    return () => { observer.disconnect(); if (frameRef.current !== null) window.cancelAnimationFrame(frameRef.current); };
+    return () => { battlefield.onload = null; observer.disconnect(); if (frameRef.current !== null) window.cancelAnimationFrame(frameRef.current); };
   }, [animation, assetRevision, legalActions, pieces, selectedPieceId]);
 
   const click = (event: React.MouseEvent<HTMLCanvasElement>) => {
-    if (!onPointSelect) return; const rect = event.currentTarget.getBoundingClientRect(); const board = geometry(rect.width, rect.height); const point = { x: Math.round((event.clientX - rect.left - board.originX) / board.cell), y: Math.round((event.clientY - rect.top - board.originY) / board.cell) }; if (point.x >= 0 && point.x < 9 && point.y >= 0 && point.y < 10) onPointSelect(point);
+    if (!onPointSelect) return; const rect = event.currentTarget.getBoundingClientRect(); const board = getXiangqiBoardGeometry(rect.width, rect.height); const point = board.canvasToPoint({ x: event.clientX - rect.left, y: event.clientY - rect.top }); if (point.x >= 0 && point.x < 9 && point.y >= 0 && point.y < 10) onPointSelect(point);
   };
   return <div ref={stageRef} className="xiangqi-board-renderer"><canvas ref={canvasRef} aria-label={ariaLabel} role="img" onClick={click} /></div>;
 }

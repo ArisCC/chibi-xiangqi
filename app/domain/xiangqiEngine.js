@@ -698,7 +698,7 @@ export function getGameStatus(position) {
       kind: inCheck ? "checkmate" : "stalemate",
       sideToMove: normalized.sideToMove,
       inCheck,
-      winner: inCheck ? otherSide(normalized.sideToMove) : null,
+      winner: otherSide(normalized.sideToMove),
       isTerminal: true,
       legalActionCount: 0,
     };

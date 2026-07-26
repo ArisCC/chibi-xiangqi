@@ -1,0 +1,1794 @@
+{
+  "schemaVersion": "1.0.0",
+  "status": "local-review-only",
+  "preservesFormalCharacters": [
+    "red-commander",
+    "red-cannon",
+    "black-pawn"
+  ],
+  "targetVisibleHeightCells": 1.23,
+  "characters": [
+    {
+      "characterId": "red-advisor",
+      "atlasPath": "/reviews/generated/action-sheets-v1/red-advisor.png",
+      "sourceReport": "output/concepts/action-sheets/processed-v1/red-advisor.png.json",
+      "targetVisibleHeightCells": 1.23,
+      "idleVisibleHeight": 279,
+      "runtimeDisplayScale": 1.6929032258064516,
+      "frames": [
+        {
+          "row": 0,
+          "column": 0,
+          "anchor": {
+            "x": 191.992,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "anchor": {
+            "x": 191.957,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "anchor": {
+            "x": 192.038,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "anchor": {
+            "x": 192.458,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "anchor": {
+            "x": 191.273,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "anchor": {
+            "x": 192.327,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "anchor": {
+            "x": 192.391,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "anchor": {
+            "x": 191.606,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "anchor": {
+            "x": 192.017,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "anchor": {
+            "x": 192.317,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "anchor": {
+            "x": 191.589,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "anchor": {
+            "x": 191.822,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "anchor": {
+            "x": 191.742,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "anchor": {
+            "x": 191.968,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "anchor": {
+            "x": 192.278,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "anchor": {
+            "x": 192.334,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        }
+      ],
+      "actionContract": {
+        "nativeFacing": "left",
+        "horizontalMirror": "anchor-centered",
+        "verticalRepresentation": "front-facing",
+        "rearEffectVector": "opposite-target"
+      },
+      "verticalFallbackPhase": "idle",
+      "status": "local-review-only"
+    },
+    {
+      "characterId": "red-elephant",
+      "atlasPath": "/reviews/generated/action-sheets-v1/red-elephant.png",
+      "sourceReport": "output/concepts/action-sheets/processed-v1/red-elephant.png.json",
+      "targetVisibleHeightCells": 1.23,
+      "idleVisibleHeight": 284,
+      "runtimeDisplayScale": 1.6630985915492957,
+      "frames": [
+        {
+          "row": 0,
+          "column": 0,
+          "anchor": {
+            "x": 191.656,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "anchor": {
+            "x": 191.939,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "anchor": {
+            "x": 192.327,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "anchor": {
+            "x": 192.414,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "anchor": {
+            "x": 191.729,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "anchor": {
+            "x": 192.13,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "anchor": {
+            "x": 192.036,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "anchor": {
+            "x": 191.777,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "anchor": {
+            "x": 192.006,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "anchor": {
+            "x": 191.775,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "anchor": {
+            "x": 191.457,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "anchor": {
+            "x": 191.39,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "anchor": {
+            "x": 191.908,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "anchor": {
+            "x": 191.963,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "anchor": {
+            "x": 192.277,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "anchor": {
+            "x": 191.677,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        }
+      ],
+      "actionContract": {
+        "nativeFacing": "left",
+        "horizontalMirror": "anchor-centered",
+        "verticalRepresentation": "front-facing",
+        "rearEffectVector": "opposite-target"
+      },
+      "verticalFallbackPhase": "idle",
+      "status": "local-review-only"
+    },
+    {
+      "characterId": "red-horse",
+      "atlasPath": "/reviews/generated/action-sheets-v1/red-horse.png",
+      "sourceReport": "output/concepts/action-sheets/processed-v1/red-horse.png.json",
+      "targetVisibleHeightCells": 1.23,
+      "idleVisibleHeight": 356,
+      "runtimeDisplayScale": 1.3267415730337078,
+      "frames": [
+        {
+          "row": 0,
+          "column": 0,
+          "anchor": {
+            "x": 192.675,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "anchor": {
+            "x": 193.061,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "anchor": {
+            "x": 192.346,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "anchor": {
+            "x": 192.98,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "anchor": {
+            "x": 192.059,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "anchor": {
+            "x": 192.481,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "anchor": {
+            "x": 192.572,
+            "y": 370,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "anchor": {
+            "x": 192.778,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "anchor": {
+            "x": 192.682,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "anchor": {
+            "x": 193.142,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "anchor": {
+            "x": 193.141,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "anchor": {
+            "x": 192.796,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "anchor": {
+            "x": 192.515,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "anchor": {
+            "x": 192.72,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "anchor": {
+            "x": 192.036,
+            "y": 370,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "anchor": {
+            "x": 192.113,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        }
+      ],
+      "actionContract": {
+        "nativeFacing": "left",
+        "horizontalMirror": "anchor-centered",
+        "verticalRepresentation": "front-facing",
+        "rearEffectVector": "opposite-target"
+      },
+      "verticalFallbackPhase": "idle",
+      "status": "local-review-only"
+    },
+    {
+      "characterId": "red-chariot",
+      "atlasPath": "/reviews/generated/action-sheets-v1/red-chariot.png",
+      "sourceReport": "output/concepts/action-sheets/processed-v1/red-chariot.png.json",
+      "targetVisibleHeightCells": 1.23,
+      "idleVisibleHeight": 313,
+      "runtimeDisplayScale": 1.5090095846645368,
+      "frames": [
+        {
+          "row": 0,
+          "column": 0,
+          "anchor": {
+            "x": 192.653,
+            "y": 370,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "anchor": {
+            "x": 192.695,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "anchor": {
+            "x": 192.557,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "anchor": {
+            "x": 193,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "anchor": {
+            "x": 192.325,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "anchor": {
+            "x": 192.622,
+            "y": 370,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "anchor": {
+            "x": 192.796,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "anchor": {
+            "x": 192.077,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "anchor": {
+            "x": 192.364,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "anchor": {
+            "x": 192.868,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "anchor": {
+            "x": 192.365,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "anchor": {
+            "x": 192.834,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "anchor": {
+            "x": 192.287,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "anchor": {
+            "x": 193.119,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "anchor": {
+            "x": 192.063,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "anchor": {
+            "x": 192.473,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        }
+      ],
+      "actionContract": {
+        "nativeFacing": "left",
+        "horizontalMirror": "anchor-centered",
+        "verticalRepresentation": "front-facing",
+        "rearEffectVector": "opposite-target"
+      },
+      "verticalFallbackPhase": "idle",
+      "status": "local-review-only"
+    },
+    {
+      "characterId": "red-pawn",
+      "atlasPath": "/reviews/generated/action-sheets-v1/red-pawn.png",
+      "sourceReport": "output/concepts/action-sheets/processed-v1/red-pawn.png.json",
+      "targetVisibleHeightCells": 1.23,
+      "idleVisibleHeight": 235,
+      "runtimeDisplayScale": 2.009872340425532,
+      "frames": [
+        {
+          "row": 0,
+          "column": 0,
+          "anchor": {
+            "x": 192.518,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "anchor": {
+            "x": 191.9,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "anchor": {
+            "x": 192.543,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "anchor": {
+            "x": 192.327,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "anchor": {
+            "x": 192.113,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "anchor": {
+            "x": 192.154,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "anchor": {
+            "x": 192.318,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "anchor": {
+            "x": 192.465,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "anchor": {
+            "x": 191.889,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "anchor": {
+            "x": 192.331,
+            "y": 368,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "anchor": {
+            "x": 191.728,
+            "y": 368,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "anchor": {
+            "x": 192.08,
+            "y": 368,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "anchor": {
+            "x": 192.601,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "anchor": {
+            "x": 192.671,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "anchor": {
+            "x": 192.357,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "anchor": {
+            "x": 191.981,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        }
+      ],
+      "actionContract": {
+        "nativeFacing": "left",
+        "horizontalMirror": "anchor-centered",
+        "verticalRepresentation": "front-facing",
+        "rearEffectVector": "opposite-target"
+      },
+      "verticalFallbackPhase": "idle",
+      "status": "local-review-only"
+    },
+    {
+      "characterId": "black-commander",
+      "atlasPath": "/reviews/generated/action-sheets-v1/black-commander.png",
+      "sourceReport": "output/concepts/action-sheets/processed-v1/black-commander.png.json",
+      "targetVisibleHeightCells": 1.23,
+      "idleVisibleHeight": 266,
+      "runtimeDisplayScale": 1.7756390977443608,
+      "frames": [
+        {
+          "row": 0,
+          "column": 0,
+          "anchor": {
+            "x": 192.254,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "anchor": {
+            "x": 192.019,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "anchor": {
+            "x": 192.287,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "anchor": {
+            "x": 191.672,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "anchor": {
+            "x": 191.757,
+            "y": 368,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "anchor": {
+            "x": 191.729,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "anchor": {
+            "x": 191.182,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "anchor": {
+            "x": 191.65,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "anchor": {
+            "x": 192.155,
+            "y": 368,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "anchor": {
+            "x": 191.953,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "anchor": {
+            "x": 191.811,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "anchor": {
+            "x": 192.209,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "anchor": {
+            "x": 191.35,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "anchor": {
+            "x": 192.557,
+            "y": 368,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "anchor": {
+            "x": 192.3,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "anchor": {
+            "x": 192.497,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        }
+      ],
+      "actionContract": {
+        "nativeFacing": "left",
+        "horizontalMirror": "anchor-centered",
+        "verticalRepresentation": "front-facing",
+        "rearEffectVector": "opposite-target"
+      },
+      "verticalFallbackPhase": "idle",
+      "status": "local-review-only"
+    },
+    {
+      "characterId": "black-advisor",
+      "atlasPath": "/reviews/generated/action-sheets-v1/black-advisor.png",
+      "sourceReport": "output/concepts/action-sheets/processed-v1/black-advisor.png.json",
+      "targetVisibleHeightCells": 1.23,
+      "idleVisibleHeight": 257,
+      "runtimeDisplayScale": 1.8378210116731517,
+      "frames": [
+        {
+          "row": 0,
+          "column": 0,
+          "anchor": {
+            "x": 192.583,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "anchor": {
+            "x": 191.826,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "anchor": {
+            "x": 191.665,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "anchor": {
+            "x": 192.231,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "anchor": {
+            "x": 192.414,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "anchor": {
+            "x": 191.942,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "anchor": {
+            "x": 191.848,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "anchor": {
+            "x": 192.081,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "anchor": {
+            "x": 191.967,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "anchor": {
+            "x": 192.16,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "anchor": {
+            "x": 191.86,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "anchor": {
+            "x": 192.515,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "anchor": {
+            "x": 192.45,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "anchor": {
+            "x": 191.831,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "anchor": {
+            "x": 191.608,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "anchor": {
+            "x": 192.259,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        }
+      ],
+      "actionContract": {
+        "nativeFacing": "left",
+        "horizontalMirror": "anchor-centered",
+        "verticalRepresentation": "front-facing",
+        "rearEffectVector": "opposite-target"
+      },
+      "verticalFallbackPhase": "idle",
+      "status": "local-review-only"
+    },
+    {
+      "characterId": "black-elephant",
+      "atlasPath": "/reviews/generated/action-sheets-v1/black-elephant.png",
+      "sourceReport": "output/concepts/action-sheets/processed-v1/black-elephant.png.json",
+      "targetVisibleHeightCells": 1.23,
+      "idleVisibleHeight": 264,
+      "runtimeDisplayScale": 1.789090909090909,
+      "frames": [
+        {
+          "row": 0,
+          "column": 0,
+          "anchor": {
+            "x": 192.248,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "anchor": {
+            "x": 191.821,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "anchor": {
+            "x": 191.952,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "anchor": {
+            "x": 191.363,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "anchor": {
+            "x": 191.27,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "anchor": {
+            "x": 191.694,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "anchor": {
+            "x": 192.286,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "anchor": {
+            "x": 191.568,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "anchor": {
+            "x": 191.902,
+            "y": 368,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "anchor": {
+            "x": 191.788,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "anchor": {
+            "x": 192.466,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "anchor": {
+            "x": 192.092,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "anchor": {
+            "x": 191.92,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "anchor": {
+            "x": 192.063,
+            "y": 368,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "anchor": {
+            "x": 191.752,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "anchor": {
+            "x": 192.618,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        }
+      ],
+      "actionContract": {
+        "nativeFacing": "left",
+        "horizontalMirror": "anchor-centered",
+        "verticalRepresentation": "front-facing",
+        "rearEffectVector": "opposite-target"
+      },
+      "verticalFallbackPhase": "idle",
+      "status": "local-review-only"
+    },
+    {
+      "characterId": "black-horse",
+      "atlasPath": "/reviews/generated/action-sheets-v1/black-horse.png",
+      "sourceReport": "output/concepts/action-sheets/processed-v1/black-horse.png.json",
+      "targetVisibleHeightCells": 1.23,
+      "idleVisibleHeight": 280,
+      "runtimeDisplayScale": 1.6868571428571428,
+      "frames": [
+        {
+          "row": 0,
+          "column": 0,
+          "anchor": {
+            "x": 192.351,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "anchor": {
+            "x": 192.911,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "anchor": {
+            "x": 193.134,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "anchor": {
+            "x": 192.711,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "anchor": {
+            "x": 192.338,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "anchor": {
+            "x": 192.996,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "anchor": {
+            "x": 192.935,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "anchor": {
+            "x": 192.731,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "anchor": {
+            "x": 192.24,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "anchor": {
+            "x": 192.445,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "anchor": {
+            "x": 192.056,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "anchor": {
+            "x": 192.5,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "anchor": {
+            "x": 192.127,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "anchor": {
+            "x": 192.277,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "anchor": {
+            "x": 192.744,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "anchor": {
+            "x": 193.023,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        }
+      ],
+      "actionContract": {
+        "nativeFacing": "left",
+        "horizontalMirror": "anchor-centered",
+        "verticalRepresentation": "front-facing",
+        "rearEffectVector": "opposite-target"
+      },
+      "verticalFallbackPhase": "idle",
+      "status": "local-review-only"
+    },
+    {
+      "characterId": "black-chariot",
+      "atlasPath": "/reviews/generated/action-sheets-v1/black-chariot.png",
+      "sourceReport": "output/concepts/action-sheets/processed-v1/black-chariot.png.json",
+      "targetVisibleHeightCells": 1.23,
+      "idleVisibleHeight": 351,
+      "runtimeDisplayScale": 1.3456410256410256,
+      "frames": [
+        {
+          "row": 0,
+          "column": 0,
+          "anchor": {
+            "x": 192.193,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "anchor": {
+            "x": 192.606,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "anchor": {
+            "x": 192.315,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "anchor": {
+            "x": 192.269,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "anchor": {
+            "x": 192.164,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "anchor": {
+            "x": 192.736,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "anchor": {
+            "x": 192.358,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "anchor": {
+            "x": 192.397,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "anchor": {
+            "x": 192.691,
+            "y": 370,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "anchor": {
+            "x": 192.852,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "anchor": {
+            "x": 192.716,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "anchor": {
+            "x": 192.051,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "anchor": {
+            "x": 192.453,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "anchor": {
+            "x": 192.831,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "anchor": {
+            "x": 192.484,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "anchor": {
+            "x": 192.338,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        }
+      ],
+      "actionContract": {
+        "nativeFacing": "left",
+        "horizontalMirror": "anchor-centered",
+        "verticalRepresentation": "front-facing",
+        "rearEffectVector": "opposite-target"
+      },
+      "verticalFallbackPhase": "idle",
+      "status": "local-review-only"
+    },
+    {
+      "characterId": "black-cannon",
+      "atlasPath": "/reviews/generated/action-sheets-v1/black-cannon.png",
+      "sourceReport": "output/concepts/action-sheets/processed-v1/black-cannon.png.json",
+      "targetVisibleHeightCells": 1.23,
+      "idleVisibleHeight": 314,
+      "runtimeDisplayScale": 1.504203821656051,
+      "frames": [
+        {
+          "row": 0,
+          "column": 0,
+          "anchor": {
+            "x": 192.373,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "anchor": {
+            "x": 192.025,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "anchor": {
+            "x": 192.753,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "anchor": {
+            "x": 193.176,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "anchor": {
+            "x": 191.994,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "anchor": {
+            "x": 192.154,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "anchor": {
+            "x": 192.722,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "anchor": {
+            "x": 191.926,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "anchor": {
+            "x": 192.145,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "anchor": {
+            "x": 192.381,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "anchor": {
+            "x": 192.353,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "anchor": {
+            "x": 192.453,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "anchor": {
+            "x": 192.596,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "anchor": {
+            "x": 192.935,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "anchor": {
+            "x": 192.405,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "anchor": {
+            "x": 192.666,
+            "y": 369,
+            "semantic": "support-base-contact"
+          }
+        }
+      ],
+      "actionContract": {
+        "nativeFacing": "left",
+        "horizontalMirror": "anchor-centered",
+        "verticalRepresentation": "front-facing",
+        "rearEffectVector": "opposite-target"
+      },
+      "verticalFallbackPhase": "idle",
+      "status": "local-review-only"
+    }
+  ]
+}

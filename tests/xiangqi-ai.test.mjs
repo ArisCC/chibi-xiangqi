@@ -74,3 +74,21 @@ test("AI returns null for an already terminal position", () => {
   });
   assert.equal(chooseAction(checkmate), null);
 });
+
+test("AI preserves the stalemate winner instead of scoring it as a draw", () => {
+  const stalemate = createPosition({
+    board: { width: 9, height: 10 },
+    sideToMove: "black",
+    pieces: [
+      { id: "red-general", side: "red", type: "general", position: { x: 4, y: 9 } },
+      { id: "black-general", side: "black", type: "general", position: { x: 4, y: 0 } },
+      { id: "black-blocker", side: "black", type: "advisor", position: { x: 4, y: 1 } },
+      { id: "red-rook-left", side: "red", type: "rook", position: { x: 3, y: 1 } },
+      { id: "red-rook-right", side: "red", type: "rook", position: { x: 5, y: 1 } },
+    ],
+  });
+
+  assert.equal(chooseAction(stalemate), null);
+  assert.ok(evaluatePosition(stalemate, "red") > 900_000);
+  assert.ok(evaluatePosition(stalemate, "black") < -900_000);
+});

@@ -18,11 +18,15 @@ function shortestAngle(value) {
 function directionFromCommand(command) {
   const dx = Math.sign(command?.to?.x - command?.from?.x);
   const dy = Math.sign(command?.to?.y - command?.from?.y);
-  if (!Number.isFinite(dx) || !Number.isFinite(dy) || (dx === 0 && dy === 0) || (dx !== 0 && dy !== 0)) {
-    throw new Error("AnimationCommand must describe one orthogonal step");
+  if (!Number.isFinite(dx) || !Number.isFinite(dy) || (dx === 0 && dy === 0)) {
+    throw new Error("AnimationCommand must describe a non-zero board path");
   }
+  // Horse, elephant and advisor actions have both x and y components. Their
+  // side-facing sheets follow the target's horizontal component; vertical-only
+  // actions continue to use the declared vertical representation.
   const facing = dx < 0 ? "left" : dx > 0 ? "right" : dy < 0 ? "up" : "down";
-  return { dx, dy, facing, axis: dx === 0 ? "column" : "row" };
+  const axis = dx !== 0 && dy !== 0 ? "diagonal" : dx === 0 ? "column" : "row";
+  return { dx, dy, facing, axis };
 }
 
 /**
@@ -36,9 +40,8 @@ export function resolveDirectionRender(command, assetContract) {
     throw new Error("asset orientationContract.nativeFacing is required");
   }
   const direction = directionFromCommand(command);
-  const targetVector = VECTORS[direction.facing];
-  const rearVector = { x: targetVector.x === 0 ? 0 : -targetVector.x, y: targetVector.y === 0 ? 0 : -targetVector.y };
-  const isHorizontal = direction.axis === "row";
+  const rearVector = { x: direction.dx === 0 ? 0 : -direction.dx, y: direction.dy === 0 ? 0 : -direction.dy };
+  const isHorizontal = direction.axis === "row" || direction.axis === "diagonal";
   const nativeFacing = assetContract.nativeFacing;
   const horizontalMirror = assetContract.horizontalMirror === "anchor-centered";
   // `front` is an honest non-directional presentation. It must never be
@@ -139,10 +142,13 @@ export const DIRECTION_VECTORS = VECTORS;
 export function getManifestOrientationContract(manifest, kind = "action") {
   const declared = manifest?.orientationContract?.[kind];
   if (declared) return declared;
-  const atlas = manifest?.atlases?.find((entry) => entry.kind === kind);
+  const atlasKind = kind === "walk" ? "directional_walk" : kind;
+  const atlas = manifest?.atlases?.find((entry) => entry.kind === atlasKind);
   const roster = manifest?.roster;
   const capabilities = roster?.directionalCapabilities ?? atlas?.directionalCapabilities;
-  const nativeFacing = roster?.nativeFacing ?? atlas?.nativeFacing ?? "front";
+  const atlasContract = atlas?.orientationContract;
+  const contract = declared ?? atlasContract;
+  const nativeFacing = contract?.nativeFacing ?? contract?.sourceFacing ?? roster?.nativeFacing ?? atlas?.nativeFacing ?? "front";
   const fullyDirectional = capabilities?.fullyDirectional === true;
   return {
     nativeFacing: nativeFacing === "left" || nativeFacing === "right" ? nativeFacing : "front",
@@ -150,5 +156,6 @@ export function getManifestOrientationContract(manifest, kind = "action") {
     directionalRows: fullyDirectional ? DIRECTIONAL_ROWS : undefined,
     verticalRepresentation: fullyDirectional ? "directional-row" : "front-facing",
     rearEffectVector: "opposite-target",
+    ...(contract ?? {}),
   };
 }

@@ -15,13 +15,16 @@
     "test:xiangqi-engine": "node --test tests/xiangqi-engine.test.mjs",
     "test:xiangqi-ai": "node --test tests/xiangqi-ai.test.mjs",
     "test:xiangqi-legacy": "node --test tests/xiangqi-legacy-adapters.test.mjs",
-    "test:xiangqi": "node --test tests/xiangqi-engine.test.mjs tests/xiangqi-ai.test.mjs tests/xiangqi-legacy-adapters.test.mjs",
+    "test:xiangqi": "node --test tests/xiangqi-engine.test.mjs tests/xiangqi-ai.test.mjs tests/xiangqi-legacy-adapters.test.mjs tests/xiangqi-status-text.test.mjs tests/xiangqi-terminal-presentation.test.mjs tests/xiangqi-mode-controller.test.mjs",
     "test:commander-assets": "node --test tests/commander-assets.test.mjs",
-    "test:online-room": "node --test tests/online-room.integration.test.mjs tests/online-room.xiangqi-adapter.test.mjs",
+    "test:online-room": "node --test tests/online-room.integration.test.mjs tests/online-room.xiangqi-adapter.test.mjs tests/online-room-browser-session.test.mjs tests/online-room-reconnect-credential.test.mjs tests/online-room-snapshot-controller.test.mjs",
+    "test:game-modes": "node --test tests/xiangqi-mode-controller.test.mjs tests/xiangqi-terminal-presentation.test.mjs",
+    "test:online-client": "node --test tests/online-room-browser-session.test.mjs tests/online-room-reconnect-credential.test.mjs tests/online-room-snapshot-controller.test.mjs",
     "test:red-cannon-assets": "node --test tests/red-cannon-formal-assets.test.mjs",
     "test:rocket-cannon": "node --test tests/rocket-cannon-rules.test.mjs",
     "test:character-optical": "node --test tests/character-optical-normalizer.test.mjs",
     "test:direction-render": "node --test tests/direction-render-contract.test.mjs",
+    "test:runtime-render": "node --test tests/runtime-render-contract.test.mjs",
     "generate:red-cannon-atlas": "node scripts/generate_red_cannon_atlas.mjs",
     "generate:full-roster-assets": "python3 scripts/generate_full_roster_assets.py --write",
     "generate:character-optical-sizes": "node scripts/generate_character_optical_sizes.mjs --write",
@@ -31,7 +34,8 @@
     "db:generate": "drizzle-kit generate",
     "validate:full-roster-assets": "python3 scripts/validate_full_roster.py",
     "validate:character-assets": "python3 scripts/validate_full_roster.py && python3 scripts/validate_character_assets.py && node scripts/generate_character_optical_sizes.mjs --check && node scripts/check_direction_render_contract.mjs",
-    "test:full-roster-assets": "node --test tests/full-roster-assets.test.mjs"
+    "test:full-roster-assets": "node --test tests/full-roster-assets.test.mjs",
+    "test:action-sheet-review": "node --test tests/action-sheet-review-overrides.test.mjs tests/xiangqi-board-geometry.test.mjs"
   },
   "dependencies": {
     "drizzle-orm": "0.45.2",

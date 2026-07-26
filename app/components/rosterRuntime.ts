@@ -12,8 +12,24 @@ import redCommander from "../../character-assets/manifests/red-commander.json";
 import redElephant from "../../character-assets/manifests/red-elephant.json";
 import redHorse from "../../character-assets/manifests/red-horse.json";
 import redPawn from "../../character-assets/manifests/red-pawn.json";
+import blackAdvisorDirectionalAnchors from "../../character-assets/anchors/black-advisor-directional-walk-provisional-v1.json";
+import blackCannonDirectionalAnchors from "../../character-assets/anchors/black-cannon-directional-walk-provisional-v1.json";
+import blackChariotDirectionalAnchors from "../../character-assets/anchors/black-chariot-directional-walk-provisional-v1.json";
+import blackCommanderDirectionalAnchors from "../../character-assets/anchors/black-commander-directional-walk-provisional-v1.json";
+import blackElephantDirectionalAnchors from "../../character-assets/anchors/black-elephant-directional-walk-provisional-v1.json";
+import blackHorseDirectionalAnchors from "../../character-assets/anchors/black-horse-directional-walk-provisional-v1.json";
+import blackPawnDirectionalAnchors from "../../character-assets/anchors/black-pawn-directional-walk-v1.json";
+import redAdvisorDirectionalAnchors from "../../character-assets/anchors/red-advisor-directional-walk-provisional-v1.json";
+import redCannonDirectionalAnchors from "../../character-assets/anchors/red-cannon-directional-walk-provisional-v1.json";
+import redChariotDirectionalAnchors from "../../character-assets/anchors/red-chariot-directional-walk-provisional-v1.json";
+import redCommanderDirectionalAnchors from "../../character-assets/anchors/red-commander-directional-walk-v1.json";
+import redElephantDirectionalAnchors from "../../character-assets/anchors/red-elephant-directional-walk-provisional-v1.json";
+import redHorseDirectionalAnchors from "../../character-assets/anchors/red-horse-directional-walk-provisional-v1.json";
+import redPawnDirectionalAnchors from "../../character-assets/anchors/red-pawn-directional-walk-provisional-v1.json";
 import opticalProfiles from "../../character-assets/size-profiles/optical-size-profiles-v1.json";
+import actionSheetReviewOverrides from "./actionSheetReviewOverrides.json";
 import { getManifestOrientationContract } from "../domain/directionRenderContract.js";
+import { framesFromAnchorDocument } from "../domain/runtimeRenderContract.js";
 
 type Manifest = {
   characterId: string;
@@ -23,6 +39,12 @@ type Manifest = {
   roster?: { nativeFacing?: string; directionalCapabilities?: { fullyDirectional?: boolean } };
 };
 type Frame = { row: number; column: number; anchor: { x: number; y: number } };
+type RuntimeAtlas = {
+  path: string;
+  frames: Frame[];
+  orientationContract: Record<string, unknown>;
+  verticalFallbackPhase?: "idle";
+};
 
 export type RuntimeRole = {
   characterId: string;
@@ -31,6 +53,8 @@ export type RuntimeRole = {
   scale: number;
   frames: Frame[];
   actionContract: Record<string, unknown>;
+  atlases: { action: RuntimeAtlas; walk: RuntimeAtlas };
+  reviewActionSheet?: boolean;
 };
 
 const MANIFESTS = [
@@ -40,6 +64,25 @@ const MANIFESTS = [
 
 const PROFILE_BY_ID = new Map(opticalProfiles.characters.map((profile) => [profile.characterId, profile]));
 const MANIFEST_BY_ID = new Map(MANIFESTS.map((manifest) => [manifest.characterId, manifest]));
+const REVIEW_OVERRIDE_BY_ID = new Map(
+  actionSheetReviewOverrides.characters.map((entry) => [entry.characterId, entry]),
+);
+const DIRECTIONAL_ANCHORS_BY_ID = new Map<string, unknown>([
+  ["black-advisor", blackAdvisorDirectionalAnchors],
+  ["black-cannon", blackCannonDirectionalAnchors],
+  ["black-chariot", blackChariotDirectionalAnchors],
+  ["black-commander", blackCommanderDirectionalAnchors],
+  ["black-elephant", blackElephantDirectionalAnchors],
+  ["black-horse", blackHorseDirectionalAnchors],
+  ["black-pawn", blackPawnDirectionalAnchors],
+  ["red-advisor", redAdvisorDirectionalAnchors],
+  ["red-cannon", redCannonDirectionalAnchors],
+  ["red-chariot", redChariotDirectionalAnchors],
+  ["red-commander", redCommanderDirectionalAnchors],
+  ["red-elephant", redElephantDirectionalAnchors],
+  ["red-horse", redHorseDirectionalAnchors],
+  ["red-pawn", redPawnDirectionalAnchors],
+]);
 
 const ROLE_BY_ENGINE_TYPE: Record<string, string> = {
   general: "commander",
@@ -60,14 +103,57 @@ function buildRole(characterId: string): RuntimeRole {
   const profile = PROFILE_BY_ID.get(characterId);
   if (!manifest || !profile) throw new Error(`Missing formal runtime roster entry: ${characterId}`);
   const atlas = manifest.atlases.find((entry) => entry.kind === "action");
-  if (!atlas) throw new Error(`Missing action atlas for ${characterId}`);
+  const directionalAtlas = manifest.atlases.find((entry) => entry.kind === "directional_walk");
+  const directionalAnchors = DIRECTIONAL_ANCHORS_BY_ID.get(characterId);
+  if (!atlas || !directionalAtlas || !directionalAnchors) throw new Error(`Missing runtime atlas contract for ${characterId}`);
+  const reviewOverride = REVIEW_OVERRIDE_BY_ID.get(characterId);
+  if (reviewOverride) {
+    const frames = reviewOverride.frames.map((frame) => ({
+      row: frame.row,
+      column: frame.column,
+      anchor: { x: frame.anchor.x, y: frame.anchor.y },
+    }));
+    const actionAtlas: RuntimeAtlas = {
+      path: reviewOverride.atlasPath,
+      frames,
+      orientationContract: reviewOverride.actionContract,
+    };
+    return {
+      characterId,
+      displayName: manifest.displayName,
+      atlasPath: reviewOverride.atlasPath,
+      scale: reviewOverride.runtimeDisplayScale,
+      frames,
+      actionContract: reviewOverride.actionContract,
+      atlases: {
+        action: actionAtlas,
+        walk: { ...actionAtlas, verticalFallbackPhase: "idle" },
+      },
+      reviewActionSheet: true,
+    };
+  }
+  const actionFrames = profile.frames.map((frame) => ({ row: frame.row, column: frame.column, anchor: frame.anchor }));
+  const actionContract = getManifestOrientationContract(manifest, "action") as Record<string, unknown>;
+  const walkContract = getManifestOrientationContract(manifest, "walk") as Record<string, unknown>;
+  const walkFrames = framesFromAnchorDocument(directionalAnchors);
+  const actionRuntimeAtlas: RuntimeAtlas = {
+    path: publicPath(atlas.path),
+    frames: actionFrames,
+    orientationContract: actionContract,
+  };
+  const walkRuntimeAtlas: RuntimeAtlas = {
+    path: publicPath(directionalAtlas.path),
+    frames: walkFrames,
+    orientationContract: walkContract,
+  };
   return {
     characterId,
     displayName: manifest.displayName,
-    atlasPath: publicPath(atlas.path),
+    atlasPath: actionRuntimeAtlas.path,
     scale: profile.recommendedRuntimeDisplayScale,
-    frames: profile.frames.map((frame) => ({ row: frame.row, column: frame.column, anchor: frame.anchor })),
-    actionContract: getManifestOrientationContract(manifest, "action") as Record<string, unknown>,
+    frames: actionFrames,
+    actionContract,
+    atlases: { action: actionRuntimeAtlas, walk: walkRuntimeAtlas },
   };
 }
 

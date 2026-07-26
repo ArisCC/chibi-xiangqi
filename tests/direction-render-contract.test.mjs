@@ -56,6 +56,32 @@ test("shared resolver maps every orthogonal action direction from AnimationComma
   }
 });
 
+test("horse, elephant and advisor paths face their horizontal target component", () => {
+  const leftContract = {
+    nativeFacing: "left",
+    horizontalMirror: "anchor-centered",
+    verticalRepresentation: "front-facing",
+    rearEffectVector: "opposite-target",
+  };
+  const horseRight = resolveDirectionRender(
+    { from: { x: 1, y: 9 }, to: { x: 2, y: 7 } },
+    leftContract,
+  );
+  assert.equal(horseRight.facing, "right");
+  assert.equal(horseRight.axis, "diagonal");
+  assert.equal(horseRight.mirrorX, true);
+  assert.deepEqual(horseRight.rearVector, { x: -1, y: 1 });
+
+  const elephantLeft = resolveDirectionRender(
+    { from: { x: 6, y: 9 }, to: { x: 4, y: 7 } },
+    leftContract,
+  );
+  assert.equal(elephantLeft.facing, "left");
+  assert.equal(elephantLeft.axis, "diagonal");
+  assert.equal(elephantLeft.mirrorX, false);
+  assert.deepEqual(elephantLeft.rearVector, { x: 1, y: 1 });
+});
+
 test("directional walk rows and honest cannon vertical limitation use the same resolver", () => {
   const commander = manifests.find((manifest) => manifest.characterId === "red-commander");
   const pawn = manifests.find((manifest) => manifest.characterId === "black-pawn");

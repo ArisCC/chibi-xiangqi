@@ -32,6 +32,13 @@ const MATE_SCORE = 1_000_000;
 const MAX_DEPTH = 8;
 const MAX_NODES = 100_000;
 
+function terminalWinnerScore(status, perspective, plyFromRoot = 0) {
+  if (status.winner === null) return null;
+  return status.winner === perspective
+    ? MATE_SCORE - plyFromRoot
+    : -MATE_SCORE + plyFromRoot;
+}
+
 function assertSide(side) {
   if (side !== "red" && side !== "black") throw new TypeError(`Unknown AI side: ${side}`);
 }
@@ -83,8 +90,9 @@ function positionalValue(piece) {
 export function evaluatePosition(position, perspective = position.sideToMove) {
   assertSide(perspective);
   const status = getGameStatus(position);
-  if (status.kind === "checkmate") return status.winner === perspective ? MATE_SCORE : -MATE_SCORE;
-  if (status.kind === "stalemate" || status.kind.startsWith("draw-")) return 0;
+  const terminalWinner = terminalWinnerScore(status, perspective);
+  if (terminalWinner !== null) return terminalWinner;
+  if (status.isTerminal) return 0;
 
   let redScore = 0;
   for (const piece of position.pieces) {
@@ -96,10 +104,8 @@ export function evaluatePosition(position, perspective = position.sideToMove) {
 
 function terminalScore(position, perspective, plyFromRoot) {
   const status = getGameStatus(position);
-  if (status.kind === "checkmate") {
-    const mate = status.winner === perspective ? MATE_SCORE - plyFromRoot : -MATE_SCORE + plyFromRoot;
-    return mate;
-  }
+  const terminalWinner = terminalWinnerScore(status, perspective, plyFromRoot);
+  if (terminalWinner !== null) return terminalWinner;
   if (status.isTerminal) return 0;
   return null;
 }

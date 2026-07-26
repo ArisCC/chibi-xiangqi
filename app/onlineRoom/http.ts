@@ -1,11 +1,8 @@
 import { roomErrorResponse } from "./errors.js";
+import { readReconnectCredential } from "./reconnectCredential.js";
 
-export function reconnectToken(request: Request, url = new URL(request.url)): string | undefined {
-  const headerToken = request.headers.get("x-room-reconnect-token");
-  if (headerToken) return headerToken;
-  const authorization = request.headers.get("authorization");
-  if (authorization?.startsWith("Bearer ")) return authorization.slice("Bearer ".length).trim();
-  return url.searchParams.get("token") ?? undefined;
+export function reconnectToken(request: Request): string | undefined {
+  return readReconnectCredential(request.headers);
 }
 
 export async function jsonBody(request: Request): Promise<Record<string, unknown>> {

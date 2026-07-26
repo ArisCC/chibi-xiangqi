@@ -8,6 +8,7 @@ import {
   getGameStatus,
   getLegalActions,
   isCheckmate,
+  isDraw,
   isInCheck,
   isStalemate,
   newGame,
@@ -327,7 +328,37 @@ test("checkmate and stalemate are distinct terminal states", () => {
     ],
   });
   assert.equal(isStalemate(stalemate), true);
-  assert.equal(getGameStatus(stalemate).kind, "stalemate");
+  assert.deepEqual(getGameStatus(stalemate), {
+    kind: "stalemate",
+    sideToMove: "black",
+    inCheck: false,
+    winner: "red",
+    isTerminal: true,
+    legalActionCount: 0,
+  });
+  assert.equal(isDraw(stalemate), false);
+
+  const redStalemate = createPosition({
+    board: { width: 9, height: 10 },
+    sideToMove: "red",
+    pieces: [
+      { id: "red-general", side: "red", type: "general", position: { x: 4, y: 9 } },
+      { id: "black-general", side: "black", type: "general", position: { x: 4, y: 0 } },
+      { id: "red-blocker", side: "red", type: "advisor", position: { x: 4, y: 8 } },
+      { id: "black-rook-left", side: "black", type: "rook", position: { x: 3, y: 8 } },
+      { id: "black-rook-right", side: "black", type: "rook", position: { x: 5, y: 8 } },
+    ],
+  });
+  assert.equal(isStalemate(redStalemate), true);
+  assert.deepEqual(getGameStatus(redStalemate), {
+    kind: "stalemate",
+    sideToMove: "red",
+    inCheck: false,
+    winner: "black",
+    isTerminal: true,
+    legalActionCount: 0,
+  });
+  assert.equal(isDraw(redStalemate), false);
 });
 
 test("forged, stale, and extra-field Actions are rejected at the apply seam", () => {

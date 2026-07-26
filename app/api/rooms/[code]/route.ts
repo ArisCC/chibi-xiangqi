@@ -12,7 +12,7 @@ export async function GET(
     const afterVersion = afterVersionValue === null ? -1 : Number(afterVersionValue);
     const result = await createOnlineRoomRuntime().getState({
       code,
-      reconnectToken: reconnectToken(request, url),
+      reconnectToken: reconnectToken(request),
       afterVersion,
     });
     return Response.json(result);

@@ -52,8 +52,10 @@
 
 **RosterRuntime**：`app/components/rosterRuntime.ts` 從 14 份 formal manifest、generated optical registry 與 action atlas 建立 runtime identity；每角色每 action frame 使用同一角色 scale 與 semantic anchor。target 在 hit/commit 前保留，commit 只移除 target，actor 回 clean idle，無 persistent VFX。
 
-**SinglePlayer**：`app/components/XiangqiGame.tsx` 預設紅方人類、黑方 deterministic bounded alpha-beta AI（簡單／普通），AI 只取 engine legal Action 並以非阻塞 timer 回應。
+**ComputerMode**：`computer` 模式固定紅方玩家、黑方 deterministic bounded alpha-beta AI（簡單／普通）；AI 只取 engine legal Action 並以非阻塞 timer 回應。
 
-**OnlineRoom**：`app/onlineRoom/engineAdapter.js` 是線上唯一 full-engine adapter；D1 使用 `.openai/hosting.json` 的 `DB` binding、`drizzle/0000_online_room.sql` schema，room version 與 reconnect token fail closed。Vinext local 沒有 D1 時只用 module-local MemoryRoomStore 供兩分頁 QA；production 仍只走 D1。Sites access 維持 owner-only。
+**HotseatMode**：`hotseat` 模式由同一裝置上的紅黑雙方輪流操作，完全共用 engine legal Action／apply／AnimationCommand；不啟動 AI，終局以「紅方勝／黑方勝」共享裝置視角呈現。
+
+**OnlineRoom**：`online` 模式使用 `app/onlineRoom/engineAdapter.js` 的 full-engine adapter；D1 使用 `.openai/hosting.json` 的 `DB` binding、`drizzle/0000_online_room.sql` schema。邀請 URL 只允許 `room` code，reconnect credential 只由 request header 傳輸並保存在各分頁 `sessionStorage`，server 仍只保存 token hash。snapshot controller 拒絕版本倒退／重播，單一 unseen move 保留 target 至動畫 commit；rematch 必須紅黑雙方同意。Vinext local 沒有 D1 時只用 module-local MemoryRoomStore 供隔離 browser context QA；production 仍只走 D1。Sites access 維持 owner-only。
 
 **PredeployGate**：`npm run validate:character-assets` 會跑完整 14/14 roster validator、optical registry check、direction matrix gate；`npm run test:direction-render` 另外 table-drive walk/action 四正交方向，防止新增角色把 backward-facing attack 帶回 production。

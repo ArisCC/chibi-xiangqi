@@ -75,6 +75,13 @@ test("two clients create, join, sync, reject stale/wrong-side/invalid moves, rec
   assert.equal(joined.player.reconnectToken, BLACK_TOKEN);
   assert.notEqual(created.player.reconnectToken, joined.player.reconnectToken);
   assert.equal(joined.room.players.length, 2);
+  const refreshedBlack = await service.joinRoom({
+    code: created.room.code,
+    reconnectToken: joined.player.reconnectToken,
+  });
+  assert.equal(refreshedBlack.reconnected, true);
+  assert.equal(refreshedBlack.room.you.side, "black");
+  assert.equal(refreshedBlack.player.reconnectToken, BLACK_TOKEN);
   const persistedPlayers = [...store.players.values()];
   const persistedTokenFields = JSON.stringify(persistedPlayers);
   assert.doesNotMatch(persistedTokenFields, new RegExp(RED_TOKEN));
