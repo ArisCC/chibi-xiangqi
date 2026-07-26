@@ -1,3 +1,10 @@
+import dynamic from "next/dynamic";
+
+const ThreeDice = dynamic(
+  () => import("./ThreeDice").then((module) => module.ThreeDice),
+  { ssr: false, loading: () => <div className="xiangqi-three-die is-loading" aria-hidden="true" /> },
+);
+
 type OpeningRoll = {
   round: number;
   yourRoll: number | null;
@@ -7,10 +14,9 @@ type OpeningRoll = {
   black: number | null;
 };
 
-const DIE = ["?", "⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
-
 function Die({ label, value, rolling = false, tone = "plain" }: { label: string; value: number | null; rolling?: boolean; tone?: "plain" | "red" | "black" }) {
-  return <div className={`xiangqi-die-card tone-${tone}`}><span>{label}</span><strong className={rolling ? "is-rolling" : ""} aria-label={value ? `${value}點` : "尚未擲骰"}>{DIE[value ?? 0]}</strong><small>{value ? `${value} 點` : "尚未擲"}</small></div>;
+  const visibleValue = rolling ? null : value;
+  return <div className={`xiangqi-die-card tone-${tone}`}><span>{label}</span><ThreeDice value={visibleValue} rolling={rolling} /><small>{rolling ? "滾動中" : visibleValue ? `${visibleValue} 點` : "尚未擲"}</small></div>;
 }
 
 export function XiangqiOpeningRoll({ roll, active, rolling, onRoll }: { roll: OpeningRoll; active: boolean; rolling: boolean; onRoll: () => void }) {
