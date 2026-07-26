@@ -29,6 +29,16 @@ import { formatXiangqiStatus } from "./xiangqiStatusText.js";
 import { resolveRuntimeRender } from "../domain/runtimeRenderContract.js";
 import { getCheckPresentation } from "../domain/xiangqiCheckPresentation.js";
 import { XiangqiOpeningRoll } from "./XiangqiOpeningRoll";
+import {
+  DEFAULT_XIANGQI_AUDIO_PREFERENCES,
+  cueForBoardInteraction,
+  createCommittedAudioTracker,
+  createProgrammaticAudioEngine,
+  getUnseenOnlineAudioCommits,
+  loadXiangqiAudioPreferences,
+  normalizeXiangqiAudioVolume,
+  saveXiangqiAudioPreferences,
+} from "../domain/xiangqiAudio.js";
 
 type Mode = "computer" | "hotseat" | "online";
 type Position = ReturnType<typeof newGame>;
@@ -99,6 +109,9 @@ export function XiangqiGame({ initialPosition = newGame() }: XiangqiGameProps = 
   const [openingRoll, setOpeningRoll] = useState<RoomSnapshot["openingRoll"]>(null);
   const [diceAnimating, setDiceAnimating] = useState(false);
   const [checkNotice, setCheckNotice] = useState<ReturnType<typeof getCheckPresentation>>(null);
+  const [audioEnabled, setAudioEnabled] = useState(DEFAULT_XIANGQI_AUDIO_PREFERENCES.enabled);
+  const [audioVolume, setAudioVolume] = useState(DEFAULT_XIANGQI_AUDIO_PREFERENCES.volume);
+  const [audioPreferencesReady, setAudioPreferencesReady] = useState(false);
   const imageCache = useRef(new Map<string, HTMLImageElement>());
   const animationRef = useRef<BoardAnimation | null>(null);
   const roomClientRef = useRef<OnlineRoomClient<string, EngineAction> | null>(null);
@@ -107,6 +120,64 @@ export function XiangqiGame({ initialPosition = newGame() }: XiangqiGameProps = 
   const roomVersionRef = useRef(-1);
   const pendingRoomPositionRef = useRef<Position | null>(null);
   const checkNoticeTimerRef = useRef<number | null>(null);
+  const audioEngineRef = useRef<ReturnType<typeof createProgrammaticAudioEngine> | null>(null);
+  const audioEnabledRef = useRef(audioEnabled);
+  const audioVolumeRef = useRef(audioVolume);
+  const audioUnlockedRef = useRef(false);
+  const committedAudioRef = useRef(createCommittedAudioTracker());
+  const localGameEpochRef = useRef(0);
+
+  useEffect(() => {
+    const preferences = loadXiangqiAudioPreferences(window.localStorage);
+    audioEnabledRef.current = preferences.enabled;
+    audioVolumeRef.current = preferences.volume;
+    const initializePreferences = window.setTimeout(() => {
+      setAudioEnabled(preferences.enabled);
+      setAudioVolume(preferences.volume);
+      setAudioPreferencesReady(true);
+    }, 0);
+
+    const engine = createProgrammaticAudioEngine();
+    audioEngineRef.current = engine;
+    const unlockFromGesture = () => {
+      audioUnlockedRef.current = true;
+      document.removeEventListener("pointerdown", unlockFromGesture, true);
+      document.removeEventListener("keydown", unlockFromGesture, true);
+      void engine.unlock();
+    };
+    document.addEventListener("pointerdown", unlockFromGesture, true);
+    document.addEventListener("keydown", unlockFromGesture, true);
+    return () => {
+      window.clearTimeout(initializePreferences);
+      document.removeEventListener("pointerdown", unlockFromGesture, true);
+      document.removeEventListener("keydown", unlockFromGesture, true);
+      audioEngineRef.current = null;
+      void engine.close();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!audioPreferencesReady) return;
+    saveXiangqiAudioPreferences(window.localStorage, { enabled: audioEnabled, volume: audioVolume });
+  }, [audioEnabled, audioPreferencesReady, audioVolume]);
+
+  const playAudio = useCallback((cues: string[]) => {
+    const engine = audioEngineRef.current;
+    if (!audioEnabledRef.current || !audioUnlockedRef.current || !engine || cues.length === 0) return;
+    void engine.unlock().then((unlocked) => {
+      if (unlocked && audioEnabledRef.current) engine.play(cues, audioVolumeRef.current);
+    });
+  }, []);
+
+  const emitCommittedAudio = useCallback((commitId: string, action: EngineAction, nextPosition: Position, playerSide: "red" | "black" | null) => {
+    const cues = committedAudioRef.current.accept({
+      commitId,
+      action,
+      status: getGameStatus(nextPosition),
+      playerSide,
+    });
+    playAudio(cues);
+  }, [playAudio]);
 
   const gameStatus = getGameStatus(position);
   const terminalPresentation = gameStatus.isTerminal
@@ -197,22 +268,33 @@ export function XiangqiGame({ initialPosition = newGame() }: XiangqiGameProps = 
     const before = position;
     try {
       const applied = applyAction(before, action);
+      emitCommittedAudio(
+        `local:${localGameEpochRef.current}:${applied.position.ply}`,
+        action,
+        applied.position,
+        mode === "computer" ? "red" : null,
+      );
       animateApplied(before, applied);
       setSelectedPieceId(null);
     } catch {
       setRoomMessage("這裡不能走");
+      playAudio(["invalid"]);
     }
-  }, [animateApplied, animation, gameStatus.isTerminal, position]);
+  }, [animateApplied, animation, emitCommittedAudio, gameStatus.isTerminal, mode, playAudio, position]);
 
   useEffect(() => {
     if (!modePolicy.shouldTriggerAi) return undefined;
     const positionAtSearch = position;
     const timer = window.setTimeout(() => {
       const action = chooseAction(positionAtSearch, { difficulty });
-      if (action) animateApplied(positionAtSearch, applyAction(positionAtSearch, action));
+      if (action) {
+        const applied = applyAction(positionAtSearch, action);
+        emitCommittedAudio(`local:${localGameEpochRef.current}:${applied.position.ply}`, action, applied.position, "red");
+        animateApplied(positionAtSearch, applied);
+      }
     }, 40);
     return () => window.clearTimeout(timer);
-  }, [difficulty, modePolicy.shouldTriggerAi, position, animateApplied]);
+  }, [difficulty, modePolicy.shouldTriggerAi, position, animateApplied, emitCommittedAudio]);
 
   const acceptRoom = useCallback((response: RoomResponse) => {
     const snapshot = response.room;
@@ -237,6 +319,21 @@ export function XiangqiGame({ initialPosition = newGame() }: XiangqiGameProps = 
     if (transition.kind === "metadata") return true;
 
     const nextPosition = deserializePosition(snapshot.state);
+    const nextStatus = getGameStatus(nextPosition);
+    const onlineCommits = getUnseenOnlineAudioCommits({
+      currentVersion: previousVersion,
+      snapshotVersion: snapshot.version,
+      actions: snapshot.actions,
+      status: nextStatus,
+      roomCode: snapshot.code,
+    });
+    for (const commit of onlineCommits) {
+      const cues = committedAudioRef.current.accept({
+        ...commit,
+        playerSide: snapshot.you?.side ?? null,
+      });
+      playAudio(cues);
+    }
     roomVersionRef.current = snapshot.version;
     setRoomVersion(snapshot.version);
     setSelectedPieceId(null);
@@ -267,7 +364,7 @@ export function XiangqiGame({ initialPosition = newGame() }: XiangqiGameProps = 
       setRoomMessage("");
     }
     return true;
-  }, [animateApplied, announceCheck]);
+  }, [animateApplied, announceCheck, playAudio]);
 
   const rememberRoomSession = useCallback((response: RoomResponse, client: OnlineRoomClient<string, EngineAction>) => {
     const reconnectToken = response.player?.reconnectToken ?? client.getReconnectToken();
@@ -410,16 +507,35 @@ export function XiangqiGame({ initialPosition = newGame() }: XiangqiGameProps = 
       roomVersionRef.current = response.room.version;
       setRoomVersion(response.room.version); setRoomStatus(response.room.status); setRoomRematch(response.room.rematch); setSelectedPieceId(null);
       const applied = { position: next, animationCommand: { type: action.type, actorId: action.actorId, from: action.from, to: action.to, capture: action.type === "capture" ? { targetId: action.targetId, targetType: "piece" } : null } } as { position: Position; animationCommand: AnimationCommand };
+      emitCommittedAudio(`online:${roomCode}:${response.room.version}`, action, next, response.room.you?.side ?? roomSide);
       animateApplied(before, applied);
     } catch (error) { setRoomMessage(roomErrorText(error, "這一步沒有完成")); }
   };
 
   const selectPoint = (point: { x: number; y: number }) => {
-    if (!canSelect) return;
     const occupant = pieceAt(position, point);
-    if (occupant && occupant.side === position.sideToMove) { setSelectedPieceId(occupant.id); setRoomMessage(""); return; }
     const action = legalActions.find((candidate) => pointKey(candidate.to) === pointKey(point));
-    if (!action) { if (selectedPieceId) setRoomMessage("這裡不能走"); return; }
+    const interactionCue = cueForBoardInteraction({
+      canSelect,
+      isOwnTurnPiece: Boolean(occupant && occupant.side === position.sideToMove),
+      hasLegalAction: Boolean(action),
+    });
+    if (!canSelect) {
+      setRoomMessage("目前不能操作棋盤");
+      if (interactionCue) playAudio([interactionCue]);
+      return;
+    }
+    if (occupant && occupant.side === position.sideToMove) {
+      setSelectedPieceId(occupant.id);
+      setRoomMessage("");
+      if (interactionCue) playAudio([interactionCue]);
+      return;
+    }
+    if (!action) {
+      setRoomMessage(selectedPieceId ? "這裡不能走" : "請先選擇目前回合的棋子");
+      if (interactionCue) playAudio([interactionCue]);
+      return;
+    }
     if (mode === "online") void sendOnlineAction(action); else applyLocalAction(action);
   };
 
@@ -427,6 +543,7 @@ export function XiangqiGame({ initialPosition = newGame() }: XiangqiGameProps = 
   const applyResetState = (nextMode: Mode) => {
     const resetState = createModeResetState(nextMode, newGame()) as ReturnType<typeof createModeResetState> & { position: Position };
     positionRef.current = resetState.position;
+    localGameEpochRef.current += 1;
     roomVersionRef.current = resetState.roomVersion;
     pendingRoomPositionRef.current = null;
     animationRef.current = null;
@@ -473,6 +590,25 @@ export function XiangqiGame({ initialPosition = newGame() }: XiangqiGameProps = 
           ? "已同意再戰，等待對手"
           : "對局結束";
   const controls = <div className="xiangqi-controls">
+    <div className="xiangqi-audio-controls" role="group" aria-label="遊戲音效">
+      <button type="button" aria-pressed={audioEnabled} onClick={() => {
+        const nextEnabled = !audioEnabledRef.current;
+        audioEnabledRef.current = nextEnabled;
+        setAudioEnabled(nextEnabled);
+        if (nextEnabled) {
+          audioUnlockedRef.current = true;
+          void audioEngineRef.current?.unlock();
+        }
+      }}>{audioEnabled ? "音效：開" : "音效：關"}</button>
+      <label className="xiangqi-control-label">音量
+        <input type="range" min="0" max="1" step="0.05" value={audioVolume} disabled={!audioEnabled} aria-label="遊戲音效音量" onChange={(event) => {
+          const nextVolume = normalizeXiangqiAudioVolume(event.target.value);
+          audioVolumeRef.current = nextVolume;
+          setAudioVolume(nextVolume);
+        }} />
+        <output aria-live="off">{Math.round(audioVolume * 100)}%</output>
+      </label>
+    </div>
     {mode === "computer" && <label className="xiangqi-control-label">難度<select aria-label="電腦難度" value={difficulty} onChange={(event) => setDifficulty(event.target.value as "easy" | "normal")}><option value="easy">簡單</option><option value="normal">普通</option></select></label>}
     {mode === "online" && !roomCode && <div className="xiangqi-online-controls"><button type="button" onClick={() => void createRoom()}>建立房間</button><div className="xiangqi-join-row"><input value={joinCode} onChange={(event) => setJoinCode(event.target.value.toUpperCase())} placeholder="六位房間碼" aria-label="六位房間碼" maxLength={6} autoCapitalize="characters" /><button type="button" onClick={() => void joinRoom()} disabled={joinCode.trim().length !== 6}>加入</button></div></div>}
     {mode === "online" && roomCode && <div className="xiangqi-online-session"><div className="xiangqi-room-code"><span>房間碼</span><strong>{roomCode}</strong></div><p aria-live="polite">{onlinePhaseMessage}</p><div className="xiangqi-online-actions"><button type="button" onClick={() => void copyInviteLink()}>複製邀請連結</button><button type="button" onClick={leaveRoom}>離開房間</button></div></div>}
