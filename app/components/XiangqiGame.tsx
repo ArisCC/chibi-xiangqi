@@ -578,7 +578,6 @@ export function XiangqiGame({ initialPosition = newGame() }: XiangqiGameProps = 
   };
   const selectedPiece = selectedPieceId ? position.pieces.find((piece) => piece.id === selectedPieceId) : null;
   const selectedName = selectedPiece ? `${selectedPiece.side === "red" ? "紅" : "黑"}${TYPE_NAME[selectedPiece.type]}` : "";
-  const selectablePieces = canSelect ? position.pieces.filter((piece) => piece.side === position.sideToMove) : [];
   const onlinePhaseMessage = mode !== "online" || !roomCode
     ? ""
     : roomStatus === "waiting"
@@ -614,7 +613,6 @@ export function XiangqiGame({ initialPosition = newGame() }: XiangqiGameProps = 
     {mode === "online" && !roomCode && <div className="xiangqi-online-controls"><button type="button" onClick={() => void createRoom()}>建立房間</button><div className="xiangqi-join-row"><input value={joinCode} onChange={(event) => setJoinCode(event.target.value.toUpperCase())} placeholder="六位房間碼" aria-label="六位房間碼" maxLength={6} autoCapitalize="characters" /><button type="button" onClick={() => void joinRoom()} disabled={joinCode.trim().length !== 6}>加入</button></div></div>}
     {mode === "online" && roomCode && <div className="xiangqi-online-session"><div className="xiangqi-room-code"><span>房間碼</span><strong>{roomCode}</strong></div><p aria-live="polite">{onlinePhaseMessage}</p><div className="xiangqi-online-actions"><button type="button" onClick={() => void copyInviteLink()}>複製邀請連結</button><button type="button" onClick={leaveRoom}>離開房間</button></div></div>}
     {mode === "online" && openingRoll && (roomStatus === "rolling" || roomVersion === 0) && <XiangqiOpeningRoll roll={openingRoll} active={roomStatus === "active"} rolling={diceAnimating} onRoll={() => void rollOpeningDie()} />}
-    {selectablePieces.length > 0 && <label className="xiangqi-control-label">選擇棋子<select aria-label="選擇棋子" value={selectedPieceId ?? ""} onChange={(event) => { const piece = position.pieces.find((candidate) => candidate.id === event.target.value); if (piece) selectPoint(piece.position); }}><option value="">請選擇</option>{selectablePieces.map((piece) => <option key={piece.id} value={piece.id}>{`${piece.side === "red" ? "紅" : "黑"}${TYPE_NAME[piece.type]}（${piece.position.x + 1},${piece.position.y + 1}）`}</option>)}</select></label>}
     {selectedPiece && <div className="xiangqi-selection" aria-live="polite"><strong>{selectedName}</strong></div>}
     {roomMessage && <p className="xiangqi-feedback" role="status">{roomMessage}</p>}
     {selectedPiece && legalActions.length > 0 && <div className="xiangqi-legal-list" aria-label="合法目標"><span className="xiangqi-visually-hidden">合法目標</span>{legalActions.map((action) => <button type="button" key={`${action.actorId}-${pointKey(action.to)}`} onClick={() => mode === "online" ? void sendOnlineAction(action) : applyLocalAction(action)}>{actionLabel(action, position)}</button>)}</div>}
