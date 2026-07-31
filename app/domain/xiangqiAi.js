@@ -14,8 +14,19 @@ import {
 } from "./xiangqiEngine.js";
 
 export const AI_DIFFICULTIES = Object.freeze({
-  easy: Object.freeze({ depth: 1, maxNodes: 96 }),
-  normal: Object.freeze({ depth: 2, maxNodes: 512 }),
+  beginner: Object.freeze({ depth: 1, maxNodes: 24, strategy: "deterministic-legal" }),
+  easy: Object.freeze({ depth: 1, maxNodes: 96, strategy: "greedy" }),
+  normal: Object.freeze({ depth: 2, maxNodes: 1024, strategy: "minimax" }),
+  hard: Object.freeze({ depth: 3, maxNodes: 3000, strategy: "minimax" }),
+  expert: Object.freeze({ depth: 3, maxNodes: 6000, strategy: "minimax" }),
+});
+
+export const AI_DIFFICULTY_LABELS = Object.freeze({
+  beginner: "入門",
+  easy: "簡單",
+  normal: "普通",
+  hard: "困難",
+  expert: "高手",
 });
 
 const MATERIAL = Object.freeze({
@@ -50,6 +61,15 @@ function signFor(side) {
 function clampInteger(value, minimum, maximum, label) {
   if (!Number.isInteger(value)) throw new TypeError(`${label} must be an integer`);
   return Math.min(maximum, Math.max(minimum, value));
+}
+
+function stableIndex(value, length) {
+  let hash = 2166136261;
+  for (const character of String(value)) {
+    hash ^= character.charCodeAt(0);
+    hash = Math.imul(hash, 16777619);
+  }
+  return (hash >>> 0) % length;
 }
 
 function compareSearchActions(first, second) {
@@ -116,7 +136,7 @@ function searchConfig(options = {}) {
   if (!defaults) throw new TypeError(`Unknown AI difficulty: ${difficulty}`);
   const depth = clampInteger(options.depth ?? defaults.depth, 1, MAX_DEPTH, "AI depth");
   const maxNodes = clampInteger(options.maxNodes ?? defaults.maxNodes, 1, MAX_NODES, "AI maxNodes");
-  return { difficulty, depth, maxNodes };
+  return { difficulty, depth, maxNodes, strategy: defaults.strategy };
 }
 
 function minimax(position, depth, alpha, beta, perspective, context, plyFromRoot) {
@@ -174,6 +194,18 @@ export function searchBestAction(position, options = {}) {
       nodes: 0,
       depth: config.depth,
       completed: true,
+      strategy: config.strategy,
+    };
+  }
+
+  if (config.strategy === "deterministic-legal") {
+    return {
+      action: actions[stableIndex(position.positionKey, actions.length)],
+      score: evaluatePosition(position, perspective),
+      nodes: 0,
+      depth: 0,
+      completed: true,
+      strategy: config.strategy,
     };
   }
 
@@ -203,6 +235,7 @@ export function searchBestAction(position, options = {}) {
     nodes: context.nodes,
     depth: config.depth,
     completed: context.completed,
+    strategy: config.strategy,
   };
 }
 

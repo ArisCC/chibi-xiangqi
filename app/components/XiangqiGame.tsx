@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { chooseAction } from "../domain/xiangqiAi.js";
+import { AI_DIFFICULTY_LABELS, chooseAction } from "../domain/xiangqiAi.js";
 import {
   applyAction,
   deserializePosition,
@@ -41,6 +41,7 @@ import {
 } from "../domain/xiangqiAudio.js";
 
 type Mode = "computer" | "hotseat" | "online";
+type AiDifficulty = "beginner" | "easy" | "normal" | "hard" | "expert";
 type Position = ReturnType<typeof newGame>;
 type EngineAction = ReturnType<typeof getLegalActions>[number];
 type AnimationCommand = { type: string; actorId: string; from: { x: number; y: number }; to: { x: number; y: number }; capture: { targetId: string; targetType: string } | null };
@@ -95,7 +96,7 @@ export function XiangqiGame({ initialPosition = newGame() }: XiangqiGameProps = 
   const [position, setPosition] = useState<Position>(() => initialPosition);
   const [selectedPieceId, setSelectedPieceId] = useState<string | null>(null);
   const [animation, setAnimation] = useState<BoardAnimation | null>(null);
-  const [difficulty, setDifficulty] = useState<"easy" | "normal">("easy");
+  const [difficulty, setDifficulty] = useState<AiDifficulty>("normal");
   const [roomCode, setRoomCode] = useState("");
   const [joinCode, setJoinCode] = useState("");
   const [roomSide, setRoomSide] = useState<"red" | "black" | null>(null);
@@ -609,7 +610,7 @@ export function XiangqiGame({ initialPosition = newGame() }: XiangqiGameProps = 
         <output aria-live="off">{Math.round(audioVolume * 100)}%</output>
       </label>
     </div>
-    {mode === "computer" && <label className="xiangqi-control-label">難度<select aria-label="電腦難度" value={difficulty} onChange={(event) => setDifficulty(event.target.value as "easy" | "normal")}><option value="easy">簡單</option><option value="normal">普通</option></select></label>}
+    {mode === "computer" && <label className="xiangqi-control-label">難度<select aria-label="電腦難度" value={difficulty} onChange={(event) => setDifficulty(event.target.value as AiDifficulty)}>{Object.entries(AI_DIFFICULTY_LABELS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>}
     {mode === "online" && !roomCode && <div className="xiangqi-online-controls"><button type="button" onClick={() => void createRoom()}>建立房間</button><div className="xiangqi-join-row"><input value={joinCode} onChange={(event) => setJoinCode(event.target.value.toUpperCase())} placeholder="六位房間碼" aria-label="六位房間碼" maxLength={6} autoCapitalize="characters" /><button type="button" onClick={() => void joinRoom()} disabled={joinCode.trim().length !== 6}>加入</button></div></div>}
     {mode === "online" && roomCode && <div className="xiangqi-online-session"><div className="xiangqi-room-code"><span>房間碼</span><strong>{roomCode}</strong></div><p aria-live="polite">{onlinePhaseMessage}</p><div className="xiangqi-online-actions"><button type="button" onClick={() => void copyInviteLink()}>複製邀請連結</button><button type="button" onClick={leaveRoom}>離開房間</button></div></div>}
     {mode === "online" && openingRoll && (roomStatus === "rolling" || roomVersion === 0) && <XiangqiOpeningRoll roll={openingRoll} active={roomStatus === "active"} rolling={diceAnimating} onRoll={() => void rollOpeningDie()} />}

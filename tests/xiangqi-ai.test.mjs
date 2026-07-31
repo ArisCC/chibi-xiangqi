@@ -9,10 +9,63 @@ import {
   newGame,
 } from "../app/domain/xiangqiEngine.js";
 import {
+  AI_DIFFICULTIES,
+  AI_DIFFICULTY_LABELS,
   chooseAction,
   evaluatePosition,
   searchBestAction,
 } from "../app/domain/xiangqiAi.js";
+
+function poisonedCapturePosition() {
+  return createPosition({
+    board: { width: 9, height: 10 },
+    sideToMove: "red",
+    pieces: [
+      { id: "red-general", side: "red", type: "general", position: { x: 4, y: 9 } },
+      { id: "black-general", side: "black", type: "general", position: { x: 3, y: 0 } },
+      { id: "red-rook", side: "red", type: "rook", position: { x: 0, y: 8 } },
+      { id: "black-cannon", side: "black", type: "cannon", position: { x: 0, y: 5 } },
+      { id: "black-rook", side: "black", type: "rook", position: { x: 0, y: 2 } },
+      { id: "red-soldier", side: "red", type: "soldier", position: { x: 8, y: 7 } },
+    ],
+  });
+}
+
+test("AI exposes five difficulty levels with distinct product-facing labels and budgets", () => {
+  assert.deepEqual(Object.keys(AI_DIFFICULTIES), ["beginner", "easy", "normal", "hard", "expert"]);
+  assert.deepEqual(Object.values(AI_DIFFICULTY_LABELS), ["入門", "簡單", "普通", "困難", "高手"]);
+  assert.ok(AI_DIFFICULTIES.beginner.maxNodes < AI_DIFFICULTIES.easy.maxNodes);
+  assert.ok(AI_DIFFICULTIES.easy.depth < AI_DIFFICULTIES.normal.depth);
+  assert.ok(AI_DIFFICULTIES.normal.depth < AI_DIFFICULTIES.hard.depth);
+  assert.ok(AI_DIFFICULTIES.hard.maxNodes < AI_DIFFICULTIES.expert.maxNodes);
+});
+
+test("beginner stays legal and deterministic while deliberately avoiding search quality", () => {
+  const position = newGame();
+  const first = searchBestAction(position, { difficulty: "beginner" });
+  const second = searchBestAction(position, { difficulty: "beginner" });
+  assert.ok(first.action);
+  assert.deepEqual(second.action, first.action);
+  assert.equal(isLegalAction(position, first.action), true);
+  assert.equal(first.strategy, "deterministic-legal");
+  assert.equal(first.nodes, 0);
+});
+
+test("ordinary and stronger levels avoid a poisoned capture that easy greedily takes", () => {
+  const position = poisonedCapturePosition();
+  const easy = chooseAction(position, { difficulty: "easy" });
+  const normal = chooseAction(position, { difficulty: "normal", maxNodes: 1000 });
+  const hard = chooseAction(position, { difficulty: "hard", maxNodes: 3000 });
+  const expert = chooseAction(position, { difficulty: "expert", maxNodes: 6000 });
+
+  assert.equal(easy.actorId, "red-rook");
+  assert.deepEqual(easy.to, { x: 0, y: 5 });
+  for (const action of [normal, hard, expert]) {
+    assert.ok(action);
+    assert.equal(isLegalAction(position, action), true);
+    assert.notDeepEqual(action.to, { x: 0, y: 5 });
+  }
+});
 
 test("easy and normal AI return a legal deterministic Action", () => {
   const position = newGame();
