@@ -2,6 +2,14 @@ import { resolveDirectionRender } from "./directionRenderContract.js";
 
 const ACTION_ROWS = Object.freeze({ idle: 0, walk: 1, attack: 2, defeat: 3 });
 const PHASES = Object.freeze(["idle", "walk", "attack", "defeat"]);
+function getWalkRenderContract(atlas) {
+  const nativeFacing = atlas.orientationContract?.nativeFacing;
+  return {
+    nativeFacing: nativeFacing === "left" || nativeFacing === "right" ? nativeFacing : "front",
+    horizontalMirror: "anchor-centered",
+    verticalRepresentation: "front-facing",
+  };
+}
 
 function clampProgress(progress) {
   return Math.max(0, Math.min(1, Number.isFinite(progress) ? progress : 0));
@@ -41,33 +49,29 @@ function safeRenderDirection(command, contract) {
  * Public renderer seam: choose the atlas, frame row, semantic anchor and
  * direction from the animation phase and manifest-backed role contract.
  *
- * `walk` is the only phase allowed to select a directional walk atlas. Idle,
- * attack and defeat always remain on the action atlas. A role can explicitly
- * declare `walk.verticalFallbackPhase` for review-only action sheets; that
- * fallback is honest idle art, never an invented directional rotation.
+ * Every walk uses the action atlas' walk row. Horizontal movement follows a
+ * declared left/right native facing with anchor-centered mirroring; vertical
+ * and diagonal movement stays front-facing. Attack direction remains derived
+ * from the target.
  */
 export function resolveRuntimeRender(role, phase, progress = 0, command = null) {
   if (!PHASES.includes(phase)) throw new Error(`Unknown render phase: ${phase}`);
   const atlasSet = getAtlasSet(role);
-  let atlasKey = phase === "walk" && atlasSet.walk ? "walk" : "action";
-  let atlas = atlasSet[atlasKey];
-  let effectivePhase = phase;
+  const atlasKey = "action";
+  const atlas = atlasSet.action;
+  const effectivePhase = phase;
   let direction = null;
   let renderDirection = null;
 
   if (command) {
-    ({ direction, renderDirection } = safeRenderDirection(command, atlas.orientationContract));
-    if (phase === "walk" && direction.axis === "column" && atlas.verticalFallbackPhase) {
-      effectivePhase = atlas.verticalFallbackPhase;
-      atlasKey = "action";
-      atlas = atlasSet.action;
-    }
+    const orientationContract = phase === "walk"
+      ? getWalkRenderContract(atlas)
+      : atlas.orientationContract;
+    ({ direction, renderDirection } = safeRenderDirection(command, orientationContract));
   }
 
   const column = effectivePhase === "idle" ? 0 : Math.min(3, Math.floor(clampProgress(progress) * 4));
-  const row = effectivePhase === "walk" && renderDirection?.renderMode === "directional-row"
-    ? renderDirection.row
-    : ACTION_ROWS[effectivePhase];
+  const row = ACTION_ROWS[effectivePhase];
   const frame = findFrame(atlas, row, column);
   if (!frame) throw new Error(`${role.characterId ?? "role"} has no frame for ${atlasKey}/${effectivePhase}/${row}/${column}`);
 

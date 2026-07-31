@@ -35,42 +35,26 @@ function formalRole(manifest, actionAnchors, walkAnchors) {
 const redCommander = await readJson("character-assets/manifests/red-commander.json");
 const redCommanderActionAnchors = await readJson("character-assets/anchors/red-commander-actions-v4.json");
 const redCommanderWalkAnchors = await readJson("character-assets/anchors/red-commander-directional-walk-v1.json");
-const blackPawn = await readJson("character-assets/manifests/black-pawn.json");
-const blackPawnActionAnchors = await readJson("character-assets/anchors/black-pawn-actions-v1.json");
-const blackPawnWalkAnchors = await readJson("character-assets/anchors/black-pawn-directional-walk-v1.json");
 const overrides = await readJson("app/components/actionSheetReviewOverrides.json");
 
-test("red commander walk uses its directional atlas and declared up/down rows", () => {
+test("walk uses horizontal mirror when its native walk art faces left", () => {
   const role = formalRole(redCommander, redCommanderActionAnchors, redCommanderWalkAnchors);
-  const up = resolveRuntimeRender(role, "walk", 0.35, command("up"));
-  const down = resolveRuntimeRender(role, "walk", 0.35, command("down"));
-
-  assert.equal(up.atlasKey, "walk");
-  assert.equal(up.atlasPath, "/characters/red-commander-directional-walk-v1.png");
-  assert.equal(up.row, 1);
-  assert.deepEqual(up.frame.anchor, { x: redCommanderWalkAnchors.frames["1"][1].x, y: redCommanderWalkAnchors.frames["1"][1].y });
-  assert.equal(up.rotationRad, 0);
-  assert.equal(down.atlasKey, "walk");
-  assert.equal(down.row, 0);
-  assert.deepEqual(down.frame.anchor, { x: redCommanderWalkAnchors.frames["0"][1].x, y: redCommanderWalkAnchors.frames["0"][1].y });
-  assert.equal(down.rotationRad, 0);
+  for (const direction of ["up", "down", "left", "right"]) {
+    const render = resolveRuntimeRender(role, "walk", 0.35, command(direction));
+    assert.equal(render.atlasKey, "action", direction);
+    assert.equal(render.atlasPath, "/characters/red-commander-fullbody-actions-v4.png", direction);
+    assert.equal(render.row, 1, direction);
+    assert.deepEqual(render.frame.anchor, {
+      x: redCommanderActionAnchors.frames["1"][1].x,
+      y: redCommanderActionAnchors.frames["1"][1].y,
+    }, direction);
+    assert.equal(render.renderDirection.renderMode, direction === "left" || direction === "right" ? "horizontal-mirror" : "front-facing", direction);
+    assert.equal(render.mirrorX, direction === "right", direction);
+    assert.equal(render.rotationRad, 0, direction);
+  }
 });
 
-test("black pawn walk uses its formal directional atlas for both vertical render directions", () => {
-  const role = formalRole(blackPawn, blackPawnActionAnchors, blackPawnWalkAnchors);
-  const up = resolveRuntimeRender(role, "walk", 0.5, command("up"));
-  const down = resolveRuntimeRender(role, "walk", 0.5, command("down"));
-
-  assert.equal(up.atlasPath, "/characters/black-pawn-directional-walk-v1.png");
-  assert.equal(up.row, 1);
-  assert.deepEqual(up.frame.anchor, { x: blackPawnWalkAnchors.frames["1"][2].x, y: blackPawnWalkAnchors.frames["1"][2].y });
-  assert.equal(up.rotationRad, 0);
-  assert.equal(down.row, 0);
-  assert.deepEqual(down.frame.anchor, { x: blackPawnWalkAnchors.frames["0"][2].x, y: blackPawnWalkAnchors.frames["0"][2].y });
-  assert.equal(down.rotationRad, 0);
-});
-
-test("action phases stay on action atlas while directional horizontal walk rows remain available", () => {
+test("attack keeps target-facing direction while walk only mirrors horizontally", () => {
   const role = formalRole(redCommander, redCommanderActionAnchors, redCommanderWalkAnchors);
   const attack = resolveRuntimeRender(role, "attack", 0.5, command("up"));
   const right = resolveRuntimeRender(role, "walk", 0.5, command("right"));
@@ -78,12 +62,13 @@ test("action phases stay on action atlas while directional horizontal walk rows 
   assert.equal(attack.atlasKey, "action");
   assert.equal(attack.row, 2);
   assert.equal(attack.atlasPath, "/characters/red-commander-fullbody-actions-v4.png");
-  assert.equal(right.atlasKey, "walk");
-  assert.equal(right.row, 3);
-  assert.equal(right.mirrorX, false);
+  assert.equal(right.atlasKey, "action");
+  assert.equal(right.row, 1);
+  assert.equal(right.mirrorX, true);
+  assert.equal(right.renderDirection.renderMode, "horizontal-mirror");
 });
 
-test("review-only action sheet uses horizontal mirror and explicit vertical idle fallback", () => {
+test("review-only action sheet keeps horizontal facing and front-facing vertical walk", () => {
   const entry = overrides.characters.find((candidate) => candidate.characterId === "red-advisor");
   const frames = entry.frames.map((frame) => ({ row: frame.row, column: frame.column, anchor: frame.anchor }));
   const role = {
@@ -97,12 +82,14 @@ test("review-only action sheet uses horizontal mirror and explicit vertical idle
   const right = resolveRuntimeRender(role, "walk", 0.5, command("right"));
 
   assert.equal(up.atlasKey, "action");
-  assert.equal(up.phase, "idle");
-  assert.equal(up.row, 0);
+  assert.equal(up.phase, "walk");
+  assert.equal(up.row, 1);
   assert.equal(up.mirrorX, false);
   assert.equal(up.rotationRad, 0);
-  assert.equal(right.atlasKey, "walk");
+  assert.equal(up.renderDirection.renderMode, "front-facing");
+  assert.equal(right.atlasKey, "action");
   assert.equal(right.phase, "walk");
   assert.equal(right.row, 1);
   assert.equal(right.mirrorX, true);
+  assert.equal(right.renderDirection.renderMode, "horizontal-mirror");
 });
