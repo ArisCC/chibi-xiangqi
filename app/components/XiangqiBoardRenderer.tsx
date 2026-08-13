@@ -7,7 +7,7 @@ import { xiangqiBattlefieldImageCache } from "./xiangqiBattlefieldImage.js";
 export type BoardPoint = { x: number; y: number };
 export type BoardPiece = { id: string; side: "red" | "black"; type: string; position: BoardPoint };
 export type BoardAction = { to: BoardPoint; type?: "move" | "capture" | string };
-export type BoardAnimation = { actorId: string; from: BoardPoint; to: BoardPoint; type?: string; capture?: { targetId: string } | null; progress?: number };
+export type BoardAnimation = { actorId: string; from: BoardPoint; to: BoardPoint; type?: string; capture?: { targetId: string } | null; progress?: number; durationMs?: number };
 export type BoardPieceDrawInfo = { phase: "idle" | "walk" | "attack" | "defeat"; progress: number; animation: BoardAnimation | null };
 export type BoardPieceDrawer = (ctx: CanvasRenderingContext2D, piece: BoardPiece, center: { x: number; y: number }, cell: number, selected: boolean, info: BoardPieceDrawInfo) => void;
 
@@ -107,7 +107,7 @@ export function XiangqiBoardRenderer({ pieces, selectedPieceId, legalActions = [
         if (action.type === "capture") ctx.arc(target.x, target.y, board.cell * .27, 0, Math.PI * 2); else ctx.rect(target.x - board.cell * .2, target.y - board.cell * .2, board.cell * .4, board.cell * .4);
         ctx.fill(); ctx.stroke(); ctx.restore();
       }
-      const progress = Math.max(0, Math.min(1, animation?.progress ?? (animation ? (performance.now() - startedAt) / 720 : 1)));
+      const progress = Math.max(0, Math.min(1, animation?.progress ?? (animation ? (performance.now() - startedAt) / (animation.durationMs ?? 720) : 1)));
       const drawer = drawPieceRef.current ?? ((drawContext, piece, center, cell, selected) => drawPiece(drawContext, piece, center, cell, selected));
       for (const piece of pieces) {
         if (animation?.actorId === piece.id) continue;

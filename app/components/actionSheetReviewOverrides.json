@@ -416,8 +416,8 @@
           "row": 2,
           "column": 0,
           "anchor": {
-            "x": 192.682,
-            "y": 369,
+            "x": 109.44987775061125,
+            "y": 368,
             "semantic": "support-base-contact"
           }
         },
@@ -425,8 +425,8 @@
           "row": 2,
           "column": 1,
           "anchor": {
-            "x": 193.142,
-            "y": 369,
+            "x": 48.01418439716312,
+            "y": 368,
             "semantic": "support-base-contact"
           }
         },
@@ -434,8 +434,8 @@
           "row": 2,
           "column": 2,
           "anchor": {
-            "x": 193.141,
-            "y": 369,
+            "x": 83.99019607843137,
+            "y": 368,
             "semantic": "support-base-contact"
           }
         },
@@ -443,8 +443,8 @@
           "row": 2,
           "column": 3,
           "anchor": {
-            "x": 192.796,
-            "y": 369,
+            "x": 145.5532994923858,
+            "y": 368,
             "semantic": "support-base-contact"
           }
         },
@@ -492,7 +492,18 @@
         "rearEffectVector": "opposite-target"
       },
       "verticalFallbackPhase": "idle",
-      "status": "local-review-only"
+      "status": "local-review-only",
+      "attackAsset": {
+        "status": "visually-approved-generated-strip-v2",
+        "sourcePath": "/character-assets/generated-sources/attack-v2/red-horse.png",
+        "sequence": [
+          "wind-up",
+          "strike",
+          "impact",
+          "recovery"
+        ],
+        "nativeFacing": "left"
+      }
     },
     {
       "characterId": "red-chariot",
@@ -578,8 +589,8 @@
           "row": 2,
           "column": 0,
           "anchor": {
-            "x": 192.364,
-            "y": 369,
+            "x": 243.9945355191257,
+            "y": 368,
             "semantic": "support-base-contact"
           }
         },
@@ -587,8 +598,8 @@
           "row": 2,
           "column": 1,
           "anchor": {
-            "x": 192.868,
-            "y": 369,
+            "x": 296.32954545454544,
+            "y": 368,
             "semantic": "support-base-contact"
           }
         },
@@ -596,8 +607,8 @@
           "row": 2,
           "column": 2,
           "anchor": {
-            "x": 192.365,
-            "y": 369,
+            "x": 275.40551181102364,
+            "y": 368,
             "semantic": "support-base-contact"
           }
         },
@@ -605,8 +616,8 @@
           "row": 2,
           "column": 3,
           "anchor": {
-            "x": 192.834,
-            "y": 369,
+            "x": 297.45365853658535,
+            "y": 368,
             "semantic": "support-base-contact"
           }
         },
@@ -654,7 +665,18 @@
         "rearEffectVector": "opposite-target"
       },
       "verticalFallbackPhase": "idle",
-      "status": "local-review-only"
+      "status": "local-review-only",
+      "attackAsset": {
+        "status": "visually-approved-generated-strip-v2",
+        "sourcePath": "/character-assets/generated-sources/attack-v2/red-chariot.png",
+        "sequence": [
+          "wind-up",
+          "strike",
+          "impact",
+          "recovery"
+        ],
+        "nativeFacing": "left"
+      }
     },
     {
       "characterId": "red-pawn",
@@ -740,8 +762,8 @@
           "row": 2,
           "column": 0,
           "anchor": {
-            "x": 191.889,
-            "y": 369,
+            "x": 168.93258426966293,
+            "y": 368,
             "semantic": "support-base-contact"
           }
         },
@@ -749,7 +771,7 @@
           "row": 2,
           "column": 1,
           "anchor": {
-            "x": 192.331,
+            "x": 252.58485639686685,
             "y": 368,
             "semantic": "support-base-contact"
           }
@@ -758,7 +780,7 @@
           "row": 2,
           "column": 2,
           "anchor": {
-            "x": 191.728,
+            "x": 262.1,
             "y": 368,
             "semantic": "support-base-contact"
           }
@@ -767,7 +789,7 @@
           "row": 2,
           "column": 3,
           "anchor": {
-            "x": 192.08,
+            "x": 231.1889534883721,
             "y": 368,
             "semantic": "support-base-contact"
           }
@@ -816,7 +838,18 @@
         "rearEffectVector": "opposite-target"
       },
       "verticalFallbackPhase": "idle",
-      "status": "local-review-only"
+      "status": "local-review-only",
+      "attackAsset": {
+        "status": "visually-approved-generated-strip-v2",
+        "sourcePath": "/character-assets/generated-sources/attack-v2/red-pawn.png",
+        "sequence": [
+          "wind-up",
+          "strike",
+          "impact",
+          "recovery"
+        ],
+        "nativeFacing": "left"
+      }
     },
     {
       "characterId": "black-commander",
@@ -1550,8 +1583,8 @@
           "row": 2,
           "column": 0,
           "anchor": {
-            "x": 192.691,
-            "y": 370,
+            "x": 262.095,
+            "y": 368,
             "semantic": "support-base-contact"
           }
         },
@@ -1559,8 +1592,8 @@
           "row": 2,
           "column": 1,
           "anchor": {
-            "x": 192.852,
-            "y": 369,
+            "x": 259.6036866359447,
+            "y": 368,
             "semantic": "support-base-contact"
           }
         },
@@ -1568,8 +1601,8 @@
           "row": 2,
           "column": 2,
           "anchor": {
-            "x": 192.716,
-            "y": 369,
+            "x": 85.06666666666666,
+            "y": 368,
             "semantic": "support-base-contact"
           }
         },
@@ -1577,8 +1610,8 @@
           "row": 2,
           "column": 3,
           "anchor": {
-            "x": 192.051,
-            "y": 369,
+            "x": 224.6909090909091,
+            "y": 368,
             "semantic": "support-base-contact"
           }
         },
@@ -1626,7 +1659,18 @@
         "rearEffectVector": "opposite-target"
       },
       "verticalFallbackPhase": "idle",
-      "status": "local-review-only"
+      "status": "local-review-only",
+      "attackAsset": {
+        "status": "visually-approved-generated-strip-v2",
+        "sourcePath": "/character-assets/generated-sources/attack-v2/black-chariot.png",
+        "sequence": [
+          "wind-up",
+          "strike",
+          "impact",
+          "recovery"
+        ],
+        "nativeFacing": "left"
+      }
     },
     {
       "characterId": "black-cannon",

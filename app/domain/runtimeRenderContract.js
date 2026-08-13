@@ -2,14 +2,6 @@ import { resolveDirectionRender } from "./directionRenderContract.js";
 
 const ACTION_ROWS = Object.freeze({ idle: 0, walk: 1, attack: 2, defeat: 3 });
 const PHASES = Object.freeze(["idle", "walk", "attack", "defeat"]);
-function getWalkRenderContract(atlas) {
-  const nativeFacing = atlas.orientationContract?.nativeFacing;
-  return {
-    nativeFacing: nativeFacing === "left" || nativeFacing === "right" ? nativeFacing : "front",
-    horizontalMirror: "anchor-centered",
-    verticalRepresentation: "front-facing",
-  };
-}
 
 function clampProgress(progress) {
   return Math.max(0, Math.min(1, Number.isFinite(progress) ? progress : 0));
@@ -25,6 +17,9 @@ function getAtlasSet(role) {
     frames: role.frames,
     orientationContract: role.actionContract,
   };
+  // Legacy roles have no independent directional attack atlas. Leaving the
+  // attack key absent makes the selector fall back to the action atlas and its
+  // semantic attack row instead of mistaking row 0 for an attack.
   return { action, walk: action };
 }
 
@@ -37,8 +32,9 @@ function findFrame(atlas, row, column) {
 function safeRenderDirection(command, contract) {
   const direction = resolveDirectionRender(command, contract);
   if (direction.supported) return { direction, renderDirection: direction };
-  // A manifest may deliberately omit vertical attack art. Keep the phase and
-  // action atlas, but use an explicit front-facing mitigation for rendering.
+  // A manifest may deliberately omit vertical action art. Keep the declared
+  // direction contract for metadata, but use an explicit upright mitigation;
+  // the caller may then switch to a separate fallback atlas/phase.
   return {
     direction,
     renderDirection: resolveDirectionRender(command, { ...contract, verticalRepresentation: "front-facing" }),
@@ -49,35 +45,46 @@ function safeRenderDirection(command, contract) {
  * Public renderer seam: choose the atlas, frame row, semantic anchor and
  * direction from the animation phase and manifest-backed role contract.
  *
- * Every walk uses the action atlas' walk row. Horizontal movement follows a
- * declared left/right native facing with anchor-centered mirroring; vertical
- * and diagonal movement stays front-facing. Attack direction remains derived
- * from the target.
+ * Walk selects the directional walk atlas and attack selects the directional
+ * attack atlas when declared. Idle and defeat remain on the action atlas. A review-only role can
+ * declare `walk.verticalFallbackPhase` for an honest vertical walk fallback.
  */
 export function resolveRuntimeRender(role, phase, progress = 0, command = null) {
   if (!PHASES.includes(phase)) throw new Error(`Unknown render phase: ${phase}`);
   const atlasSet = getAtlasSet(role);
-  const atlasKey = "action";
-  const atlas = atlasSet.action;
-  const effectivePhase = phase;
+  let atlasKey = phase === "walk" && atlasSet.walk
+    ? "walk"
+    : phase === "attack" && atlasSet.attack
+      ? "attack"
+      : "action";
+  let atlas = atlasSet[atlasKey];
+  let effectivePhase = phase;
   let direction = null;
   let renderDirection = null;
 
   if (command) {
-    const orientationContract = phase === "walk"
-      ? getWalkRenderContract(atlas)
-      : atlas.orientationContract;
-    ({ direction, renderDirection } = safeRenderDirection(command, orientationContract));
+    ({ direction, renderDirection } = safeRenderDirection(command, atlas.orientationContract));
+    if (phase === "walk" && direction.axis === "column" && atlas.verticalFallbackPhase) {
+      effectivePhase = atlas.verticalFallbackPhase;
+      atlasKey = "action";
+      atlas = atlasSet.action;
+      ({ direction, renderDirection } = safeRenderDirection(command, atlas.orientationContract));
+    }
   }
 
   const column = effectivePhase === "idle" ? 0 : Math.min(3, Math.floor(clampProgress(progress) * 4));
-  const row = ACTION_ROWS[effectivePhase];
+  const row = (effectivePhase === "walk" || effectivePhase === "attack") && renderDirection?.renderMode === "directional-row"
+    ? renderDirection.row
+    : atlasKey === "attack"
+      ? 0
+    : ACTION_ROWS[effectivePhase];
   const frame = findFrame(atlas, row, column);
   if (!frame) throw new Error(`${role.characterId ?? "role"} has no frame for ${atlasKey}/${effectivePhase}/${row}/${column}`);
 
   return Object.freeze({
     atlasKey,
     atlasPath: atlas.path,
+    cellSize: atlas.cellSize ?? 384,
     requestedPhase: phase,
     phase: effectivePhase,
     frame,

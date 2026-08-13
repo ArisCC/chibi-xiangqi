@@ -25,6 +25,9 @@
     "test:character-optical": "node --test tests/character-optical-normalizer.test.mjs",
     "test:direction-render": "node --test tests/direction-render-contract.test.mjs",
     "test:runtime-render": "node --test tests/runtime-render-contract.test.mjs",
+    "test:directional-attack-assets": "node --test tests/directional-attack-assets.test.mjs",
+    "generate:attack-strips": "node scripts/integrate_attack_strips.mjs",
+    "generate:directional-attack-atlases": "node scripts/build_directional_attack_atlases.mjs",
     "generate:red-cannon-atlas": "node scripts/generate_red_cannon_atlas.mjs",
     "generate:full-roster-assets": "python3 scripts/generate_full_roster_assets.py --write",
     "generate:character-optical-sizes": "node scripts/generate_character_optical_sizes.mjs --write",
@@ -33,7 +36,7 @@
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
     "db:generate": "drizzle-kit generate",
     "validate:full-roster-assets": "python3 scripts/validate_full_roster.py",
-    "validate:character-assets": "python3 scripts/validate_full_roster.py && python3 scripts/validate_character_assets.py && node scripts/generate_character_optical_sizes.mjs --check && node scripts/check_direction_render_contract.mjs",
+    "validate:character-assets": "python3 scripts/validate_full_roster.py && python3 scripts/validate_character_assets.py && node scripts/generate_character_optical_sizes.mjs --check && node scripts/check_direction_render_contract.mjs && node --test tests/directional-attack-assets.test.mjs",
     "test:full-roster-assets": "node --test tests/full-roster-assets.test.mjs",
     "test:action-sheet-review": "node --test tests/action-sheet-review-overrides.test.mjs tests/xiangqi-board-geometry.test.mjs"
   },

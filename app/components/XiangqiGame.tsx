@@ -45,7 +45,7 @@ type AiDifficulty = "beginner" | "easy" | "normal" | "hard" | "expert";
 type Position = ReturnType<typeof newGame>;
 type EngineAction = ReturnType<typeof getLegalActions>[number];
 type AnimationCommand = { type: string; actorId: string; from: { x: number; y: number }; to: { x: number; y: number }; capture: { targetId: string; targetType: string } | null };
-type XiangqiGameProps = { initialPosition?: Position };
+type XiangqiGameProps = { initialPosition?: Position; initialMode?: Mode; initialSelectedPieceId?: string | null; animationDurationMs?: number };
 type RoomSnapshot = {
   code: string;
   version: number;
@@ -91,10 +91,10 @@ function roomErrorText(error: unknown, fallback: string) {
   return messages[error.code] ?? fallback;
 }
 
-export function XiangqiGame({ initialPosition = newGame() }: XiangqiGameProps = {}) {
-  const [mode, setMode] = useState<Mode>("computer");
+export function XiangqiGame({ initialPosition = newGame(), initialMode = "computer", initialSelectedPieceId = null, animationDurationMs = 720 }: XiangqiGameProps = {}) {
+  const [mode, setMode] = useState<Mode>(initialMode);
   const [position, setPosition] = useState<Position>(() => initialPosition);
-  const [selectedPieceId, setSelectedPieceId] = useState<string | null>(null);
+  const [selectedPieceId, setSelectedPieceId] = useState<string | null>(initialSelectedPieceId);
   const [animation, setAnimation] = useState<BoardAnimation | null>(null);
   const [difficulty, setDifficulty] = useState<AiDifficulty>("normal");
   const [roomCode, setRoomCode] = useState("");
@@ -230,8 +230,9 @@ export function XiangqiGame({ initialPosition = newGame() }: XiangqiGameProps = 
     ctx.scale(render.mirrorX ? -1 : 1, 1);
     if (image?.complete && image.naturalWidth > 0 && render.frame) {
       const scale = (cell * role.scale) / 384;
+      const sourceCell = render.cellSize;
       ctx.imageSmoothingEnabled = true;
-      ctx.drawImage(image, render.frame.column * 384, render.frame.row * 384, 384, 384, -render.frame.anchor.x * scale, -render.frame.anchor.y * scale, 384 * scale, 384 * scale);
+      ctx.drawImage(image, render.frame.column * sourceCell, render.frame.row * sourceCell, sourceCell, sourceCell, -render.frame.anchor.x * scale, -render.frame.anchor.y * scale, sourceCell * scale, sourceCell * scale);
     } else {
       // Loading state is a connected role silhouette, never a token/letter.
       ctx.fillStyle = piece.side === "red" ? "#d85462" : "#34405d";
@@ -257,12 +258,12 @@ export function XiangqiGame({ initialPosition = newGame() }: XiangqiGameProps = 
 
   const animateApplied = useCallback((before: Position, applied: { position: Position; animationCommand: AnimationCommand }) => {
     const command = applied.animationCommand;
-    const boardAnimation: BoardAnimation = { actorId: command.actorId, from: command.from, to: command.to, type: command.type, capture: command.capture ? { targetId: command.capture.targetId } : null };
+    const boardAnimation: BoardAnimation = { actorId: command.actorId, from: command.from, to: command.to, type: command.type, capture: command.capture ? { targetId: command.capture.targetId } : null, durationMs: animationDurationMs };
     animationRef.current = boardAnimation;
     setAnimation(boardAnimation);
-    window.setTimeout(() => finishAnimation(applied.position), 760);
+    window.setTimeout(() => finishAnimation(applied.position), animationDurationMs + 40);
     return before;
-  }, [finishAnimation]);
+  }, [animationDurationMs, finishAnimation]);
 
   const applyLocalAction = useCallback((action: EngineAction) => {
     if (animation || gameStatus.isTerminal) return;

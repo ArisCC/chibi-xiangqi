@@ -1,0 +1,5313 @@
+{
+  "schemaVersion": "1.0.0",
+  "contractId": "directional-attack-v2",
+  "status": "runtime",
+  "characters": [
+    {
+      "characterId": "red-commander",
+      "cellSize": 512,
+      "referenceBodyHeight": 309,
+      "atlasPath": "/characters/directional-attack-v1/red-commander.png",
+      "sourcePath": "/character-assets/generated-sources/directional-attack-v1/red-commander.png",
+      "sequence": [
+        "wind-up",
+        "strike",
+        "impact",
+        "recovery"
+      ],
+      "orientationContract": {
+        "nativeFacing": "front",
+        "horizontalMirror": "anchor-centered",
+        "directionalRows": {
+          "down": 0,
+          "up": 1,
+          "left": 2,
+          "right": 3
+        },
+        "verticalRepresentation": "directional-row",
+        "rearEffectVector": "opposite-target"
+      },
+      "frames": [
+        {
+          "row": 0,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 125,
+            "top": 189,
+            "width": 274,
+            "height": 309
+          },
+          "bodyBounds": {
+            "left": 125,
+            "top": 189,
+            "width": 274,
+            "height": 309,
+            "area": 42904
+          }
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 168,
+            "top": 189,
+            "width": 259,
+            "height": 309
+          },
+          "bodyBounds": {
+            "left": 168,
+            "top": 189,
+            "width": 259,
+            "height": 309,
+            "area": 38878
+          }
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 124,
+            "top": 189,
+            "width": 341,
+            "height": 309
+          },
+          "bodyBounds": {
+            "left": 124,
+            "top": 189,
+            "width": 341,
+            "height": 309,
+            "area": 54112
+          }
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 33,
+            "top": 188,
+            "width": 328,
+            "height": 309
+          },
+          "bodyBounds": {
+            "left": 125,
+            "top": 188,
+            "width": 236,
+            "height": 309,
+            "area": 39912
+          }
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 172,
+            "top": 189,
+            "width": 252,
+            "height": 309
+          },
+          "bodyBounds": {
+            "left": 172,
+            "top": 189,
+            "width": 252,
+            "height": 309,
+            "area": 39523
+          }
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 101,
+            "top": 189,
+            "width": 321,
+            "height": 309
+          },
+          "bodyBounds": {
+            "left": 101,
+            "top": 189,
+            "width": 321,
+            "height": 309,
+            "area": 41108
+          }
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 168,
+            "top": 188,
+            "width": 318,
+            "height": 310
+          },
+          "bodyBounds": {
+            "left": 168,
+            "top": 188,
+            "width": 318,
+            "height": 310,
+            "area": 52058
+          }
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 73,
+            "top": 188,
+            "width": 314,
+            "height": 309
+          },
+          "bodyBounds": {
+            "left": 133,
+            "top": 188,
+            "width": 254,
+            "height": 309,
+            "area": 40680
+          }
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 68,
+            "top": 188,
+            "width": 325,
+            "height": 309
+          },
+          "bodyBounds": {
+            "left": 68,
+            "top": 188,
+            "width": 325,
+            "height": 309,
+            "area": 45576
+          }
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 74,
+            "top": 188,
+            "width": 347,
+            "height": 309
+          },
+          "bodyBounds": {
+            "left": 74,
+            "top": 188,
+            "width": 347,
+            "height": 309,
+            "area": 47485
+          }
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 98,
+            "top": 188,
+            "width": 349,
+            "height": 309
+          },
+          "bodyBounds": {
+            "left": 98,
+            "top": 188,
+            "width": 349,
+            "height": 309,
+            "area": 50833
+          }
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 74,
+            "top": 188,
+            "width": 322,
+            "height": 309
+          },
+          "bodyBounds": {
+            "left": 74,
+            "top": 188,
+            "width": 322,
+            "height": 309,
+            "area": 44122
+          }
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 119,
+            "top": 188,
+            "width": 325,
+            "height": 309
+          },
+          "bodyBounds": {
+            "left": 119,
+            "top": 188,
+            "width": 325,
+            "height": 309,
+            "area": 45576
+          }
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 91,
+            "top": 188,
+            "width": 347,
+            "height": 309
+          },
+          "bodyBounds": {
+            "left": 91,
+            "top": 188,
+            "width": 347,
+            "height": 309,
+            "area": 47485
+          }
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 65,
+            "top": 188,
+            "width": 349,
+            "height": 309
+          },
+          "bodyBounds": {
+            "left": 65,
+            "top": 188,
+            "width": 349,
+            "height": 309,
+            "area": 50833
+          }
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 116,
+            "top": 188,
+            "width": 322,
+            "height": 309
+          },
+          "bodyBounds": {
+            "left": 116,
+            "top": 188,
+            "width": 322,
+            "height": 309,
+            "area": 44122
+          }
+        }
+      ]
+    },
+    {
+      "characterId": "red-advisor",
+      "cellSize": 512,
+      "referenceBodyHeight": 279,
+      "atlasPath": "/characters/directional-attack-v1/red-advisor.png",
+      "sourcePath": "/character-assets/generated-sources/directional-attack-v1/red-advisor.png",
+      "sequence": [
+        "wind-up",
+        "strike",
+        "impact",
+        "recovery"
+      ],
+      "orientationContract": {
+        "nativeFacing": "front",
+        "horizontalMirror": "anchor-centered",
+        "directionalRows": {
+          "down": 0,
+          "up": 1,
+          "left": 2,
+          "right": 3
+        },
+        "verticalRepresentation": "directional-row",
+        "rearEffectVector": "opposite-target"
+      },
+      "frames": [
+        {
+          "row": 0,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 110,
+            "top": 218,
+            "width": 212,
+            "height": 279
+          },
+          "bodyBounds": {
+            "left": 110,
+            "top": 218,
+            "width": 212,
+            "height": 279,
+            "area": 32579
+          }
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 166,
+            "top": 218,
+            "width": 259,
+            "height": 279
+          },
+          "bodyBounds": {
+            "left": 166,
+            "top": 218,
+            "width": 259,
+            "height": 279,
+            "area": 34181
+          }
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 128,
+            "top": 218,
+            "width": 299,
+            "height": 279
+          },
+          "bodyBounds": {
+            "left": 128,
+            "top": 218,
+            "width": 299,
+            "height": 279,
+            "area": 39942
+          }
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 83,
+            "top": 218,
+            "width": 270,
+            "height": 279
+          },
+          "bodyBounds": {
+            "left": 158,
+            "top": 218,
+            "width": 195,
+            "height": 279,
+            "area": 32718
+          }
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 172,
+            "top": 219,
+            "width": 221,
+            "height": 278
+          },
+          "bodyBounds": {
+            "left": 172,
+            "top": 219,
+            "width": 221,
+            "height": 278,
+            "area": 33954
+          }
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 232,
+            "top": 218,
+            "width": 250,
+            "height": 279
+          },
+          "bodyBounds": {
+            "left": 232,
+            "top": 218,
+            "width": 250,
+            "height": 279,
+            "area": 31952
+          }
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 233,
+            "top": 218,
+            "width": 254,
+            "height": 279
+          },
+          "bodyBounds": {
+            "left": 233,
+            "top": 218,
+            "width": 254,
+            "height": 279,
+            "area": 37710
+          }
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 83,
+            "top": 218,
+            "width": 258,
+            "height": 279
+          },
+          "bodyBounds": {
+            "left": 137,
+            "top": 218,
+            "width": 204,
+            "height": 279,
+            "area": 33302
+          }
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 112,
+            "top": 218,
+            "width": 268,
+            "height": 279
+          },
+          "bodyBounds": {
+            "left": 112,
+            "top": 218,
+            "width": 268,
+            "height": 279,
+            "area": 34884
+          }
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 75,
+            "top": 218,
+            "width": 288,
+            "height": 279
+          },
+          "bodyBounds": {
+            "left": 75,
+            "top": 218,
+            "width": 288,
+            "height": 279,
+            "area": 34483
+          }
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 84,
+            "top": 218,
+            "width": 222,
+            "height": 279
+          },
+          "bodyBounds": {
+            "left": 84,
+            "top": 218,
+            "width": 222,
+            "height": 279,
+            "area": 29240
+          }
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 129,
+            "top": 218,
+            "width": 244,
+            "height": 279
+          },
+          "bodyBounds": {
+            "left": 129,
+            "top": 218,
+            "width": 244,
+            "height": 279,
+            "area": 36053
+          }
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 132,
+            "top": 218,
+            "width": 268,
+            "height": 279
+          },
+          "bodyBounds": {
+            "left": 132,
+            "top": 218,
+            "width": 268,
+            "height": 279,
+            "area": 34884
+          }
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 149,
+            "top": 218,
+            "width": 288,
+            "height": 279
+          },
+          "bodyBounds": {
+            "left": 149,
+            "top": 218,
+            "width": 288,
+            "height": 279,
+            "area": 34483
+          }
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 206,
+            "top": 218,
+            "width": 222,
+            "height": 279
+          },
+          "bodyBounds": {
+            "left": 206,
+            "top": 218,
+            "width": 222,
+            "height": 279,
+            "area": 29240
+          }
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 139,
+            "top": 218,
+            "width": 244,
+            "height": 279
+          },
+          "bodyBounds": {
+            "left": 139,
+            "top": 218,
+            "width": 244,
+            "height": 279,
+            "area": 36053
+          }
+        }
+      ]
+    },
+    {
+      "characterId": "red-elephant",
+      "cellSize": 512,
+      "referenceBodyHeight": 284,
+      "atlasPath": "/characters/directional-attack-v1/red-elephant.png",
+      "sourcePath": "/character-assets/generated-sources/directional-attack-v1/red-elephant.png",
+      "sequence": [
+        "wind-up",
+        "strike",
+        "impact",
+        "recovery"
+      ],
+      "orientationContract": {
+        "nativeFacing": "front",
+        "horizontalMirror": "anchor-centered",
+        "directionalRows": {
+          "down": 0,
+          "up": 1,
+          "left": 2,
+          "right": 3
+        },
+        "verticalRepresentation": "directional-row",
+        "rearEffectVector": "opposite-target"
+      },
+      "frames": [
+        {
+          "row": 0,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 171,
+            "top": 213,
+            "width": 174,
+            "height": 284
+          },
+          "bodyBounds": {
+            "left": 171,
+            "top": 213,
+            "width": 174,
+            "height": 284,
+            "area": 32820
+          }
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 68,
+            "top": 213,
+            "width": 286,
+            "height": 284
+          },
+          "bodyBounds": {
+            "left": 68,
+            "top": 213,
+            "width": 286,
+            "height": 284,
+            "area": 40372
+          }
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 165,
+            "top": 213,
+            "width": 244,
+            "height": 284
+          },
+          "bodyBounds": {
+            "left": 165,
+            "top": 213,
+            "width": 238,
+            "height": 284,
+            "area": 37885
+          }
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 172,
+            "top": 213,
+            "width": 174,
+            "height": 284
+          },
+          "bodyBounds": {
+            "left": 172,
+            "top": 213,
+            "width": 174,
+            "height": 284,
+            "area": 32781
+          }
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 167,
+            "top": 213,
+            "width": 179,
+            "height": 284
+          },
+          "bodyBounds": {
+            "left": 167,
+            "top": 213,
+            "width": 179,
+            "height": 284,
+            "area": 33443
+          }
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 158,
+            "top": 213,
+            "width": 283,
+            "height": 284
+          },
+          "bodyBounds": {
+            "left": 158,
+            "top": 213,
+            "width": 283,
+            "height": 284,
+            "area": 40444
+          }
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 160,
+            "top": 213,
+            "width": 261,
+            "height": 284
+          },
+          "bodyBounds": {
+            "left": 160,
+            "top": 213,
+            "width": 261,
+            "height": 284,
+            "area": 37353
+          }
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 166,
+            "top": 213,
+            "width": 180,
+            "height": 284
+          },
+          "bodyBounds": {
+            "left": 166,
+            "top": 213,
+            "width": 180,
+            "height": 284,
+            "area": 33480
+          }
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 39,
+            "top": 213,
+            "width": 330,
+            "height": 284
+          },
+          "bodyBounds": {
+            "left": 81,
+            "top": 213,
+            "width": 288,
+            "height": 284,
+            "area": 40873
+          }
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 16,
+            "top": 213,
+            "width": 343,
+            "height": 284
+          },
+          "bodyBounds": {
+            "left": 70,
+            "top": 213,
+            "width": 289,
+            "height": 284,
+            "area": 36399
+          }
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "anchor": {
+            "x": 267.04015799868336,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 8,
+            "top": 213,
+            "width": 368,
+            "height": 284
+          },
+          "bodyBounds": {
+            "left": 8,
+            "top": 213,
+            "width": 368,
+            "height": 284,
+            "area": 49976
+          }
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 44,
+            "top": 213,
+            "width": 328,
+            "height": 284
+          },
+          "bodyBounds": {
+            "left": 117,
+            "top": 213,
+            "width": 255,
+            "height": 284,
+            "area": 37655
+          }
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 143,
+            "top": 213,
+            "width": 330,
+            "height": 284
+          },
+          "bodyBounds": {
+            "left": 143,
+            "top": 213,
+            "width": 288,
+            "height": 284,
+            "area": 40873
+          }
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 153,
+            "top": 213,
+            "width": 343,
+            "height": 284
+          },
+          "bodyBounds": {
+            "left": 153,
+            "top": 213,
+            "width": 289,
+            "height": 284,
+            "area": 36399
+          }
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "anchor": {
+            "x": 244.95984200131664,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 136,
+            "top": 213,
+            "width": 368,
+            "height": 284
+          },
+          "bodyBounds": {
+            "left": 136,
+            "top": 213,
+            "width": 368,
+            "height": 284,
+            "area": 49976
+          }
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 140,
+            "top": 213,
+            "width": 328,
+            "height": 284
+          },
+          "bodyBounds": {
+            "left": 140,
+            "top": 213,
+            "width": 255,
+            "height": 284,
+            "area": 37655
+          }
+        }
+      ]
+    },
+    {
+      "characterId": "red-horse",
+      "cellSize": 512,
+      "referenceBodyHeight": 356,
+      "atlasPath": "/characters/directional-attack-v1/red-horse.png",
+      "sourcePath": "/character-assets/generated-sources/directional-attack-v1/red-horse.png",
+      "sequence": [
+        "wind-up",
+        "strike",
+        "impact",
+        "recovery"
+      ],
+      "orientationContract": {
+        "nativeFacing": "front",
+        "horizontalMirror": "anchor-centered",
+        "directionalRows": {
+          "down": 0,
+          "up": 1,
+          "left": 2,
+          "right": 3
+        },
+        "verticalRepresentation": "directional-row",
+        "rearEffectVector": "opposite-target"
+      },
+      "frames": [
+        {
+          "row": 0,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 93,
+            "top": 142,
+            "width": 304,
+            "height": 356
+          },
+          "bodyBounds": {
+            "left": 93,
+            "top": 142,
+            "width": 304,
+            "height": 356,
+            "area": 58411
+          }
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 164,
+            "top": 141,
+            "width": 250,
+            "height": 356
+          },
+          "bodyBounds": {
+            "left": 164,
+            "top": 141,
+            "width": 250,
+            "height": 356,
+            "area": 52753
+          }
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 109,
+            "top": 143,
+            "width": 327,
+            "height": 356
+          },
+          "bodyBounds": {
+            "left": 109,
+            "top": 143,
+            "width": 327,
+            "height": 356,
+            "area": 71619
+          }
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 157,
+            "top": 142,
+            "width": 258,
+            "height": 356
+          },
+          "bodyBounds": {
+            "left": 157,
+            "top": 142,
+            "width": 258,
+            "height": 356,
+            "area": 51116
+          }
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 10,
+            "top": 141,
+            "width": 311,
+            "height": 356
+          },
+          "bodyBounds": {
+            "left": 10,
+            "top": 141,
+            "width": 311,
+            "height": 356,
+            "area": 56110
+          }
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 131,
+            "top": 142,
+            "width": 268,
+            "height": 356
+          },
+          "bodyBounds": {
+            "left": 131,
+            "top": 142,
+            "width": 268,
+            "height": 356,
+            "area": 49459
+          }
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 73,
+            "top": 145,
+            "width": 335,
+            "height": 356
+          },
+          "bodyBounds": {
+            "left": 73,
+            "top": 145,
+            "width": 335,
+            "height": 356,
+            "area": 75062
+          }
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 145,
+            "top": 142,
+            "width": 262,
+            "height": 356
+          },
+          "bodyBounds": {
+            "left": 145,
+            "top": 142,
+            "width": 262,
+            "height": 356,
+            "area": 55590
+          }
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "anchor": {
+            "x": 229.8671663632794,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 107,
+            "top": 142,
+            "width": 397,
+            "height": 356
+          },
+          "bodyBounds": {
+            "left": 107,
+            "top": 142,
+            "width": 397,
+            "height": 356,
+            "area": 88296
+          }
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "anchor": {
+            "x": 159.44786693945593,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 109,
+            "top": 141,
+            "width": 395,
+            "height": 356
+          },
+          "bodyBounds": {
+            "left": 109,
+            "top": 141,
+            "width": 395,
+            "height": 356,
+            "area": 81618
+          }
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "anchor": {
+            "x": 166.23799799129557,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 52,
+            "top": 141,
+            "width": 452,
+            "height": 356
+          },
+          "bodyBounds": {
+            "left": 52,
+            "top": 141,
+            "width": 452,
+            "height": 356,
+            "area": 99106
+          }
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 139,
+            "top": 141,
+            "width": 332,
+            "height": 356
+          },
+          "bodyBounds": {
+            "left": 139,
+            "top": 141,
+            "width": 332,
+            "height": 356,
+            "area": 69286
+          }
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "anchor": {
+            "x": 282.1328336367206,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 8,
+            "top": 142,
+            "width": 397,
+            "height": 356
+          },
+          "bodyBounds": {
+            "left": 8,
+            "top": 142,
+            "width": 397,
+            "height": 356,
+            "area": 88296
+          }
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "anchor": {
+            "x": 352.55213306054407,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 8,
+            "top": 141,
+            "width": 395,
+            "height": 356
+          },
+          "bodyBounds": {
+            "left": 8,
+            "top": 141,
+            "width": 395,
+            "height": 356,
+            "area": 81618
+          }
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "anchor": {
+            "x": 345.7620020087044,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 8,
+            "top": 141,
+            "width": 452,
+            "height": 356
+          },
+          "bodyBounds": {
+            "left": 8,
+            "top": 141,
+            "width": 452,
+            "height": 356,
+            "area": 99106
+          }
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 41,
+            "top": 141,
+            "width": 332,
+            "height": 356
+          },
+          "bodyBounds": {
+            "left": 41,
+            "top": 141,
+            "width": 332,
+            "height": 356,
+            "area": 69286
+          }
+        }
+      ]
+    },
+    {
+      "characterId": "red-chariot",
+      "cellSize": 512,
+      "referenceBodyHeight": 313,
+      "atlasPath": "/characters/directional-attack-v1/red-chariot.png",
+      "sourcePath": "/character-assets/generated-sources/directional-attack-v1/red-chariot.png",
+      "sequence": [
+        "wind-up",
+        "strike",
+        "impact",
+        "recovery"
+      ],
+      "orientationContract": {
+        "nativeFacing": "front",
+        "horizontalMirror": "anchor-centered",
+        "directionalRows": {
+          "down": 0,
+          "up": 1,
+          "left": 2,
+          "right": 3
+        },
+        "verticalRepresentation": "directional-row",
+        "rearEffectVector": "opposite-target"
+      },
+      "frames": [
+        {
+          "row": 0,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 150,
+            "top": 184,
+            "width": 245,
+            "height": 313
+          },
+          "bodyBounds": {
+            "left": 150,
+            "top": 184,
+            "width": 245,
+            "height": 313,
+            "area": 48235
+          }
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 113,
+            "top": 184,
+            "width": 284,
+            "height": 313
+          },
+          "bodyBounds": {
+            "left": 113,
+            "top": 184,
+            "width": 280,
+            "height": 313,
+            "area": 51281
+          }
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 63,
+            "top": 184,
+            "width": 321,
+            "height": 314
+          },
+          "bodyBounds": {
+            "left": 71,
+            "top": 184,
+            "width": 305,
+            "height": 314,
+            "area": 50681
+          }
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 150,
+            "top": 184,
+            "width": 239,
+            "height": 313
+          },
+          "bodyBounds": {
+            "left": 150,
+            "top": 184,
+            "width": 239,
+            "height": 313,
+            "area": 48383
+          }
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 131,
+            "top": 184,
+            "width": 234,
+            "height": 313
+          },
+          "bodyBounds": {
+            "left": 131,
+            "top": 184,
+            "width": 234,
+            "height": 313,
+            "area": 46125
+          }
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 145,
+            "top": 184,
+            "width": 265,
+            "height": 314
+          },
+          "bodyBounds": {
+            "left": 145,
+            "top": 184,
+            "width": 264,
+            "height": 314,
+            "area": 46449
+          }
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 80,
+            "top": 184,
+            "width": 351,
+            "height": 313
+          },
+          "bodyBounds": {
+            "left": 80,
+            "top": 184,
+            "width": 347,
+            "height": 313,
+            "area": 57192
+          }
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 129,
+            "top": 184,
+            "width": 235,
+            "height": 313
+          },
+          "bodyBounds": {
+            "left": 129,
+            "top": 184,
+            "width": 235,
+            "height": 313,
+            "area": 46240
+          }
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 21,
+            "top": 184,
+            "width": 365,
+            "height": 313
+          },
+          "bodyBounds": {
+            "left": 21,
+            "top": 184,
+            "width": 365,
+            "height": 313,
+            "area": 58200
+          }
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "anchor": {
+            "x": 269.09605779475584,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 8,
+            "top": 185,
+            "width": 380,
+            "height": 313
+          },
+          "bodyBounds": {
+            "left": 8,
+            "top": 185,
+            "width": 380,
+            "height": 313,
+            "area": 77950
+          }
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "anchor": {
+            "x": 277.33004984908854,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 8,
+            "top": 184,
+            "width": 401,
+            "height": 313
+          },
+          "bodyBounds": {
+            "left": 8,
+            "top": 184,
+            "width": 401,
+            "height": 313,
+            "area": 79860
+          }
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "anchor": {
+            "x": 309.6112958626073,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 8,
+            "top": 184,
+            "width": 384,
+            "height": 313
+          },
+          "bodyBounds": {
+            "left": 8,
+            "top": 184,
+            "width": 384,
+            "height": 313,
+            "area": 74779
+          }
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 126,
+            "top": 184,
+            "width": 365,
+            "height": 313
+          },
+          "bodyBounds": {
+            "left": 126,
+            "top": 184,
+            "width": 365,
+            "height": 313,
+            "area": 58200
+          }
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "anchor": {
+            "x": 242.90394220524416,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 124,
+            "top": 185,
+            "width": 380,
+            "height": 313
+          },
+          "bodyBounds": {
+            "left": 124,
+            "top": 185,
+            "width": 380,
+            "height": 313,
+            "area": 77950
+          }
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "anchor": {
+            "x": 234.66995015091146,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 103,
+            "top": 184,
+            "width": 401,
+            "height": 313
+          },
+          "bodyBounds": {
+            "left": 103,
+            "top": 184,
+            "width": 401,
+            "height": 313,
+            "area": 79860
+          }
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "anchor": {
+            "x": 202.38870413739272,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 120,
+            "top": 184,
+            "width": 384,
+            "height": 313
+          },
+          "bodyBounds": {
+            "left": 120,
+            "top": 184,
+            "width": 384,
+            "height": 313,
+            "area": 74779
+          }
+        }
+      ]
+    },
+    {
+      "characterId": "red-cannon",
+      "cellSize": 512,
+      "referenceBodyHeight": 344,
+      "atlasPath": "/characters/directional-attack-v1/red-cannon.png",
+      "sourcePath": "/character-assets/generated-sources/directional-attack-v1/red-cannon.png",
+      "sequence": [
+        "wind-up",
+        "strike",
+        "impact",
+        "recovery"
+      ],
+      "orientationContract": {
+        "nativeFacing": "front",
+        "horizontalMirror": "anchor-centered",
+        "directionalRows": {
+          "down": 0,
+          "up": 1,
+          "left": 2,
+          "right": 3
+        },
+        "verticalRepresentation": "directional-row",
+        "rearEffectVector": "opposite-target"
+      },
+      "frames": [
+        {
+          "row": 0,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 149,
+            "top": 153,
+            "width": 221,
+            "height": 344
+          },
+          "bodyBounds": {
+            "left": 149,
+            "top": 153,
+            "width": 221,
+            "height": 344,
+            "area": 50422
+          }
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 133,
+            "top": 154,
+            "width": 240,
+            "height": 344
+          },
+          "bodyBounds": {
+            "left": 133,
+            "top": 154,
+            "width": 240,
+            "height": 344,
+            "area": 54628
+          }
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 52,
+            "top": 153,
+            "width": 322,
+            "height": 344
+          },
+          "bodyBounds": {
+            "left": 79,
+            "top": 153,
+            "width": 295,
+            "height": 344,
+            "area": 63038
+          }
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 151,
+            "top": 153,
+            "width": 224,
+            "height": 344
+          },
+          "bodyBounds": {
+            "left": 151,
+            "top": 153,
+            "width": 224,
+            "height": 344,
+            "area": 51330
+          }
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 141,
+            "top": 153,
+            "width": 229,
+            "height": 344
+          },
+          "bodyBounds": {
+            "left": 141,
+            "top": 153,
+            "width": 229,
+            "height": 344,
+            "area": 52671
+          }
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 180,
+            "top": 153,
+            "width": 252,
+            "height": 344
+          },
+          "bodyBounds": {
+            "left": 180,
+            "top": 153,
+            "width": 252,
+            "height": 344,
+            "area": 55923
+          }
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 152,
+            "top": 154,
+            "width": 340,
+            "height": 344
+          },
+          "bodyBounds": {
+            "left": 152,
+            "top": 154,
+            "width": 340,
+            "height": 344,
+            "area": 72728
+          }
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 52,
+            "top": 153,
+            "width": 316,
+            "height": 344
+          },
+          "bodyBounds": {
+            "left": 146,
+            "top": 153,
+            "width": 222,
+            "height": 344,
+            "area": 51975
+          }
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 93,
+            "top": 153,
+            "width": 259,
+            "height": 344
+          },
+          "bodyBounds": {
+            "left": 93,
+            "top": 153,
+            "width": 259,
+            "height": 344,
+            "area": 55241
+          }
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 72,
+            "top": 153,
+            "width": 348,
+            "height": 344
+          },
+          "bodyBounds": {
+            "left": 72,
+            "top": 153,
+            "width": 348,
+            "height": 344,
+            "area": 65990
+          }
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 45,
+            "top": 153,
+            "width": 385,
+            "height": 344
+          },
+          "bodyBounds": {
+            "left": 45,
+            "top": 153,
+            "width": 385,
+            "height": 344,
+            "area": 68900
+          }
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 147,
+            "top": 153,
+            "width": 224,
+            "height": 344
+          },
+          "bodyBounds": {
+            "left": 147,
+            "top": 153,
+            "width": 224,
+            "height": 344,
+            "area": 50452
+          }
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 160,
+            "top": 153,
+            "width": 259,
+            "height": 344
+          },
+          "bodyBounds": {
+            "left": 160,
+            "top": 153,
+            "width": 259,
+            "height": 344,
+            "area": 55241
+          }
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 92,
+            "top": 153,
+            "width": 348,
+            "height": 344
+          },
+          "bodyBounds": {
+            "left": 92,
+            "top": 153,
+            "width": 348,
+            "height": 344,
+            "area": 65990
+          }
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 82,
+            "top": 153,
+            "width": 385,
+            "height": 344
+          },
+          "bodyBounds": {
+            "left": 82,
+            "top": 153,
+            "width": 385,
+            "height": 344,
+            "area": 68900
+          }
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 141,
+            "top": 153,
+            "width": 224,
+            "height": 344
+          },
+          "bodyBounds": {
+            "left": 141,
+            "top": 153,
+            "width": 224,
+            "height": 344,
+            "area": 50452
+          }
+        }
+      ]
+    },
+    {
+      "characterId": "red-pawn",
+      "cellSize": 512,
+      "referenceBodyHeight": 235,
+      "atlasPath": "/characters/directional-attack-v1/red-pawn.png",
+      "sourcePath": "/character-assets/generated-sources/directional-attack-v1/red-pawn.png",
+      "sequence": [
+        "wind-up",
+        "strike",
+        "impact",
+        "recovery"
+      ],
+      "orientationContract": {
+        "nativeFacing": "front",
+        "horizontalMirror": "anchor-centered",
+        "directionalRows": {
+          "down": 0,
+          "up": 1,
+          "left": 2,
+          "right": 3
+        },
+        "verticalRepresentation": "directional-row",
+        "rearEffectVector": "opposite-target"
+      },
+      "frames": [
+        {
+          "row": 0,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 187,
+            "top": 262,
+            "width": 174,
+            "height": 235
+          },
+          "bodyBounds": {
+            "left": 187,
+            "top": 262,
+            "width": 174,
+            "height": 235,
+            "area": 21646
+          }
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 188,
+            "top": 262,
+            "width": 143,
+            "height": 235
+          },
+          "bodyBounds": {
+            "left": 188,
+            "top": 262,
+            "width": 143,
+            "height": 235,
+            "area": 18816
+          }
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 141,
+            "top": 262,
+            "width": 190,
+            "height": 235
+          },
+          "bodyBounds": {
+            "left": 141,
+            "top": 262,
+            "width": 190,
+            "height": 235,
+            "area": 22201
+          }
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 188,
+            "top": 262,
+            "width": 168,
+            "height": 235
+          },
+          "bodyBounds": {
+            "left": 188,
+            "top": 262,
+            "width": 168,
+            "height": 235,
+            "area": 21478
+          }
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 163,
+            "top": 262,
+            "width": 166,
+            "height": 235
+          },
+          "bodyBounds": {
+            "left": 163,
+            "top": 262,
+            "width": 166,
+            "height": 235,
+            "area": 21001
+          }
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 194,
+            "top": 262,
+            "width": 181,
+            "height": 235
+          },
+          "bodyBounds": {
+            "left": 194,
+            "top": 262,
+            "width": 181,
+            "height": 235,
+            "area": 20548
+          }
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 195,
+            "top": 262,
+            "width": 203,
+            "height": 235
+          },
+          "bodyBounds": {
+            "left": 195,
+            "top": 262,
+            "width": 203,
+            "height": 235,
+            "area": 21590
+          }
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 158,
+            "top": 262,
+            "width": 172,
+            "height": 235
+          },
+          "bodyBounds": {
+            "left": 158,
+            "top": 262,
+            "width": 172,
+            "height": 235,
+            "area": 21101
+          }
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 178,
+            "top": 262,
+            "width": 204,
+            "height": 235
+          },
+          "bodyBounds": {
+            "left": 178,
+            "top": 262,
+            "width": 204,
+            "height": 235,
+            "area": 23665
+          }
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 41,
+            "top": 262,
+            "width": 312,
+            "height": 235
+          },
+          "bodyBounds": {
+            "left": 41,
+            "top": 262,
+            "width": 312,
+            "height": 235,
+            "area": 24764
+          }
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 24,
+            "top": 262,
+            "width": 326,
+            "height": 235
+          },
+          "bodyBounds": {
+            "left": 24,
+            "top": 262,
+            "width": 326,
+            "height": 235,
+            "area": 28561
+          }
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 97,
+            "top": 262,
+            "width": 242,
+            "height": 235
+          },
+          "bodyBounds": {
+            "left": 97,
+            "top": 262,
+            "width": 242,
+            "height": 235,
+            "area": 23611
+          }
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 130,
+            "top": 262,
+            "width": 204,
+            "height": 235
+          },
+          "bodyBounds": {
+            "left": 130,
+            "top": 262,
+            "width": 204,
+            "height": 235,
+            "area": 23665
+          }
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 159,
+            "top": 262,
+            "width": 312,
+            "height": 235
+          },
+          "bodyBounds": {
+            "left": 159,
+            "top": 262,
+            "width": 312,
+            "height": 235,
+            "area": 24764
+          }
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 162,
+            "top": 262,
+            "width": 326,
+            "height": 235
+          },
+          "bodyBounds": {
+            "left": 162,
+            "top": 262,
+            "width": 326,
+            "height": 235,
+            "area": 28561
+          }
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 173,
+            "top": 262,
+            "width": 242,
+            "height": 235
+          },
+          "bodyBounds": {
+            "left": 173,
+            "top": 262,
+            "width": 242,
+            "height": 235,
+            "area": 23611
+          }
+        }
+      ]
+    },
+    {
+      "characterId": "black-commander",
+      "cellSize": 512,
+      "referenceBodyHeight": 266,
+      "atlasPath": "/characters/directional-attack-v1/black-commander.png",
+      "sourcePath": "/character-assets/generated-sources/directional-attack-v1/black-commander.png",
+      "sequence": [
+        "wind-up",
+        "strike",
+        "impact",
+        "recovery"
+      ],
+      "orientationContract": {
+        "nativeFacing": "front",
+        "horizontalMirror": "anchor-centered",
+        "directionalRows": {
+          "down": 0,
+          "up": 1,
+          "left": 2,
+          "right": 3
+        },
+        "verticalRepresentation": "directional-row",
+        "rearEffectVector": "opposite-target"
+      },
+      "frames": [
+        {
+          "row": 0,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 172,
+            "top": 231,
+            "width": 174,
+            "height": 266
+          },
+          "bodyBounds": {
+            "left": 172,
+            "top": 231,
+            "width": 174,
+            "height": 266,
+            "area": 26911
+          }
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 88,
+            "top": 231,
+            "width": 331,
+            "height": 266
+          },
+          "bodyBounds": {
+            "left": 88,
+            "top": 231,
+            "width": 331,
+            "height": 266,
+            "area": 34552
+          }
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 22,
+            "top": 229,
+            "width": 347,
+            "height": 268
+          },
+          "bodyBounds": {
+            "left": 22,
+            "top": 230,
+            "width": 347,
+            "height": 267,
+            "area": 46363
+          }
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 151,
+            "top": 231,
+            "width": 222,
+            "height": 266
+          },
+          "bodyBounds": {
+            "left": 151,
+            "top": 231,
+            "width": 222,
+            "height": 266,
+            "area": 30188
+          }
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 169,
+            "top": 231,
+            "width": 191,
+            "height": 266
+          },
+          "bodyBounds": {
+            "left": 169,
+            "top": 231,
+            "width": 191,
+            "height": 266,
+            "area": 26442
+          }
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 16,
+            "top": 231,
+            "width": 315,
+            "height": 266
+          },
+          "bodyBounds": {
+            "left": 16,
+            "top": 231,
+            "width": 315,
+            "height": 266,
+            "area": 31115
+          }
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 8,
+            "top": 227,
+            "width": 342,
+            "height": 270
+          },
+          "bodyBounds": {
+            "left": 8,
+            "top": 228,
+            "width": 342,
+            "height": 269,
+            "area": 44681
+          }
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 143,
+            "top": 231,
+            "width": 220,
+            "height": 266
+          },
+          "bodyBounds": {
+            "left": 143,
+            "top": 231,
+            "width": 220,
+            "height": 266,
+            "area": 28557
+          }
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 127,
+            "top": 231,
+            "width": 261,
+            "height": 266
+          },
+          "bodyBounds": {
+            "left": 127,
+            "top": 231,
+            "width": 261,
+            "height": 266,
+            "area": 31370
+          }
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 69,
+            "top": 231,
+            "width": 311,
+            "height": 266
+          },
+          "bodyBounds": {
+            "left": 69,
+            "top": 231,
+            "width": 311,
+            "height": 266,
+            "area": 30673
+          }
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 111,
+            "top": 231,
+            "width": 288,
+            "height": 266
+          },
+          "bodyBounds": {
+            "left": 111,
+            "top": 231,
+            "width": 288,
+            "height": 266,
+            "area": 30911
+          }
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 184,
+            "top": 231,
+            "width": 284,
+            "height": 266
+          },
+          "bodyBounds": {
+            "left": 184,
+            "top": 231,
+            "width": 284,
+            "height": 266,
+            "area": 29588
+          }
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 124,
+            "top": 231,
+            "width": 261,
+            "height": 266
+          },
+          "bodyBounds": {
+            "left": 124,
+            "top": 231,
+            "width": 261,
+            "height": 266,
+            "area": 31370
+          }
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 132,
+            "top": 231,
+            "width": 311,
+            "height": 266
+          },
+          "bodyBounds": {
+            "left": 132,
+            "top": 231,
+            "width": 311,
+            "height": 266,
+            "area": 30673
+          }
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 113,
+            "top": 231,
+            "width": 288,
+            "height": 266
+          },
+          "bodyBounds": {
+            "left": 113,
+            "top": 231,
+            "width": 288,
+            "height": 266,
+            "area": 30911
+          }
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 44,
+            "top": 231,
+            "width": 284,
+            "height": 266
+          },
+          "bodyBounds": {
+            "left": 44,
+            "top": 231,
+            "width": 284,
+            "height": 266,
+            "area": 29588
+          }
+        }
+      ]
+    },
+    {
+      "characterId": "black-advisor",
+      "cellSize": 512,
+      "referenceBodyHeight": 257,
+      "atlasPath": "/characters/directional-attack-v1/black-advisor.png",
+      "sourcePath": "/character-assets/generated-sources/directional-attack-v1/black-advisor.png",
+      "sequence": [
+        "wind-up",
+        "strike",
+        "impact",
+        "recovery"
+      ],
+      "orientationContract": {
+        "nativeFacing": "front",
+        "horizontalMirror": "anchor-centered",
+        "directionalRows": {
+          "down": 0,
+          "up": 1,
+          "left": 2,
+          "right": 3
+        },
+        "verticalRepresentation": "directional-row",
+        "rearEffectVector": "opposite-target"
+      },
+      "frames": [
+        {
+          "row": 0,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 153,
+            "top": 240,
+            "width": 187,
+            "height": 257
+          },
+          "bodyBounds": {
+            "left": 153,
+            "top": 240,
+            "width": 187,
+            "height": 257,
+            "area": 28820
+          }
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 186,
+            "top": 240,
+            "width": 230,
+            "height": 257
+          },
+          "bodyBounds": {
+            "left": 186,
+            "top": 240,
+            "width": 230,
+            "height": 257,
+            "area": 29524
+          }
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 136,
+            "top": 240,
+            "width": 272,
+            "height": 257
+          },
+          "bodyBounds": {
+            "left": 136,
+            "top": 240,
+            "width": 272,
+            "height": 257,
+            "area": 36593
+          }
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 142,
+            "top": 240,
+            "width": 199,
+            "height": 257
+          },
+          "bodyBounds": {
+            "left": 142,
+            "top": 240,
+            "width": 199,
+            "height": 257,
+            "area": 29714
+          }
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 170,
+            "top": 240,
+            "width": 204,
+            "height": 257
+          },
+          "bodyBounds": {
+            "left": 170,
+            "top": 240,
+            "width": 204,
+            "height": 257,
+            "area": 31017
+          }
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 219,
+            "top": 240,
+            "width": 247,
+            "height": 257
+          },
+          "bodyBounds": {
+            "left": 219,
+            "top": 240,
+            "width": 247,
+            "height": 257,
+            "area": 28947
+          }
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 219,
+            "top": 240,
+            "width": 238,
+            "height": 257
+          },
+          "bodyBounds": {
+            "left": 219,
+            "top": 240,
+            "width": 238,
+            "height": 257,
+            "area": 33201
+          }
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 158,
+            "top": 240,
+            "width": 243,
+            "height": 257
+          },
+          "bodyBounds": {
+            "left": 210,
+            "top": 240,
+            "width": 191,
+            "height": 257,
+            "area": 28956
+          }
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 62,
+            "top": 240,
+            "width": 288,
+            "height": 257
+          },
+          "bodyBounds": {
+            "left": 62,
+            "top": 240,
+            "width": 288,
+            "height": 257,
+            "area": 31327
+          }
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 53,
+            "top": 240,
+            "width": 306,
+            "height": 257
+          },
+          "bodyBounds": {
+            "left": 53,
+            "top": 240,
+            "width": 306,
+            "height": 257,
+            "area": 32036
+          }
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 131,
+            "top": 240,
+            "width": 218,
+            "height": 257
+          },
+          "bodyBounds": {
+            "left": 131,
+            "top": 240,
+            "width": 218,
+            "height": 257,
+            "area": 27425
+          }
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 85,
+            "top": 240,
+            "width": 273,
+            "height": 257
+          },
+          "bodyBounds": {
+            "left": 85,
+            "top": 240,
+            "width": 273,
+            "height": 257,
+            "area": 31133
+          }
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 162,
+            "top": 240,
+            "width": 288,
+            "height": 257
+          },
+          "bodyBounds": {
+            "left": 162,
+            "top": 240,
+            "width": 288,
+            "height": 257,
+            "area": 31327
+          }
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 153,
+            "top": 240,
+            "width": 306,
+            "height": 257
+          },
+          "bodyBounds": {
+            "left": 153,
+            "top": 240,
+            "width": 306,
+            "height": 257,
+            "area": 32036
+          }
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 163,
+            "top": 240,
+            "width": 218,
+            "height": 257
+          },
+          "bodyBounds": {
+            "left": 163,
+            "top": 240,
+            "width": 218,
+            "height": 257,
+            "area": 27425
+          }
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 154,
+            "top": 240,
+            "width": 273,
+            "height": 257
+          },
+          "bodyBounds": {
+            "left": 154,
+            "top": 240,
+            "width": 273,
+            "height": 257,
+            "area": 31133
+          }
+        }
+      ]
+    },
+    {
+      "characterId": "black-elephant",
+      "cellSize": 512,
+      "referenceBodyHeight": 264,
+      "atlasPath": "/characters/directional-attack-v1/black-elephant.png",
+      "sourcePath": "/character-assets/generated-sources/directional-attack-v1/black-elephant.png",
+      "sequence": [
+        "wind-up",
+        "strike",
+        "impact",
+        "recovery"
+      ],
+      "orientationContract": {
+        "nativeFacing": "front",
+        "horizontalMirror": "anchor-centered",
+        "directionalRows": {
+          "down": 0,
+          "up": 1,
+          "left": 2,
+          "right": 3
+        },
+        "verticalRepresentation": "directional-row",
+        "rearEffectVector": "opposite-target"
+      },
+      "frames": [
+        {
+          "row": 0,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 175,
+            "top": 233,
+            "width": 256,
+            "height": 264
+          },
+          "bodyBounds": {
+            "left": 175,
+            "top": 233,
+            "width": 171,
+            "height": 264,
+            "area": 29833
+          }
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 96,
+            "top": 233,
+            "width": 255,
+            "height": 264
+          },
+          "bodyBounds": {
+            "left": 96,
+            "top": 233,
+            "width": 255,
+            "height": 264,
+            "area": 37931
+          }
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 24,
+            "top": 233,
+            "width": 311,
+            "height": 264
+          },
+          "bodyBounds": {
+            "left": 24,
+            "top": 233,
+            "width": 311,
+            "height": 264,
+            "area": 43552
+          }
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 82,
+            "top": 233,
+            "width": 263,
+            "height": 264
+          },
+          "bodyBounds": {
+            "left": 186,
+            "top": 233,
+            "width": 159,
+            "height": 264,
+            "area": 29794
+          }
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 160,
+            "top": 233,
+            "width": 196,
+            "height": 264
+          },
+          "bodyBounds": {
+            "left": 160,
+            "top": 233,
+            "width": 196,
+            "height": 264,
+            "area": 34614
+          }
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 148,
+            "top": 233,
+            "width": 273,
+            "height": 264
+          },
+          "bodyBounds": {
+            "left": 148,
+            "top": 233,
+            "width": 273,
+            "height": 264,
+            "area": 39715
+          }
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 155,
+            "top": 233,
+            "width": 290,
+            "height": 264
+          },
+          "bodyBounds": {
+            "left": 155,
+            "top": 233,
+            "width": 290,
+            "height": 264,
+            "area": 42413
+          }
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 79,
+            "top": 233,
+            "width": 274,
+            "height": 264
+          },
+          "bodyBounds": {
+            "left": 164,
+            "top": 233,
+            "width": 189,
+            "height": 264,
+            "area": 33521
+          }
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 112,
+            "top": 233,
+            "width": 236,
+            "height": 264
+          },
+          "bodyBounds": {
+            "left": 112,
+            "top": 233,
+            "width": 236,
+            "height": 264,
+            "area": 35261
+          }
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 56,
+            "top": 233,
+            "width": 284,
+            "height": 264
+          },
+          "bodyBounds": {
+            "left": 56,
+            "top": 233,
+            "width": 284,
+            "height": 264,
+            "area": 34358
+          }
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 50,
+            "top": 233,
+            "width": 292,
+            "height": 264
+          },
+          "bodyBounds": {
+            "left": 50,
+            "top": 233,
+            "width": 292,
+            "height": 264,
+            "area": 39076
+          }
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 110,
+            "top": 233,
+            "width": 235,
+            "height": 264
+          },
+          "bodyBounds": {
+            "left": 110,
+            "top": 233,
+            "width": 235,
+            "height": 264,
+            "area": 35097
+          }
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 164,
+            "top": 233,
+            "width": 236,
+            "height": 264
+          },
+          "bodyBounds": {
+            "left": 164,
+            "top": 233,
+            "width": 236,
+            "height": 264,
+            "area": 35261
+          }
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 172,
+            "top": 233,
+            "width": 284,
+            "height": 264
+          },
+          "bodyBounds": {
+            "left": 172,
+            "top": 233,
+            "width": 284,
+            "height": 264,
+            "area": 34358
+          }
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 170,
+            "top": 233,
+            "width": 292,
+            "height": 264
+          },
+          "bodyBounds": {
+            "left": 170,
+            "top": 233,
+            "width": 292,
+            "height": 264,
+            "area": 39076
+          }
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 167,
+            "top": 233,
+            "width": 235,
+            "height": 264
+          },
+          "bodyBounds": {
+            "left": 167,
+            "top": 233,
+            "width": 235,
+            "height": 264,
+            "area": 35097
+          }
+        }
+      ]
+    },
+    {
+      "characterId": "black-horse",
+      "cellSize": 512,
+      "referenceBodyHeight": 280,
+      "atlasPath": "/characters/directional-attack-v1/black-horse.png",
+      "sourcePath": "/character-assets/generated-sources/directional-attack-v1/black-horse.png",
+      "sequence": [
+        "wind-up",
+        "strike",
+        "impact",
+        "recovery"
+      ],
+      "orientationContract": {
+        "nativeFacing": "front",
+        "horizontalMirror": "anchor-centered",
+        "directionalRows": {
+          "down": 0,
+          "up": 1,
+          "left": 2,
+          "right": 3
+        },
+        "verticalRepresentation": "directional-row",
+        "rearEffectVector": "opposite-target"
+      },
+      "frames": [
+        {
+          "row": 0,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 169,
+            "top": 217,
+            "width": 164,
+            "height": 280
+          },
+          "bodyBounds": {
+            "left": 169,
+            "top": 217,
+            "width": 164,
+            "height": 280,
+            "area": 27420
+          }
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 174,
+            "top": 217,
+            "width": 243,
+            "height": 280
+          },
+          "bodyBounds": {
+            "left": 174,
+            "top": 217,
+            "width": 195,
+            "height": 280,
+            "area": 29189
+          }
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 111,
+            "top": 217,
+            "width": 274,
+            "height": 280
+          },
+          "bodyBounds": {
+            "left": 111,
+            "top": 217,
+            "width": 274,
+            "height": 280,
+            "area": 46998
+          }
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 201,
+            "top": 217,
+            "width": 166,
+            "height": 280
+          },
+          "bodyBounds": {
+            "left": 201,
+            "top": 217,
+            "width": 166,
+            "height": 280,
+            "area": 28723
+          }
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 150,
+            "top": 217,
+            "width": 163,
+            "height": 280
+          },
+          "bodyBounds": {
+            "left": 150,
+            "top": 217,
+            "width": 163,
+            "height": 280,
+            "area": 27441
+          }
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 149,
+            "top": 217,
+            "width": 267,
+            "height": 280
+          },
+          "bodyBounds": {
+            "left": 149,
+            "top": 217,
+            "width": 176,
+            "height": 280,
+            "area": 27198
+          }
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 137,
+            "top": 217,
+            "width": 291,
+            "height": 280
+          },
+          "bodyBounds": {
+            "left": 137,
+            "top": 217,
+            "width": 291,
+            "height": 280,
+            "area": 48862
+          }
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 95,
+            "top": 217,
+            "width": 224,
+            "height": 280
+          },
+          "bodyBounds": {
+            "left": 154,
+            "top": 217,
+            "width": 165,
+            "height": 280,
+            "area": 27454
+          }
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 199,
+            "top": 217,
+            "width": 226,
+            "height": 280
+          },
+          "bodyBounds": {
+            "left": 199,
+            "top": 217,
+            "width": 226,
+            "height": 280,
+            "area": 34119
+          }
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 156,
+            "top": 217,
+            "width": 286,
+            "height": 280
+          },
+          "bodyBounds": {
+            "left": 156,
+            "top": 217,
+            "width": 286,
+            "height": 280,
+            "area": 39327
+          }
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 142,
+            "top": 217,
+            "width": 324,
+            "height": 280
+          },
+          "bodyBounds": {
+            "left": 142,
+            "top": 217,
+            "width": 324,
+            "height": 280,
+            "area": 40791
+          }
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 137,
+            "top": 217,
+            "width": 334,
+            "height": 280
+          },
+          "bodyBounds": {
+            "left": 137,
+            "top": 217,
+            "width": 334,
+            "height": 280,
+            "area": 39475
+          }
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 87,
+            "top": 217,
+            "width": 226,
+            "height": 280
+          },
+          "bodyBounds": {
+            "left": 87,
+            "top": 217,
+            "width": 226,
+            "height": 280,
+            "area": 34119
+          }
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 70,
+            "top": 217,
+            "width": 286,
+            "height": 280
+          },
+          "bodyBounds": {
+            "left": 70,
+            "top": 217,
+            "width": 286,
+            "height": 280,
+            "area": 39327
+          }
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 46,
+            "top": 217,
+            "width": 324,
+            "height": 280
+          },
+          "bodyBounds": {
+            "left": 46,
+            "top": 217,
+            "width": 324,
+            "height": 280,
+            "area": 40791
+          }
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 41,
+            "top": 217,
+            "width": 334,
+            "height": 280
+          },
+          "bodyBounds": {
+            "left": 41,
+            "top": 217,
+            "width": 334,
+            "height": 280,
+            "area": 39475
+          }
+        }
+      ]
+    },
+    {
+      "characterId": "black-chariot",
+      "cellSize": 512,
+      "referenceBodyHeight": 351,
+      "atlasPath": "/characters/directional-attack-v1/black-chariot.png",
+      "sourcePath": "/character-assets/generated-sources/directional-attack-v1/black-chariot.png",
+      "sequence": [
+        "wind-up",
+        "strike",
+        "impact",
+        "recovery"
+      ],
+      "orientationContract": {
+        "nativeFacing": "front",
+        "horizontalMirror": "anchor-centered",
+        "directionalRows": {
+          "down": 0,
+          "up": 1,
+          "left": 2,
+          "right": 3
+        },
+        "verticalRepresentation": "directional-row",
+        "rearEffectVector": "opposite-target"
+      },
+      "frames": [
+        {
+          "row": 0,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 142,
+            "top": 146,
+            "width": 298,
+            "height": 351
+          },
+          "bodyBounds": {
+            "left": 142,
+            "top": 146,
+            "width": 298,
+            "height": 351,
+            "area": 68306
+          }
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 108,
+            "top": 146,
+            "width": 341,
+            "height": 351
+          },
+          "bodyBounds": {
+            "left": 109,
+            "top": 146,
+            "width": 336,
+            "height": 351,
+            "area": 68914
+          }
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 122,
+            "top": 146,
+            "width": 336,
+            "height": 351
+          },
+          "bodyBounds": {
+            "left": 122,
+            "top": 146,
+            "width": 322,
+            "height": 351,
+            "area": 67290
+          }
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 143,
+            "top": 146,
+            "width": 298,
+            "height": 351
+          },
+          "bodyBounds": {
+            "left": 143,
+            "top": 146,
+            "width": 298,
+            "height": 351,
+            "area": 68188
+          }
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 90,
+            "top": 146,
+            "width": 299,
+            "height": 351
+          },
+          "bodyBounds": {
+            "left": 90,
+            "top": 146,
+            "width": 299,
+            "height": 351,
+            "area": 67576
+          }
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 74,
+            "top": 146,
+            "width": 358,
+            "height": 351
+          },
+          "bodyBounds": {
+            "left": 74,
+            "top": 146,
+            "width": 358,
+            "height": 351,
+            "area": 68881
+          }
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 37,
+            "top": 109,
+            "width": 432,
+            "height": 388
+          },
+          "bodyBounds": {
+            "left": 51,
+            "top": 146,
+            "width": 418,
+            "height": 351,
+            "area": 76009
+          }
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 89,
+            "top": 146,
+            "width": 300,
+            "height": 351
+          },
+          "bodyBounds": {
+            "left": 89,
+            "top": 146,
+            "width": 300,
+            "height": 351,
+            "area": 67649
+          }
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 29,
+            "top": 146,
+            "width": 367,
+            "height": 351
+          },
+          "bodyBounds": {
+            "left": 29,
+            "top": 146,
+            "width": 367,
+            "height": 351,
+            "area": 75358
+          }
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 17,
+            "top": 146,
+            "width": 391,
+            "height": 351
+          },
+          "bodyBounds": {
+            "left": 17,
+            "top": 146,
+            "width": 391,
+            "height": 351,
+            "area": 79056
+          }
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "anchor": {
+            "x": 266.1984056122449,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 8,
+            "top": 150,
+            "width": 461,
+            "height": 351
+          },
+          "bodyBounds": {
+            "left": 8,
+            "top": 150,
+            "width": 461,
+            "height": 351,
+            "area": 90408
+          }
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 75,
+            "top": 146,
+            "width": 331,
+            "height": 351
+          },
+          "bodyBounds": {
+            "left": 75,
+            "top": 146,
+            "width": 331,
+            "height": 351,
+            "area": 69044
+          }
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 116,
+            "top": 146,
+            "width": 367,
+            "height": 351
+          },
+          "bodyBounds": {
+            "left": 116,
+            "top": 146,
+            "width": 367,
+            "height": 351,
+            "area": 75358
+          }
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 104,
+            "top": 146,
+            "width": 391,
+            "height": 351
+          },
+          "bodyBounds": {
+            "left": 104,
+            "top": 146,
+            "width": 391,
+            "height": 351,
+            "area": 79056
+          }
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "anchor": {
+            "x": 245.80159438775507,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 43,
+            "top": 150,
+            "width": 461,
+            "height": 351
+          },
+          "bodyBounds": {
+            "left": 43,
+            "top": 150,
+            "width": 461,
+            "height": 351,
+            "area": 90408
+          }
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 106,
+            "top": 146,
+            "width": 331,
+            "height": 351
+          },
+          "bodyBounds": {
+            "left": 106,
+            "top": 146,
+            "width": 331,
+            "height": 351,
+            "area": 69044
+          }
+        }
+      ]
+    },
+    {
+      "characterId": "black-cannon",
+      "cellSize": 512,
+      "referenceBodyHeight": 314,
+      "atlasPath": "/characters/directional-attack-v1/black-cannon.png",
+      "sourcePath": "/character-assets/generated-sources/directional-attack-v1/black-cannon.png",
+      "sequence": [
+        "wind-up",
+        "strike",
+        "impact",
+        "recovery"
+      ],
+      "orientationContract": {
+        "nativeFacing": "front",
+        "horizontalMirror": "anchor-centered",
+        "directionalRows": {
+          "down": 0,
+          "up": 1,
+          "left": 2,
+          "right": 3
+        },
+        "verticalRepresentation": "directional-row",
+        "rearEffectVector": "opposite-target"
+      },
+      "frames": [
+        {
+          "row": 0,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 173,
+            "top": 183,
+            "width": 185,
+            "height": 314
+          },
+          "bodyBounds": {
+            "left": 173,
+            "top": 183,
+            "width": 185,
+            "height": 314,
+            "area": 39707
+          }
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 158,
+            "top": 183,
+            "width": 212,
+            "height": 314
+          },
+          "bodyBounds": {
+            "left": 158,
+            "top": 183,
+            "width": 212,
+            "height": 314,
+            "area": 43852
+          }
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 64,
+            "top": 183,
+            "width": 300,
+            "height": 314
+          },
+          "bodyBounds": {
+            "left": 64,
+            "top": 183,
+            "width": 300,
+            "height": 314,
+            "area": 49284
+          }
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 171,
+            "top": 183,
+            "width": 188,
+            "height": 314
+          },
+          "bodyBounds": {
+            "left": 171,
+            "top": 183,
+            "width": 188,
+            "height": 314,
+            "area": 40344
+          }
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 151,
+            "top": 183,
+            "width": 187,
+            "height": 314
+          },
+          "bodyBounds": {
+            "left": 151,
+            "top": 183,
+            "width": 187,
+            "height": 314,
+            "area": 39811
+          }
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 145,
+            "top": 183,
+            "width": 202,
+            "height": 314
+          },
+          "bodyBounds": {
+            "left": 145,
+            "top": 183,
+            "width": 202,
+            "height": 314,
+            "area": 41741
+          }
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 148,
+            "top": 183,
+            "width": 281,
+            "height": 314
+          },
+          "bodyBounds": {
+            "left": 148,
+            "top": 183,
+            "width": 281,
+            "height": 314,
+            "area": 47339
+          }
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 151,
+            "top": 183,
+            "width": 187,
+            "height": 314
+          },
+          "bodyBounds": {
+            "left": 151,
+            "top": 183,
+            "width": 187,
+            "height": 314,
+            "area": 39608
+          }
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 139,
+            "top": 183,
+            "width": 260,
+            "height": 314
+          },
+          "bodyBounds": {
+            "left": 139,
+            "top": 183,
+            "width": 260,
+            "height": 314,
+            "area": 46942
+          }
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 97,
+            "top": 183,
+            "width": 313,
+            "height": 314
+          },
+          "bodyBounds": {
+            "left": 97,
+            "top": 183,
+            "width": 313,
+            "height": 314,
+            "area": 49456
+          }
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 83,
+            "top": 183,
+            "width": 317,
+            "height": 314
+          },
+          "bodyBounds": {
+            "left": 83,
+            "top": 183,
+            "width": 317,
+            "height": 314,
+            "area": 49268
+          }
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 162,
+            "top": 183,
+            "width": 233,
+            "height": 314
+          },
+          "bodyBounds": {
+            "left": 162,
+            "top": 183,
+            "width": 233,
+            "height": 314,
+            "area": 43915
+          }
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 113,
+            "top": 183,
+            "width": 260,
+            "height": 314
+          },
+          "bodyBounds": {
+            "left": 113,
+            "top": 183,
+            "width": 260,
+            "height": 314,
+            "area": 46942
+          }
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 102,
+            "top": 183,
+            "width": 313,
+            "height": 314
+          },
+          "bodyBounds": {
+            "left": 102,
+            "top": 183,
+            "width": 313,
+            "height": 314,
+            "area": 49456
+          }
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 112,
+            "top": 183,
+            "width": 317,
+            "height": 314
+          },
+          "bodyBounds": {
+            "left": 112,
+            "top": 183,
+            "width": 317,
+            "height": 314,
+            "area": 49268
+          }
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 117,
+            "top": 183,
+            "width": 233,
+            "height": 314
+          },
+          "bodyBounds": {
+            "left": 117,
+            "top": 183,
+            "width": 233,
+            "height": 314,
+            "area": 43915
+          }
+        }
+      ]
+    },
+    {
+      "characterId": "black-pawn",
+      "cellSize": 512,
+      "referenceBodyHeight": 343,
+      "atlasPath": "/characters/directional-attack-v1/black-pawn.png",
+      "sourcePath": "/character-assets/generated-sources/directional-attack-v1/black-pawn.png",
+      "sequence": [
+        "wind-up",
+        "strike",
+        "impact",
+        "recovery"
+      ],
+      "orientationContract": {
+        "nativeFacing": "front",
+        "horizontalMirror": "anchor-centered",
+        "directionalRows": {
+          "down": 0,
+          "up": 1,
+          "left": 2,
+          "right": 3
+        },
+        "verticalRepresentation": "directional-row",
+        "rearEffectVector": "opposite-target"
+      },
+      "frames": [
+        {
+          "row": 0,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 178,
+            "top": 155,
+            "width": 276,
+            "height": 343
+          },
+          "bodyBounds": {
+            "left": 178,
+            "top": 155,
+            "width": 276,
+            "height": 343,
+            "area": 46715
+          }
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "anchor": {
+            "x": 207.7594654680779,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 184,
+            "top": 155,
+            "width": 320,
+            "height": 343
+          },
+          "bodyBounds": {
+            "left": 184,
+            "top": 155,
+            "width": 320,
+            "height": 343,
+            "area": 44682
+          }
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "anchor": {
+            "x": 172.92320277111645,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 147,
+            "top": 154,
+            "width": 357,
+            "height": 343
+          },
+          "bodyBounds": {
+            "left": 147,
+            "top": 154,
+            "width": 357,
+            "height": 343,
+            "area": 59456
+          }
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 143,
+            "top": 154,
+            "width": 314,
+            "height": 343
+          },
+          "bodyBounds": {
+            "left": 164,
+            "top": 154,
+            "width": 293,
+            "height": 343,
+            "area": 47373
+          }
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 232,
+            "top": 155,
+            "width": 266,
+            "height": 343
+          },
+          "bodyBounds": {
+            "left": 232,
+            "top": 155,
+            "width": 266,
+            "height": 343,
+            "area": 46534
+          }
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "anchor": {
+            "x": 170.70474418943928,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 160,
+            "top": 155,
+            "width": 344,
+            "height": 343
+          },
+          "bodyBounds": {
+            "left": 160,
+            "top": 155,
+            "width": 344,
+            "height": 343,
+            "area": 42326
+          }
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "anchor": {
+            "x": 148.69001101414892,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 130,
+            "top": 155,
+            "width": 374,
+            "height": 343
+          },
+          "bodyBounds": {
+            "left": 130,
+            "top": 155,
+            "width": 374,
+            "height": 343,
+            "area": 56394
+          }
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "anchor": {
+            "x": 243.02976402053713,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 150,
+            "top": 154,
+            "width": 354,
+            "height": 343
+          },
+          "bodyBounds": {
+            "left": 221,
+            "top": 154,
+            "width": 283,
+            "height": 343,
+            "area": 47774
+          }
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 104,
+            "top": 154,
+            "width": 344,
+            "height": 343
+          },
+          "bodyBounds": {
+            "left": 104,
+            "top": 154,
+            "width": 278,
+            "height": 343,
+            "area": 48892
+          }
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 52,
+            "top": 155,
+            "width": 424,
+            "height": 343
+          },
+          "bodyBounds": {
+            "left": 52,
+            "top": 155,
+            "width": 326,
+            "height": 343,
+            "area": 50420
+          }
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 21,
+            "top": 154,
+            "width": 372,
+            "height": 343
+          },
+          "bodyBounds": {
+            "left": 21,
+            "top": 154,
+            "width": 372,
+            "height": 343,
+            "area": 60848
+          }
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 91,
+            "top": 154,
+            "width": 267,
+            "height": 343
+          },
+          "bodyBounds": {
+            "left": 91,
+            "top": 154,
+            "width": 267,
+            "height": 343,
+            "area": 45864
+          }
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 64,
+            "top": 154,
+            "width": 344,
+            "height": 343
+          },
+          "bodyBounds": {
+            "left": 130,
+            "top": 154,
+            "width": 278,
+            "height": 343,
+            "area": 48892
+          }
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 36,
+            "top": 155,
+            "width": 424,
+            "height": 343
+          },
+          "bodyBounds": {
+            "left": 134,
+            "top": 155,
+            "width": 326,
+            "height": 343,
+            "area": 50420
+          }
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 119,
+            "top": 154,
+            "width": 372,
+            "height": 343
+          },
+          "bodyBounds": {
+            "left": 119,
+            "top": 154,
+            "width": 372,
+            "height": 343,
+            "area": 60848
+          }
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "anchor": {
+            "x": 256,
+            "y": 496,
+            "semantic": "foot-contact"
+          },
+          "visibleBounds": {
+            "left": 154,
+            "top": 154,
+            "width": 267,
+            "height": 343
+          },
+          "bodyBounds": {
+            "left": 154,
+            "top": 154,
+            "width": 267,
+            "height": 343,
+            "area": 45864
+          }
+        }
+      ]
+    }
+  ]
+}
