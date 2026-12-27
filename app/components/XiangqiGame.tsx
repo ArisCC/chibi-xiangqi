@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AI_DIFFICULTY_LABELS, chooseAction } from "../domain/xiangqiAi.js";
+import { AI_DIFFICULTY_LABELS, AI_WORKER_PROFILES, chooseAction } from "../domain/xiangqiAi.js";
 import {
   applyAction,
   deserializePosition,
@@ -23,12 +23,11 @@ import {
 } from "../onlineRoom/browserSession.js";
 import { planOnlineSnapshotTransition } from "../onlineRoom/snapshotController.js";
 import { XiangqiGameShell } from "./XiangqiGameShell";
-import type { BoardAction, BoardAnimation, BoardPiece, BoardPieceDrawer } from "./XiangqiBoardRenderer";
-import { roleForPiece } from "./rosterRuntime";
+import type { BoardAction, BoardAnimation, BoardPiece } from "./XiangqiBoardRenderer";
 import { formatXiangqiStatus } from "./xiangqiStatusText.js";
-import { resolveRuntimeRender } from "../domain/runtimeRenderContract.js";
 import { getCheckPresentation } from "../domain/xiangqiCheckPresentation.js";
 import { XiangqiOpeningRoll } from "./XiangqiOpeningRoll";
+import type { AiWorkerRequest, AiWorkerResponse } from "../workers/xiangqiAiWorker";
 import {
   DEFAULT_XIANGQI_AUDIO_PREFERENCES,
   cueForBoardInteraction,
@@ -61,6 +60,13 @@ type RoomResponse = { room: RoomSnapshot; player?: { reconnectToken: string } };
 
 const SIDE_NAME = { red: "紅方", black: "黑方" } as const;
 const TYPE_NAME: Record<string, string> = { general: "帥／將", advisor: "仕／士", elephant: "相／象", horse: "傌／馬", rook: "俥／車", cannon: "炮／砲", soldier: "兵／卒" };
+const ROOM_STATUS_RANK: Record<RoomSnapshot["status"], number> = { waiting: 0, rolling: 1, active: 2, finished: 3 };
+
+function rollProgressScore(roll: RoomSnapshot["openingRoll"]) {
+  if (!roll) return 0;
+  const count = (roll.yourRoll !== null ? 1 : 0) + (roll.opponentRoll !== null ? 1 : 0);
+  return roll.round * 10 + count;
+}
 
 function pointKey(point: { x: number; y: number }) {
   return `${point.x},${point.y}`;
@@ -104,7 +110,6 @@ export function XiangqiGame({ initialPosition = newGame(), initialMode = "comput
   const [roomVersion, setRoomVersion] = useState(-1);
   const [roomRematch, setRoomRematch] = useState({ red: false, black: false });
   const [roomMessage, setRoomMessage] = useState("");
-  const [assetRevision, setAssetRevision] = useState(0);
   const [viewedTerminalKey, setViewedTerminalKey] = useState<string | null>(null);
   const [rematchPending, setRematchPending] = useState(false);
   const [openingRoll, setOpeningRoll] = useState<RoomSnapshot["openingRoll"]>(null);
@@ -113,12 +118,13 @@ export function XiangqiGame({ initialPosition = newGame(), initialMode = "comput
   const [audioEnabled, setAudioEnabled] = useState(DEFAULT_XIANGQI_AUDIO_PREFERENCES.enabled);
   const [audioVolume, setAudioVolume] = useState(DEFAULT_XIANGQI_AUDIO_PREFERENCES.volume);
   const [audioPreferencesReady, setAudioPreferencesReady] = useState(false);
-  const imageCache = useRef(new Map<string, HTMLImageElement>());
   const animationRef = useRef<BoardAnimation | null>(null);
   const roomClientRef = useRef<OnlineRoomClient<string, EngineAction> | null>(null);
   const roomSessionStoreRef = useRef<ReturnType<typeof createRoomSessionStore> | null>(null);
   const positionRef = useRef(position);
   const roomVersionRef = useRef(-1);
+  const roomStatusRef = useRef<RoomSnapshot["status"] | null>(null);
+  const openingRollRef = useRef<RoomSnapshot["openingRoll"]>(null);
   const pendingRoomPositionRef = useRef<Position | null>(null);
   const checkNoticeTimerRef = useRef<number | null>(null);
   const audioEngineRef = useRef<ReturnType<typeof createProgrammaticAudioEngine> | null>(null);
@@ -127,8 +133,15 @@ export function XiangqiGame({ initialPosition = newGame(), initialMode = "comput
   const audioUnlockedRef = useRef(false);
   const committedAudioRef = useRef(createCommittedAudioTracker());
   const localGameEpochRef = useRef(0);
+  const aiWorkerRef = useRef<Worker | null>(null);
+  const aiRequestIdRef = useRef(0);
 
-  useEffect(() => () => { localGameEpochRef.current += 1; animationRef.current = null; }, []);
+  useEffect(() => () => {
+    localGameEpochRef.current += 1;
+    animationRef.current = null;
+    aiWorkerRef.current?.terminate();
+    aiWorkerRef.current = null;
+  }, []);
 
   useEffect(() => {
     const preferences = loadXiangqiAudioPreferences(window.localStorage);
@@ -182,7 +195,7 @@ export function XiangqiGame({ initialPosition = newGame(), initialMode = "comput
     playAudio(cues);
   }, [playAudio]);
 
-  const gameStatus = getGameStatus(position);
+  const gameStatus = useMemo(() => getGameStatus(position), [position]);
   const terminalPresentation = gameStatus.isTerminal
     ? getTerminalPresentation(gameStatus, terminalContextForMode(mode, roomSide))
     : null;
@@ -201,6 +214,7 @@ export function XiangqiGame({ initialPosition = newGame(), initialMode = "comput
       checkNoticeTimerRef.current = null;
     }, 1650);
   }, []);
+
   const modePolicy = getModePolicy({
     mode,
     sideToMove: position.sideToMove,
@@ -211,42 +225,10 @@ export function XiangqiGame({ initialPosition = newGame(), initialMode = "comput
   });
   const canSelect = modePolicy.canSelect;
   const legalActions = useMemo(() => selectedPieceId && canSelect ? getLegalActions(position, selectedPieceId) : [], [canSelect, position, selectedPieceId]);
-  const pieces: BoardPiece[] = position.pieces.map((piece) => ({ id: piece.id, side: piece.side, type: piece.type, position: piece.position }));
-
-  const drawPiece = useCallback<BoardPieceDrawer>((ctx, piece, center, cell, selected, info) => {
-    const role = roleForPiece(piece.side, piece.type);
-    const command = info.animation && (info.phase === "walk" || info.phase === "attack")
-      ? { from: info.animation.from, to: info.animation.to }
-      : null;
-    const render = resolveRuntimeRender(role, info.phase, info.progress, command);
-    const image = imageCache.current.get(render.atlasPath);
-    if (!image) {
-      const pending = new Image();
-      pending.onload = () => setAssetRevision((value) => value + 1);
-      pending.src = render.atlasPath;
-      imageCache.current.set(render.atlasPath, pending);
-    }
-    ctx.save();
-    ctx.translate(center.x, center.y);
-    ctx.rotate(render.rotationRad);
-    ctx.scale(render.mirrorX ? -1 : 1, 1);
-    if (image?.complete && image.naturalWidth > 0 && render.frame) {
-      const scale = (cell * role.scale) / 384;
-      const sourceCell = render.cellSize;
-      ctx.imageSmoothingEnabled = true;
-      ctx.drawImage(image, render.frame.column * sourceCell, render.frame.row * sourceCell, sourceCell, sourceCell, -render.frame.anchor.x * scale, -render.frame.anchor.y * scale, sourceCell * scale, sourceCell * scale);
-    } else {
-      // Loading state is a connected role silhouette, never a token/letter.
-      ctx.fillStyle = piece.side === "red" ? "#d85462" : "#34405d";
-      ctx.beginPath(); ctx.ellipse(0, -cell * .22, cell * .2, cell * .32, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = piece.side === "red" ? "#fff0d6" : "#e9edf7";
-      ctx.beginPath(); ctx.ellipse(0, cell * .1, cell * .24, cell * .12, 0, 0, Math.PI * 2); ctx.fill();
-    }
-    ctx.restore();
-    if (selected) {
-      ctx.save(); ctx.strokeStyle = "#f1b847"; ctx.lineWidth = Math.max(2, cell * .055); ctx.beginPath(); ctx.arc(center.x, center.y - cell * .06, cell * .39, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
-    }
-  }, []);
+  const pieces = useMemo<BoardPiece[]>(
+    () => position.pieces.map((piece) => ({ id: piece.id, side: piece.side, type: piece.type, position: piece.position })),
+    [position.pieces],
+  );
 
   const finishAnimation = useCallback((next: Position) => {
     const settled = pendingRoomPositionRef.current ?? next;
@@ -290,18 +272,87 @@ export function XiangqiGame({ initialPosition = newGame(), initialMode = "comput
     }
   }, [animateApplied, animation, emitCommittedAudio, gameStatus.isTerminal, mode, playAudio, position]);
 
+  // Off-main-thread Web Worker AI with epoch + requestId race protection and full listener cleanup
   useEffect(() => {
     if (!modePolicy.shouldTriggerAi) return undefined;
     const positionAtSearch = position;
-    const timer = window.setTimeout(() => {
-      const action = chooseAction(positionAtSearch, { difficulty });
-      if (action) {
+    const epoch = localGameEpochRef.current;
+    const requestId = ++aiRequestIdRef.current;
+    let cancelled = false;
+    let detachWorkerListeners: (() => void) | null = null;
+
+    const commitAiAction = (action: EngineAction | null) => {
+      if (cancelled || localGameEpochRef.current !== epoch || aiRequestIdRef.current !== requestId) return;
+      if (!action) return;
+      try {
         const applied = applyAction(positionAtSearch, action);
-        emitCommittedAudio(`local:${localGameEpochRef.current}:${applied.position.ply}`, action, applied.position, "red");
+        emitCommittedAudio(`local:${epoch}:${applied.position.ply}`, action, applied.position, "red");
         animateApplied(positionAtSearch, applied);
+      } catch {
+        // Position changed concurrently; safely ignore stale AI move
       }
-    }, 40);
-    return () => window.clearTimeout(timer);
+    };
+
+    const runSyncFallback = () => {
+      const profile = AI_WORKER_PROFILES[difficulty] ?? AI_WORKER_PROFILES.normal;
+      const action = chooseAction(positionAtSearch, {
+        difficulty,
+        depth: profile.depth,
+        maxNodes: profile.maxNodes,
+        timeBudgetMs: profile.timeBudgetMs,
+        useQuiescence: profile.useQuiescence,
+      });
+      commitAiAction(action);
+    };
+
+    const timer = window.setTimeout(() => {
+      if (cancelled) return;
+      if (typeof Worker === "undefined") {
+        runSyncFallback();
+        return;
+      }
+      try {
+        if (!aiWorkerRef.current) {
+          aiWorkerRef.current = new Worker(new URL("../workers/xiangqiAiWorker.ts", import.meta.url), { type: "module" });
+        }
+        const worker = aiWorkerRef.current;
+        const cleanup = () => {
+          worker.removeEventListener("message", onMessage);
+          worker.removeEventListener("error", onError);
+          if (detachWorkerListeners === cleanup) detachWorkerListeners = null;
+        };
+        const onMessage = (event: MessageEvent<AiWorkerResponse>) => {
+          if (event.data.requestId !== requestId) return;
+          cleanup();
+          if (event.data.error) {
+            runSyncFallback();
+            return;
+          }
+          commitAiAction(event.data.action as EngineAction | null);
+        };
+        const onError = () => {
+          cleanup();
+          if (aiWorkerRef.current === worker) {
+            worker.terminate();
+            aiWorkerRef.current = null;
+          }
+          if (!cancelled) runSyncFallback();
+        };
+        detachWorkerListeners = cleanup;
+        worker.addEventListener("message", onMessage);
+        worker.addEventListener("error", onError);
+        const req: AiWorkerRequest = { requestId, epoch, position: positionAtSearch, difficulty };
+        worker.postMessage(req);
+      } catch {
+        runSyncFallback();
+      }
+    }, 30);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+      detachWorkerListeners?.();
+    };
   }, [difficulty, modePolicy.shouldTriggerAi, position, animateApplied, emitCommittedAudio]);
 
   const acceptRoom = useCallback((response: RoomResponse) => {
@@ -315,6 +366,20 @@ export function XiangqiGame({ initialPosition = newGame(), initialMode = "comput
     });
     if (transition.kind === "stale") return false;
 
+    // Prevent same-version metadata rollback (e.g. delayed HTTP roll response arriving after WS active push)
+    if (snapshot.version === previousVersion && roomStatusRef.current !== null) {
+      const prevRank = ROOM_STATUS_RANK[roomStatusRef.current];
+      const nextRank = ROOM_STATUS_RANK[snapshot.status];
+      if (nextRank < prevRank) return false;
+      if (snapshot.status === "rolling" && roomStatusRef.current === "rolling") {
+        if (rollProgressScore(snapshot.openingRoll) < rollProgressScore(openingRollRef.current)) {
+          return false;
+        }
+      }
+    }
+
+    roomStatusRef.current = snapshot.status;
+    openingRollRef.current = snapshot.openingRoll ?? null;
     setRoomCode(snapshot.code);
     setRoomStatus(snapshot.status);
     setRoomSide(snapshot.you?.side ?? null);
@@ -410,21 +475,71 @@ export function XiangqiGame({ initialPosition = newGame(), initialMode = "comput
     return () => { alive = false; window.clearTimeout(initializeUi); };
   }, [acceptRoom, rememberRoomSession]);
 
+  // Real-time WebSocket push (0 polling requests while connected; low-frequency fallback only if WS disconnected)
   useEffect(() => {
     if (mode !== "online" || !roomCode || !roomClientRef.current) return undefined;
+    const client = roomClientRef.current;
     let alive = true;
-    const poll = async () => {
+    let wsConnected = false;
+    let fallbackTimer: number | null = null;
+
+    const pollOnce = async () => {
       try {
-        const response = await roomClientRef.current?.poll(roomCode, roomVersion);
+        const response = await client.poll(roomCode, roomVersionRef.current);
         if (alive && response) acceptRoom(response as never);
       } catch (error) {
         if (alive) setRoomMessage(roomErrorText(error, "連線暫時中斷"));
       }
     };
-    void poll();
-    const timer = window.setInterval(() => { void poll(); }, 1100);
-    return () => { alive = false; window.clearInterval(timer); };
-  }, [acceptRoom, mode, roomCode, roomVersion]);
+
+    const startFallbackPolling = () => {
+      if (fallbackTimer !== null || !alive) return;
+      fallbackTimer = window.setInterval(() => {
+        if (!wsConnected) void pollOnce();
+      }, 4000);
+    };
+
+    const stopFallbackPolling = () => {
+      if (fallbackTimer !== null) {
+        window.clearInterval(fallbackTimer);
+        fallbackTimer = null;
+      }
+    };
+
+    const disconnectSocket = client.connectSocket(
+      roomCode,
+      () => roomVersionRef.current,
+      {
+        onOpen: () => {
+          wsConnected = true;
+          stopFallbackPolling();
+        },
+        onMessage: (payload) => {
+          if (alive) acceptRoom(payload as RoomResponse);
+        },
+        onClose: (permanent) => {
+          wsConnected = false;
+          if (permanent) {
+            stopFallbackPolling();
+            if (alive) setRoomMessage("房間連線已失效，請重新加入");
+          } else {
+            startFallbackPolling();
+          }
+        },
+      },
+    );
+
+    if (!disconnectSocket) {
+      void pollOnce();
+      startFallbackPolling();
+    }
+
+    return () => {
+      alive = false;
+      stopFallbackPolling();
+      disconnectSocket?.();
+    };
+  }, [acceptRoom, mode, roomCode]);
 
   const createRoom = async () => {
     try {
@@ -475,10 +590,12 @@ export function XiangqiGame({ initialPosition = newGame(), initialMode = "comput
     try {
       const client = roomClientRef.current ?? (roomClientRef.current = new OnlineRoomClient<string, EngineAction>());
       const response = await client.requestRematch(roomCode);
-      acceptRoom(response as RoomResponse);
-      setSelectedPieceId(null);
-      setRoomMessage(response.room.status === "active" ? "新局開始" : "已送出，等對手確認");
-      if (response.room.status === "active") setViewedTerminalKey(null);
+      const accepted = acceptRoom(response as RoomResponse);
+      if (accepted) {
+        setSelectedPieceId(null);
+        setRoomMessage(response.room.status === "active" ? "新局開始" : "已送出，等對手確認");
+        if (response.room.status === "active") setViewedTerminalKey(null);
+      }
     } catch (error) {
       setRoomMessage(roomErrorText(error, "目前還不能再來一局"));
     } finally {
@@ -495,8 +612,10 @@ export function XiangqiGame({ initialPosition = newGame(), initialMode = "comput
         client.rollOpeningDie(roomCode),
         new Promise((resolve) => window.setTimeout(resolve, 850)),
       ]);
-      acceptRoom(response as RoomResponse);
-      setRoomMessage(response.room.status === "active" ? `擲骰完成，你是${SIDE_NAME[response.room.you?.side ?? "red"]}` : response.room.openingRoll?.tied ? "平手，雙方再擲一次" : "已擲出，等待對手");
+      const accepted = acceptRoom(response as RoomResponse);
+      if (accepted) {
+        setRoomMessage(response.room.status === "active" ? `擲骰完成，你是${SIDE_NAME[response.room.you?.side ?? "red"]}` : response.room.openingRoll?.tied ? "平手，雙方再擲一次" : "已擲出，等待對手");
+      }
     } catch (error) {
       setRoomMessage(roomErrorText(error, "擲骰失敗，請再試一次"));
     } finally {
@@ -507,16 +626,12 @@ export function XiangqiGame({ initialPosition = newGame(), initialMode = "comput
   const sendOnlineAction = async (action: EngineAction) => {
     const client = roomClientRef.current ?? (roomClientRef.current = new OnlineRoomClient<string, EngineAction>());
     if (!roomCode || !roomSide || animation) return;
-    const before = position;
     try {
-      const actionId = `${roomCode}_${roomVersion}_${action.actorId}_${pointKey(action.to).replace(",", "_")}`;
-      const response = await client.move(roomCode, roomVersion, actionId, action);
-      const next = deserializePosition(response.room.state);
-      roomVersionRef.current = response.room.version;
-      setRoomVersion(response.room.version); setRoomStatus(response.room.status); setRoomRematch(response.room.rematch); setSelectedPieceId(null);
-      const applied = { position: next, animationCommand: { type: action.type, actorId: action.actorId, from: action.from, to: action.to, capture: action.type === "capture" ? { targetId: action.targetId, targetType: "piece" } : null } } as { position: Position; animationCommand: AnimationCommand };
-      emitCommittedAudio(`online:${roomCode}:${response.room.version}`, action, next, response.room.you?.side ?? roomSide);
-      animateApplied(before, applied);
+      const expectedVersion = roomVersionRef.current;
+      const actionId = `${roomCode}_${expectedVersion}_${action.actorId}_${pointKey(action.to).replace(",", "_")}`;
+      const response = await client.move(roomCode, expectedVersion, actionId, action);
+      // Unified through acceptRoom so HTTP response and DO WebSocket push never double-animate or regress version
+      acceptRoom(response as RoomResponse);
     } catch (error) { setRoomMessage(roomErrorText(error, "這一步沒有完成")); }
   };
 
@@ -552,7 +667,10 @@ export function XiangqiGame({ initialPosition = newGame(), initialMode = "comput
     const resetState = createModeResetState(nextMode, newGame()) as ReturnType<typeof createModeResetState> & { position: Position };
     positionRef.current = resetState.position;
     localGameEpochRef.current += 1;
+    aiRequestIdRef.current += 1;
     roomVersionRef.current = resetState.roomVersion;
+    roomStatusRef.current = null;
+    openingRollRef.current = null;
     pendingRoomPositionRef.current = null;
     animationRef.current = null;
     setMode(resetState.mode);
@@ -633,5 +751,5 @@ export function XiangqiGame({ initialPosition = newGame(), initialMode = "comput
       : gameStatus.isTerminal ? statusLabel : `${SIDE_NAME[position.sideToMove]}回合`;
   const canStartLocalGame = mode === "computer" || mode === "hotseat";
   const waitingForRematch = mode === "online" && roomSide !== null && roomRematch[roomSide];
-  return <XiangqiGameShell mode={mode} onModeChange={changeMode} pieces={pieces} selectedPieceId={selectedPieceId} legalActions={legalActions as BoardAction[]} animation={animation} onPointSelect={selectPoint} drawPiece={drawPiece} assetRevision={assetRevision} turnLabel={turnLabel} statusLabel={statusLabel} roomLabel={roomLabel} onReset={canStartLocalGame ? reset : undefined} onNewGame={canStartLocalGame ? reset : undefined} terminalPresentation={terminalDialogOpen ? terminalPresentation : null} checkPresentation={checkNotice} onStatusClick={terminalPresentation ? () => setViewedTerminalKey(null) : undefined} onTerminalRematch={requestRematch} onTerminalViewBoard={() => { if (terminalKey) setViewedTerminalKey(terminalKey); }} rematchPending={rematchPending || waitingForRematch} controls={controls} />;
+  return <XiangqiGameShell mode={mode} onModeChange={changeMode} pieces={pieces} selectedPieceId={selectedPieceId} legalActions={legalActions as BoardAction[]} animation={animation} onPointSelect={selectPoint} turnLabel={turnLabel} statusLabel={statusLabel} roomLabel={roomLabel} onReset={canStartLocalGame ? reset : undefined} onNewGame={canStartLocalGame ? reset : undefined} terminalPresentation={terminalDialogOpen ? terminalPresentation : null} checkPresentation={checkNotice} onStatusClick={terminalPresentation ? () => setViewedTerminalKey(null) : undefined} onTerminalRematch={requestRematch} onTerminalViewBoard={() => { if (terminalKey) setViewedTerminalKey(terminalKey); }} rematchPending={rematchPending || waitingForRematch} controls={controls} />;
 }

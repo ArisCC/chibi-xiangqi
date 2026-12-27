@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from "react";
 import { getXiangqiBoardGeometry } from "./xiangqiBoardGeometry.js";
-import { xiangqiBattlefieldImageCache } from "./xiangqiBattlefieldImage.js";
 
 export type BoardPoint = { x: number; y: number };
 export type BoardPiece = { id: string; side: "red" | "black"; type: string; position: BoardPoint };
@@ -29,16 +28,12 @@ const LABELS: Record<string, { red: string; black: string }> = {
   horse: { red: "傌", black: "馬" },
   rook: { red: "俥", black: "車" },
   cannon: { red: "炮", black: "砲" },
+  soldier: { red: "兵", black: "卒" },
   pawn: { red: "兵", black: "卒" },
 };
 
-function drawBoard(ctx: CanvasRenderingContext2D, width: number, height: number, battlefield: HTMLImageElement | null) {
+function drawBoard(ctx: CanvasRenderingContext2D, width: number, height: number) {
   const board = getXiangqiBoardGeometry(width, height);
-  if (battlefield?.complete && battlefield.naturalWidth > 0) {
-    const image = board.imageRect;
-    ctx.drawImage(battlefield, image.x, image.y, image.width, image.height);
-    return board;
-  }
   const { cell, originX, originY } = board;
   const px = (x: number) => originX + x * cell;
   const py = (y: number) => originY + y * cell;
@@ -79,9 +74,6 @@ function drawPiece(ctx: CanvasRenderingContext2D, piece: BoardPiece, center: { x
   ctx.font = `900 ${Math.max(14, cell * .34)}px Arial, 'PingFang TC', sans-serif`;
   ctx.textAlign = "center"; ctx.textBaseline = "middle";
   ctx.fillText(LABELS[piece.type]?.[piece.side] ?? "?", center.x, center.y - cell * .08);
-  ctx.fillStyle = piece.side === "red" ? "#eb9b70" : "#9baacc";
-  ctx.beginPath(); ctx.arc(center.x - cell * .1, center.y - cell * .17, Math.max(1.3, cell * .022), 0, Math.PI * 2); ctx.fill();
-  ctx.beginPath(); ctx.arc(center.x + cell * .1, center.y - cell * .17, Math.max(1.3, cell * .022), 0, Math.PI * 2); ctx.fill();
   if (selected) { ctx.strokeStyle = "#f1b847"; ctx.lineWidth = Math.max(2, cell * .065); ctx.beginPath(); ctx.arc(center.x, center.y - cell * .08, radius + cell * .09, 0, Math.PI * 2); ctx.stroke(); }
   ctx.restore();
 }
@@ -97,11 +89,10 @@ export function XiangqiBoardRenderer({ pieces, selectedPieceId, legalActions = [
     const canvas = canvasRef.current; const stage = stageRef.current; if (!canvas || !stage) return undefined;
     const ctx = canvas.getContext("2d"); if (!ctx) return undefined;
     let width = 1; let height = 1; let dpr = 1;
-    const battlefield = xiangqiBattlefieldImageCache.get();
     const startedAt = animation ? performance.now() : 0;
     const render = () => {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, width, height);
-      const board = drawBoard(ctx, width, height, battlefield);
+      const board = drawBoard(ctx, width, height);
       for (const action of legalActions) {
         const target = board.pointToCanvas(action.to); ctx.save(); ctx.fillStyle = action.type === "capture" ? "rgba(213,79,91,.28)" : "rgba(47,145,143,.24)"; ctx.strokeStyle = action.type === "capture" ? "#d54f5b" : "#2f918f"; ctx.lineWidth = Math.max(2, board.cell * .055); ctx.beginPath();
         if (action.type === "capture") ctx.arc(target.x, target.y, board.cell * .27, 0, Math.PI * 2); else ctx.rect(target.x - board.cell * .2, target.y - board.cell * .2, board.cell * .4, board.cell * .4);
@@ -123,10 +114,9 @@ export function XiangqiBoardRenderer({ pieces, selectedPieceId, legalActions = [
       if (animation && progress < 1) frameRef.current = window.requestAnimationFrame(render);
       else frameRef.current = null;
     };
-    const resize = () => { const rect = stage.getBoundingClientRect(); width = Math.max(1, rect.width); height = Math.max(1, rect.height); dpr = Math.min(window.devicePixelRatio || 1, 2); canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr); canvas.style.width = `${width}px`; canvas.style.height = `${height}px`; render(); };
-    battlefield.addEventListener("load", render);
+    const resize = () => { if (frameRef.current !== null) { window.cancelAnimationFrame(frameRef.current); frameRef.current = null; } const rect = stage.getBoundingClientRect(); width = Math.max(1, rect.width); height = Math.max(1, rect.height); dpr = Math.min(window.devicePixelRatio || 1, 2); canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr); canvas.style.width = `${width}px`; canvas.style.height = `${height}px`; render(); };
     const observer = new ResizeObserver(resize); observer.observe(stage); resize();
-    return () => { battlefield.removeEventListener("load", render); observer.disconnect(); if (frameRef.current !== null) window.cancelAnimationFrame(frameRef.current); };
+    return () => { observer.disconnect(); if (frameRef.current !== null) window.cancelAnimationFrame(frameRef.current); };
   }, [animation, assetRevision, legalActions, pieces, selectedPieceId]);
 
   const click = (event: React.MouseEvent<HTMLCanvasElement>) => {

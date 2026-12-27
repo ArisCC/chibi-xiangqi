@@ -1,6 +1,8 @@
-/** D1 is optional in local previews; production provides the DB binding. */
+/** Worker bindings for Cloudflare Workers Static Assets + SQLite Durable Objects. */
 declare namespace Cloudflare {
   interface Env {
     DB?: D1Database;
+    ASSETS?: Fetcher;
+    XIANGQI_ROOM?: DurableObjectNamespace;
   }
 }

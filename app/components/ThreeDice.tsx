@@ -64,9 +64,13 @@ export function ThreeDice({ value, rolling }: { value: number | null; rolling: b
   const hostRef = useRef<HTMLDivElement>(null);
   const valueRef = useRef(value);
   const rollingRef = useRef(rolling);
+  const wakeRef = useRef<(() => void) | null>(null);
 
-  useEffect(() => { valueRef.current = value; }, [value]);
-  useEffect(() => { rollingRef.current = rolling; }, [rolling]);
+  useEffect(() => {
+    valueRef.current = value;
+    rollingRef.current = rolling;
+    wakeRef.current?.();
+  }, [value, rolling]);
 
   useEffect(() => {
     const host = hostRef.current;
@@ -76,7 +80,12 @@ export function ThreeDice({ value, rolling }: { value: number | null; rolling: b
     const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 30);
     camera.position.set(4.1, 5.1, 5.4);
     camera.lookAt(0, 0, 0);
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+    } catch {
+      return undefined;
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.shadowMap.enabled = true;
@@ -85,13 +94,13 @@ export function ThreeDice({ value, rolling }: { value: number | null; rolling: b
 
     const textures = FACE_VALUES.map(faceTexture);
     const materials = textures.map((map) => new THREE.MeshStandardMaterial({ map, roughness: 0.42, metalness: 0.03 }));
-    const geometry = new RoundedBoxGeometry(1.72, 1.72, 1.72, 6, 0.18);
+    const geometry = new RoundedBoxGeometry(1.72, 1.72, 1.72, 4, 0.18);
     const die = new THREE.Mesh(geometry, materials);
     die.castShadow = true;
     die.position.y = 0;
     scene.add(die);
 
-    const floor = new THREE.Mesh(new THREE.CircleGeometry(1.55, 48), new THREE.ShadowMaterial({ color: 0x5b3025, opacity: 0.2 }));
+    const floor = new THREE.Mesh(new THREE.CircleGeometry(1.55, 32), new THREE.ShadowMaterial({ color: 0x5b3025, opacity: 0.2 }));
     floor.rotation.x = -Math.PI / 2;
     floor.position.y = -0.94;
     floor.receiveShadow = true;
@@ -108,6 +117,7 @@ export function ThreeDice({ value, rolling }: { value: number | null; rolling: b
     scene.add(rim);
 
     let frame = 0;
+    let disposed = false;
     let previousRolling = false;
     let previousValue: number | null = null;
     let rollStartedAt = performance.now();
@@ -115,18 +125,26 @@ export function ThreeDice({ value, rolling }: { value: number | null; rolling: b
     const timer = new THREE.Timer();
     timer.connect(document);
 
+    const scheduleFrame = () => {
+      if (disposed || frame !== 0) return;
+      frame = requestAnimationFrame(render);
+    };
+    wakeRef.current = scheduleFrame;
+
     const resize = () => {
       const width = Math.max(72, host.clientWidth);
       const height = Math.max(72, host.clientHeight);
       renderer.setSize(width, height, false);
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
+      scheduleFrame();
     };
     const observer = new ResizeObserver(resize);
     observer.observe(host);
-    resize();
 
     const render = (now: number) => {
+      frame = 0;
+      if (disposed) return;
       timer.update(now);
       const delta = Math.min(timer.getDelta(), 0.04);
       const isRolling = rollingRef.current;
@@ -136,6 +154,8 @@ export function ThreeDice({ value, rolling }: { value: number | null; rolling: b
         target = landingQuaternion(currentValue ?? 1);
         previousValue = currentValue;
       }
+
+      let keepRunning = false;
       if (isRolling && !reducedMotion) {
         const elapsed = now - rollStartedAt;
         die.rotation.x += delta * 10.8;
@@ -145,24 +165,38 @@ export function ThreeDice({ value, rolling }: { value: number | null; rolling: b
         die.position.x = Math.sin(elapsed / 108) * 0.25 * decay;
         die.position.y = Math.abs(Math.sin(elapsed / 145)) * (0.8 * decay + 0.18);
         die.position.z = Math.cos(elapsed / 132) * 0.13 * decay;
+        keepRunning = true;
       } else if (currentValue) {
         die.quaternion.slerp(target, reducedMotion ? 1 : 0.16);
         die.position.x *= 0.78;
         die.position.y *= 0.68;
         die.position.z *= 0.78;
+        const settled = die.quaternion.angleTo(target) < 0.002 && die.position.lengthSq() < 1e-5;
+        if (settled) {
+          die.quaternion.copy(target);
+          die.position.set(0, 0, 0);
+        } else {
+          keepRunning = true;
+        }
       } else if (!reducedMotion) {
         die.rotation.y += delta * 0.42;
         die.rotation.x += delta * 0.16;
         die.position.y = Math.sin(now / 620) * 0.035;
+        keepRunning = true;
       }
+
       previousRolling = isRolling;
       renderer.render(scene, camera);
-      frame = requestAnimationFrame(render);
+      if (keepRunning) scheduleFrame();
     };
-    frame = requestAnimationFrame(render);
+
+    resize();
+    scheduleFrame();
 
     return () => {
-      cancelAnimationFrame(frame);
+      disposed = true;
+      wakeRef.current = null;
+      if (frame !== 0) cancelAnimationFrame(frame);
       observer.disconnect();
       timer.dispose();
       geometry.dispose();

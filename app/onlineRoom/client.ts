@@ -123,6 +123,106 @@ export class OnlineRoomClient<State = unknown, Action = unknown> {
     return (await response.json()) as RoomResponse<State, Action>;
   }
 
+  /**
+   * Opens a real-time WebSocket subscription to the room Durable Object.
+   * Authenticates via the first WebSocket message so reconnectToken never appears in URLs.
+   * Stops reconnecting on permanent auth/not-found close codes (4401, 4404).
+   */
+  connectSocket(
+    code: string,
+    getAfterVersion: () => number,
+    handlers: {
+      onMessage: (response: RoomResponse<State, Action>) => void;
+      onOpen?: () => void;
+      onClose?: (permanent?: boolean) => void;
+    },
+  ): (() => void) | null {
+    if (typeof WebSocket === "undefined" || typeof window === "undefined" || !this.reconnectToken) {
+      return null;
+    }
+    let closed = false;
+    let socket: WebSocket | null = null;
+    let reconnectTimer: number | null = null;
+    let pingTimer: number | null = null;
+    let attempt = 0;
+
+    const clearTimers = () => {
+      if (reconnectTimer !== null) { window.clearTimeout(reconnectTimer); reconnectTimer = null; }
+      if (pingTimer !== null) { window.clearInterval(pingTimer); pingTimer = null; }
+    };
+
+    const connect = () => {
+      if (closed || !this.reconnectToken) return;
+      const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
+      const wsUrl = `${protocol}//${window.location.host}${this.basePath}/${encodeURIComponent(code)}/ws`;
+      try {
+        socket = new WebSocket(wsUrl);
+      } catch {
+        scheduleReconnect();
+        return;
+      }
+
+      socket.addEventListener("open", () => {
+        attempt = 0;
+        if (socket?.readyState === WebSocket.OPEN && this.reconnectToken) {
+          socket.send(JSON.stringify({
+            type: "auth",
+            token: this.reconnectToken,
+            afterVersion: getAfterVersion(),
+          }));
+        }
+        handlers.onOpen?.();
+        clearTimers();
+        pingTimer = window.setInterval(() => {
+          if (socket?.readyState === WebSocket.OPEN) socket.send("ping");
+        }, 25_000);
+      });
+
+      socket.addEventListener("message", (event) => {
+        if (typeof event.data !== "string" || event.data === "pong") return;
+        try {
+          const parsed = JSON.parse(event.data) as { type?: string; payload?: RoomResponse<State, Action> };
+          if (parsed.type === "room" && parsed.payload) {
+            handlers.onMessage(parsed.payload);
+          }
+        } catch {
+          // Ignore malformed frame
+        }
+      });
+
+      socket.addEventListener("close", (event) => {
+        clearTimers();
+        const permanent = event.code === 4401 || event.code === 4404;
+        handlers.onClose?.(permanent);
+        if (!closed && !permanent) scheduleReconnect();
+      });
+
+      socket.addEventListener("error", () => {
+        socket?.close();
+      });
+    };
+
+    const scheduleReconnect = () => {
+      if (closed) return;
+      const delay = Math.min(8000, 500 * (2 ** Math.min(attempt, 4)));
+      attempt += 1;
+      reconnectTimer = window.setTimeout(connect, delay);
+    };
+
+    connect();
+
+    return () => {
+      closed = true;
+      clearTimers();
+      try {
+        socket?.close(1000, "client leave");
+      } catch {
+        // Ignore close errors
+      }
+      socket = null;
+    };
+  }
+
   private async request(path: string, init: RequestInit): Promise<Response> {
     const headers = new Headers(init.headers);
     headers.set("Accept", "application/json");

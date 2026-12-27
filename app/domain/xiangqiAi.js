@@ -1,10 +1,9 @@
 /**
  * Deterministic, browser-safe Xiangqi AI.
  *
- * Search consumes the engine's public legal Action seam and applies actions
- * through the same public transition seam. It has a hard node budget in
- * addition to a small bounded depth, so a caller never waits on an unbounded
- * search or timer.
+ * Consumes the public Position seam and returns an exact public legal Action.
+ * Standard positions use the zero-GC `xiangqiFastSearch` kernel; legacy
+ * incomplete/general-capture positions fall back to the public-seam minimax.
  */
 
 import {
@@ -12,6 +11,7 @@ import {
   getGameStatus,
   getLegalActions,
 } from "./xiangqiEngine.js";
+import { runFastSearch } from "./xiangqiFastSearch.js";
 
 export const AI_DIFFICULTIES = Object.freeze({
   beginner: Object.freeze({ depth: 1, maxNodes: 24, strategy: "deterministic-legal" }),
@@ -19,6 +19,18 @@ export const AI_DIFFICULTIES = Object.freeze({
   normal: Object.freeze({ depth: 2, maxNodes: 1024, strategy: "minimax" }),
   hard: Object.freeze({ depth: 3, maxNodes: 3000, strategy: "minimax" }),
   expert: Object.freeze({ depth: 3, maxNodes: 6000, strategy: "minimax" }),
+});
+
+/**
+ * Interactive Worker budgets used by the browser UI so higher difficulties
+ * leverage the 100x+ fast engine without changing synchronous test defaults.
+ */
+export const AI_WORKER_PROFILES = Object.freeze({
+  beginner: Object.freeze({ depth: 1, maxNodes: 24, timeBudgetMs: 0, useQuiescence: false }),
+  easy: Object.freeze({ depth: 1, maxNodes: 96, timeBudgetMs: 0, useQuiescence: false }),
+  normal: Object.freeze({ depth: 3, maxNodes: 25_000, timeBudgetMs: 60, useQuiescence: false }),
+  hard: Object.freeze({ depth: 5, maxNodes: 80_000, timeBudgetMs: 140, useQuiescence: true }),
+  expert: Object.freeze({ depth: 6, maxNodes: 250_000, timeBudgetMs: 260, useQuiescence: true }),
 });
 
 export const AI_DIFFICULTY_LABELS = Object.freeze({
@@ -40,8 +52,8 @@ const MATERIAL = Object.freeze({
 });
 
 const MATE_SCORE = 1_000_000;
-const MAX_DEPTH = 8;
-const MAX_NODES = 100_000;
+const MAX_DEPTH = 10;
+const MAX_NODES = 1_000_000;
 
 function terminalWinnerScore(status, perspective, plyFromRoot = 0) {
   if (status.winner === null) return null;
@@ -136,10 +148,25 @@ function searchConfig(options = {}) {
   if (!defaults) throw new TypeError(`Unknown AI difficulty: ${difficulty}`);
   const depth = clampInteger(options.depth ?? defaults.depth, 1, MAX_DEPTH, "AI depth");
   const maxNodes = clampInteger(options.maxNodes ?? defaults.maxNodes, 1, MAX_NODES, "AI maxNodes");
-  return { difficulty, depth, maxNodes, strategy: defaults.strategy };
+  const timeBudgetMs = typeof options.timeBudgetMs === "number" && options.timeBudgetMs > 0 ? options.timeBudgetMs : 0;
+  const useQuiescence = Boolean(options.useQuiescence) && defaults.strategy === "minimax";
+  return { difficulty, depth, maxNodes, strategy: defaults.strategy, timeBudgetMs, useQuiescence };
 }
 
-function minimax(position, depth, alpha, beta, perspective, context, plyFromRoot) {
+function supportsFastKernel(position) {
+  if (position.allowIncomplete || position.allowGeneralCapture) return false;
+  let redGeneral = false;
+  let blackGeneral = false;
+  for (const p of position.pieces) {
+    if (p.type === "general") {
+      if (p.side === "red") redGeneral = true;
+      else if (p.side === "black") blackGeneral = true;
+    }
+  }
+  return redGeneral && blackGeneral;
+}
+
+function fallbackMinimax(position, depth, alpha, beta, perspective, context, plyFromRoot) {
   if (context.nodes >= context.maxNodes) {
     context.completed = false;
     return evaluatePosition(position, perspective);
@@ -164,7 +191,7 @@ function minimax(position, depth, alpha, beta, perspective, context, plyFromRoot
     }
     explored += 1;
     const child = applyAction(position, action).position;
-    const score = minimax(child, depth - 1, alpha, beta, perspective, context, plyFromRoot + 1);
+    const score = fallbackMinimax(child, depth - 1, alpha, beta, perspective, context, plyFromRoot + 1);
     if (maximizing) {
       best = Math.max(best, score);
       alpha = Math.max(alpha, best);
@@ -199,8 +226,9 @@ export function searchBestAction(position, options = {}) {
   }
 
   if (config.strategy === "deterministic-legal") {
+    const keySeed = position.positionKey ?? actions[0]?.positionKey ?? position.history?.at(-1) ?? "";
     return {
-      action: actions[stableIndex(position.positionKey, actions.length)],
+      action: actions[stableIndex(keySeed, actions.length)],
       score: evaluatePosition(position, perspective),
       nodes: 0,
       depth: 0,
@@ -209,10 +237,32 @@ export function searchBestAction(position, options = {}) {
     };
   }
 
+  if (supportsFastKernel(position)) {
+    const fast = runFastSearch(position, actions, {
+      depth: config.depth,
+      maxNodes: config.maxNodes,
+      strategy: config.strategy,
+      perspective,
+      useQuiescence: config.useQuiescence,
+      timeBudgetMs: config.timeBudgetMs,
+    });
+    return {
+      action: actions[fast.moveIndex],
+      score: fast.score,
+      nodes: fast.nodes,
+      depth: fast.depth,
+      completed: fast.completed,
+      strategy: config.strategy,
+    };
+  }
+
+  // Fallback for legacy incomplete/general-capture positions
   const context = { maxNodes: config.maxNodes, nodes: 0, completed: true };
   const maximizing = position.sideToMove === perspective;
   let bestAction = actions[0];
   let bestScore = maximizing ? -Infinity : Infinity;
+  let alpha = -Infinity;
+  let beta = Infinity;
 
   for (const action of actions) {
     if (context.nodes >= context.maxNodes) {
@@ -220,12 +270,14 @@ export function searchBestAction(position, options = {}) {
       break;
     }
     const child = applyAction(position, action).position;
-    const score = minimax(child, config.depth - 1, -Infinity, Infinity, perspective, context, 1);
+    const score = fallbackMinimax(child, config.depth - 1, alpha, beta, perspective, context, 1);
     const isBetter = maximizing ? score > bestScore : score < bestScore;
     if (isBetter) {
       bestAction = action;
       bestScore = score;
     }
+    if (maximizing) alpha = Math.max(alpha, bestScore);
+    else beta = Math.min(beta, bestScore);
     if (!context.completed) break;
   }
 
