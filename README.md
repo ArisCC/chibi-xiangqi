@@ -107,3 +107,7 @@ actions tied to the current ChatGPT user. Leave public content anonymous.
 
 - [vinext Documentation](https://github.com/cloudflare/vinext)
 - [Drizzle D1 Guide](https://orm.drizzle.team/docs/get-started/d1-new)
+
+### 型別檢查
+
+執行 `npm run typecheck` 檢查整個專案。`worker/runtime.d.ts` 由既有 Wrangler 根據建置產生的 Worker 設定生成；更新 Worker 相容日期或 flags 後，先 `npm run build`，再 `npm run types:worker`。`worker/env.d.ts` 宣告本地預覽可省略、正式環境提供的 `DB` 型別。上述指令不會部署或連線正式資料庫。

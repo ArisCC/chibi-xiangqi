@@ -4,6 +4,7 @@ function assertMode(mode) {
   if (!XIANGQI_MODES.includes(mode)) throw new TypeError(`Unknown Xiangqi mode: ${mode}`);
 }
 
+/** @param {{mode: import("./xiangqiTypes.js").Mode, sideToMove: import("./xiangqiTypes.js").Side, playerSide?: import("./xiangqiTypes.js").Side | null, roomStatus?: import("./xiangqiTypes.js").RoomStatus | null, animationActive?: boolean, isTerminal?: boolean}} options */
 export function getModePolicy({
   mode,
   sideToMove,
@@ -28,6 +29,9 @@ export function getModePolicy({
   };
 }
 
+/** @param {import("./xiangqiTypes.js").Mode} mode
+ * @param {import("./xiangqiTypes.js").Side | null} [playerSide]
+ * @returns {import("./xiangqiTypes.js").TerminalContext} */
 export function terminalContextForMode(mode, playerSide = null) {
   assertMode(mode);
   if (mode === "computer") return { mode, playerSide: "red" };

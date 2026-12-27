@@ -91,7 +91,7 @@ function roomErrorText(error: unknown, fallback: string) {
   return messages[error.code] ?? fallback;
 }
 
-export function XiangqiGame({ initialPosition = newGame(), initialMode = "computer", initialSelectedPieceId = null, animationDurationMs = 720 }: XiangqiGameProps = {}) {
+export function XiangqiGame({ initialPosition = newGame(), initialMode = "computer", initialSelectedPieceId = null, animationDurationMs = 1100 }: XiangqiGameProps = {}) {
   const [mode, setMode] = useState<Mode>(initialMode);
   const [position, setPosition] = useState<Position>(() => initialPosition);
   const [selectedPieceId, setSelectedPieceId] = useState<string | null>(initialSelectedPieceId);
@@ -127,6 +127,8 @@ export function XiangqiGame({ initialPosition = newGame(), initialMode = "comput
   const audioUnlockedRef = useRef(false);
   const committedAudioRef = useRef(createCommittedAudioTracker());
   const localGameEpochRef = useRef(0);
+
+  useEffect(() => () => { localGameEpochRef.current += 1; animationRef.current = null; }, []);
 
   useEffect(() => {
     const preferences = loadXiangqiAudioPreferences(window.localStorage);
@@ -258,10 +260,14 @@ export function XiangqiGame({ initialPosition = newGame(), initialMode = "comput
 
   const animateApplied = useCallback((before: Position, applied: { position: Position; animationCommand: AnimationCommand }) => {
     const command = applied.animationCommand;
-    const boardAnimation: BoardAnimation = { actorId: command.actorId, from: command.from, to: command.to, type: command.type, capture: command.capture ? { targetId: command.capture.targetId } : null, durationMs: animationDurationMs };
+    const durationMs = command.capture ? Math.round(animationDurationMs * 1.45) : animationDurationMs;
+    const epoch = localGameEpochRef.current;
+    const boardAnimation: BoardAnimation = { actorId: command.actorId, from: command.from, to: command.to, type: command.type, capture: command.capture ? { targetId: command.capture.targetId } : null, durationMs };
     animationRef.current = boardAnimation;
     setAnimation(boardAnimation);
-    window.setTimeout(() => finishAnimation(applied.position), animationDurationMs + 40);
+    window.setTimeout(() => {
+      if (localGameEpochRef.current === epoch && animationRef.current === boardAnimation) finishAnimation(applied.position);
+    }, durationMs + 40);
     return before;
   }, [animationDurationMs, finishAnimation]);
 

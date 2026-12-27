@@ -49,6 +49,10 @@ function safeRenderDirection(command, contract) {
  * attack atlas when declared. Idle and defeat remain on the action atlas. A review-only role can
  * declare `walk.verticalFallbackPhase` for an honest vertical walk fallback.
  */
+/** @param {import("../components/rosterRuntime.js").RuntimeRole} role
+ * @param {"idle" | "walk" | "attack" | "defeat"} phase
+ * @param {number} [progress]
+ * @param {{from: {x: number, y: number}, to: {x: number, y: number}} | null} [command] */
 export function resolveRuntimeRender(role, phase, progress = 0, command = null) {
   if (!PHASES.includes(phase)) throw new Error(`Unknown render phase: ${phase}`);
   const atlasSet = getAtlasSet(role);

@@ -296,7 +296,8 @@ function drawCommander(
 ) {
   if (useDirectionalWalk) {
     const walkRow = renderTransform.row ?? WALK_DIRECTION_ROW[facing];
-    const anchor = redCommanderWalkAnchors.frames[String(walkRow)][column];
+    const walkAnchors: Record<string, Point[]> = redCommanderWalkAnchors.frames;
+    const anchor = walkAnchors[String(walkRow)][column];
     drawAtlasSprite(ctx, walkImage, point, board, RED_COMMANDER_OPTICAL_PROFILE, 1, column, alpha, renderTransform.mirrorX, "帥", anchor, renderTransform.rotationRad);
     return;
   }

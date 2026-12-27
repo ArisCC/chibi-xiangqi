@@ -283,6 +283,9 @@ function makePosition(input, { allowIncomplete = false, allowGeneralCapture = fa
  * `allowGeneralCapture` is intentionally compatibility-only; normal Xiangqi
  * positions never capture a General because checkmate ends the game.
  */
+/** @param {import("./xiangqiTypes.js").PositionInput} input
+ * @param {{allowIncomplete?: boolean, allowGeneralCapture?: boolean}} [options]
+ * @returns {import("./xiangqiTypes.js").Position} */
 export function createPosition(input, options = {}) {
   return makePosition(input, options);
 }
@@ -295,6 +298,8 @@ function normalizePosition(input) {
 }
 
 /** Creates the standard 32-piece Xiangqi starting position. */
+/** @param {{sideToMove?: import("./xiangqiTypes.js").Side}} [options]
+ * @returns {import("./xiangqiTypes.js").Position} */
 export function newGame({ sideToMove = RED } = {}) {
   if (!isSide(sideToMove)) throw new TypeError(`Unknown sideToMove: ${sideToMove}`);
   const pieces = [];
@@ -318,6 +323,8 @@ export function newGame({ sideToMove = RED } = {}) {
 }
 
 /** Resets an existing game to a fresh standard position. */
+/** @param {{sideToMove?: import("./xiangqiTypes.js").Side}} [options]
+ * @returns {import("./xiangqiTypes.js").Position} */
 export function resetGame({ sideToMove = RED } = {}) {
   return newGame({ sideToMove });
 }
@@ -331,6 +338,8 @@ export function serializePosition(position) {
   return JSON.stringify(normalizePosition(position));
 }
 
+/** @param {string} serialized
+ * @returns {import("./xiangqiTypes.js").Position} */
 export function deserializePosition(serialized) {
   if (typeof serialized !== "string") throw new TypeError("Serialized Position must be a string");
   let parsed;
@@ -605,6 +614,9 @@ function isDrawState(normalized) {
  * the old cannon/commander selection seam; omitting it returns the whole move
  * list for AI, replay and network callers.
  */
+/** @param {import("./xiangqiTypes.js").Position} position
+ * @param {string | null} [selectedPieceId]
+ * @returns {import("./xiangqiTypes.js").Action[]} */
 export function getLegalActions(position, selectedPieceId) {
   return generateLegalActions(normalizePosition(position), selectedPieceId);
 }
@@ -668,6 +680,9 @@ function nextPosition(normalized, legalAction) {
 }
 
 /** Applies an exact current legal Action and returns the next Position plus renderer data. */
+/** @param {import("./xiangqiTypes.js").Position} position
+ * @param {import("./xiangqiTypes.js").Action} action
+ * @returns {import("./xiangqiTypes.js").AppliedAction} */
 export function applyAction(position, action) {
   const normalized = normalizePosition(position);
   const legalAction = generateLegalActions(normalized, action?.actorId)
@@ -689,6 +704,8 @@ export function applyAction(position, action) {
 }
 
 /** Returns a stable terminal/check status for UI, replay and AI callers. */
+/** @param {import("./xiangqiTypes.js").Position} position
+ * @returns {import("./xiangqiTypes.js").GameStatus} */
 export function getGameStatus(position) {
   const normalized = normalizePosition(position);
   const inCheck = isInCheck(normalized, normalized.sideToMove);

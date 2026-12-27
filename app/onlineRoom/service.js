@@ -230,6 +230,7 @@ export function createOnlineRoomService({
     };
   }
 
+  /** @param {{code: string, reconnectToken?: string}} request */
   async function joinRoom({ code, reconnectToken = undefined }) {
     const room = await findRoom(code);
     if (reconnectToken) {

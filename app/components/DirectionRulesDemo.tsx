@@ -308,7 +308,7 @@ export function DirectionRulesDemo() {
           x: animation.from.x + (animation.to.x - animation.from.x) * eased,
           y: animation.from.y + (animation.to.y - animation.from.y) * eased,
         };
-        row = renderTransform.row ?? 0;
+        row = renderTransform.renderMode === "directional-row" ? renderTransform.row : 0;
         frame = Math.min(3, Math.floor(progress * 4));
         if (progress >= 1) {
           animationRef.current = null;

@@ -1,5 +1,6 @@
 export const XIANGQI_AUDIO_STORAGE_KEY = "little-xiangqi.audio.v1";
 
+/** @type {Readonly<{enabled: boolean, volume: number}>} */
 export const DEFAULT_XIANGQI_AUDIO_PREFERENCES = Object.freeze({
   enabled: true,
   volume: 0.45,
@@ -72,6 +73,8 @@ export function saveXiangqiAudioPreferences(storage, preferences) {
   }
 }
 
+/** @param {import("./xiangqiTypes.js").GameStatus | null} status
+ * @param {{playerSide?: import("./xiangqiTypes.js").Side | null}} [context] */
 export function terminalAudioCue(status, { playerSide = null } = {}) {
   if (!status?.isTerminal || !TERMINAL_KINDS.has(status.kind)) return null;
   if (status.winner == null) return "draw";
@@ -79,6 +82,7 @@ export function terminalAudioCue(status, { playerSide = null } = {}) {
   return "defeat";
 }
 
+/** @param {import("./xiangqiTypes.js").CommittedAudioAction} commit */
 export function cuesForCommittedAction({ action, status = null, playerSide = null }) {
   if (!action || (action.type !== "move" && action.type !== "capture")) return [];
   const cues = [action.type === "capture" ? "capture" : "move"];
@@ -98,6 +102,7 @@ export function cueForBoardInteraction({ canSelect, isOwnTurnPiece, hasLegalActi
 export function createCommittedAudioTracker() {
   const seen = new Set();
   return Object.freeze({
+    /** @param {import("./xiangqiTypes.js").CommittedAudioAction & {commitId: string}} commit */
     accept({ commitId, action, status = null, playerSide = null }) {
       if (typeof commitId !== "string" || commitId.length === 0) throw new TypeError("Audio commitId must be a non-empty string");
       if (seen.has(commitId)) return [];
@@ -111,6 +116,7 @@ export function createCommittedAudioTracker() {
  * Returns only moves newer than an already accepted online version. A first
  * snapshot (including reconnect) is synchronization, not a new audible move.
  */
+/** @param {{currentVersion: number, snapshotVersion: number, actions: Array<{version: number, type: string, action: {type: string}}>, status?: import("./xiangqiTypes.js").GameStatus | null, roomCode: string}} snapshot */
 export function getUnseenOnlineAudioCommits({ currentVersion, snapshotVersion, actions, status = null, roomCode }) {
   if (!Number.isInteger(currentVersion) || currentVersion < 0 || snapshotVersion <= currentVersion) return [];
   return actions

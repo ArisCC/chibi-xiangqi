@@ -27,6 +27,8 @@ function titleFor(winner, mode, playerSide) {
  * Maps an engine terminal status into the public, user-facing result-card
  * model. Rules stay in the engine; this seam only chooses language and tone.
  */
+/** @param {import("./xiangqiTypes.js").GameStatus} status
+ * @param {import("./xiangqiTypes.js").TerminalContext} [context] */
 export function getTerminalPresentation(status, { mode = "computer", playerSide = null } = {}) {
   if (!status?.isTerminal) throw new TypeError("Terminal presentation requires a terminal status.");
   if (mode !== "computer" && mode !== "hotseat" && mode !== "online") throw new TypeError("Unknown Xiangqi presentation mode.");

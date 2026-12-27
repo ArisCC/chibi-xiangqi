@@ -15,6 +15,7 @@ function shortestAngle(value) {
   return angle;
 }
 
+/** @returns {{dx: number, dy: number, facing: "left" | "right" | "up" | "down", axis: "row" | "column" | "diagonal"}} */
 function directionFromCommand(command) {
   const dx = Math.sign(command?.to?.x - command?.from?.x);
   const dy = Math.sign(command?.to?.y - command?.from?.y);

@@ -25,8 +25,8 @@ function makeFixture(key: keyof typeof FIXTURES) {
     board: { width: 9, height: 10 },
     sideToMove: fixture.side,
     pieces: [
-      ...(fixture.actor.type === "general" && fixture.actor.side === "red" ? [] : [{ id: "red-general", side: "red", type: "general", position: { x: 5, y: 9 } }]),
-      ...(fixture.actor.type === "general" && fixture.actor.side === "black" ? [] : [{ id: "black-general", side: "black", type: "general", position: { x: 3, y: 0 } }]),
+      ...(fixture.actor.type === "general" && fixture.actor.side === "red" ? [] : [{ id: "red-general", side: "red", type: "general", position: { x: 5, y: 9 } } as const]),
+      ...(fixture.actor.type === "general" && fixture.actor.side === "black" ? [] : [{ id: "black-general", side: "black", type: "general", position: { x: 3, y: 0 } } as const]),
       fixture.actor,
       fixture.target,
       ...("extras" in fixture ? fixture.extras : []),
