@@ -13,14 +13,19 @@ import assert from "node:assert/strict";
 import { unstable_dev } from "wrangler";
 import { deserializePosition, getLegalActions } from "../app/domain/xiangqiEngine.js";
 
-const worker = await unstable_dev("worker/index.ts", {
-  config: "wrangler.jsonc",
-  local: true,
-  ip: "127.0.0.1",
-  port: 0,
-  experimental: { disableExperimentalWarning: true },
-  logLevel: "error",
-});
+const urlArgIndex = process.argv.indexOf("--url");
+const remoteUrl = urlArgIndex >= 0 ? process.argv[urlArgIndex + 1] : null;
+
+const worker = remoteUrl
+  ? null
+  : await unstable_dev("worker/index.ts", {
+      config: "wrangler.jsonc",
+      local: true,
+      ip: "127.0.0.1",
+      port: 0,
+      experimental: { disableExperimentalWarning: true },
+      logLevel: "error",
+    });
 
 function openAndAuthWs(wsUrl, token, afterVersion = -1) {
   return new Promise((resolve, reject) => {
@@ -53,8 +58,8 @@ const waitForMsg = (list, pred, label, timeoutMs = 4000) => new Promise((resolve
 });
 
 try {
-  const baseUrl = `http://${worker.address}:${worker.port}`;
-  const wsBase = `ws://${worker.address}:${worker.port}`;
+  const baseUrl = remoteUrl ? remoteUrl.replace(/\/$/, "") : `http://${worker.address}:${worker.port}`;
+  const wsBase = baseUrl.replace(/^http/, "ws");
 
   // 1. Verify SPA HTML + static asset delivery
   const home = await fetch(`${baseUrl}/`);
@@ -184,5 +189,5 @@ try {
   p1.ws.close();
   p2.ws.close();
 } finally {
-  await worker.stop();
+  await worker?.stop();
 }
